@@ -14,7 +14,7 @@
     {
       "id": "tool",
       "title": "Make your mix",
-      "body": "Compare the original with your mix and download the result as a WAV. To apply one set of edits to a group of files, see [batch export plans](/pricing/)."
+      "body": "Choose a file, pick one of three presets or set the speed and reverb amount yourself, and hear the original and the mix from the same screen. The waveform marks where your audio ends and where the reverb tail ends, so you can leave room for it in your edit. One click downloads the full mix as a standard WAV with no watermark. To apply one set of edits to a group of files, see [batch export plans](/pricing/)."
     },
     {
       "id": "how-it-works",
@@ -23,45 +23,45 @@
       "steps": [
         {
           "title": "Start with the cut",
-          "body": "Choose a local copy of the track you want under your video. If you already have a timed cut, note where your strongest beat needs to land before you change the playback speed."
+          "body": "Choose a local copy of the track you want under your video. If you already have a timed cut, note where your strongest beat needs to land before you change the playback speed. Night Drive (0.8× speed, 55% reverb) is a calm starting point for most edits."
         },
         {
           "title": "Check the pitch",
-          "body": "Listen for a lower voice or bass note as you slow the track. Changing the playback rate this way shifts pitch as well as timing; see this [playback rate reference](https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/playbackRate)."
+          "body": "Listen for a lower voice or bass note as you slow the track. The speed control shifts pitch along with timing — Tape Bedroom sits at 0.85×, Cathedral Hall stretches a track to 0.72×. See this [playback rate reference](https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/playbackRate)."
         },
         {
           "title": "Listen between beats",
-          "body": "Add reverb gradually. If the sound from one drum hit seems to cover the next, back off the effect until the rhythm is clear again."
+          "body": "Add reverb gradually with the Reverb amount control, which stays adjustable after a preset. If the sound from one drum hit seems to cover the next, back off the effect until the rhythm is clear again. Reset returns both controls to the preset's values."
         },
         {
           "title": "Leave room in the cut",
-          "body": "When you bring the mix into your video, place the last beat where you want it and leave time after it. A cut on the beat itself can remove the fade you just made."
+          "body": "The waveform marks the dry end — the last moment of your own audio — and the tail end, where the reverb finishes. A cut on the beat itself can remove the fade you just made, so keep your video running to the tail end."
         }
       ]
     },
     {
       "id": "examples",
       "title": "Hear the last hit",
-      "body": "A short percussion phrase makes the change easy to hear. Compare the original with the rendered version, paying particular attention to the space after the last hit.",
+      "body": "Load the example track with one click — the same local processing chain runs on it as on your own file, so what you hear is what you get. Compare the original with the rendered mix using the Original/Mix switch.",
       "items": [
         {
           "title": "Original",
-          "body": "Count the taps before the final hit. They give you a reference for how far apart the beats sound before the edit."
+          "body": "The example is a short percussion phrase under a CC licence, credited beside the tool. Count the taps before the final hit: they give you a reference for how far apart the beats sound before the edit."
         },
         {
           "title": "Rendered mix",
-          "body": "Listen for the sound that remains after the last tap. The waveform marks the last hit and the point where the sound ends."
+          "body": "After rendering, the waveform shows the last hit and the point where the sound ends. Play it and listen for the sound that remains after the last tap."
         },
         {
           "title": "Watch the ending",
-          "body": "Follow the playhead in the video to hear the fade while you see how long it lasts."
+          "body": "Seek along the waveform to the dry end mark and follow the playhead through the fade, hearing exactly how long the tail lasts before the file goes silent."
         }
       ]
     },
     {
       "id": "compatibility",
       "title": "Choose a readable file",
-      "body": "Browser processing keeps your source audio on your device. A file must be readable by your browser before it can be edited.",
+      "body": "All processing runs in your browser: the file never leaves your device. A file must be readable by your browser before it can be edited. WAV and MP3 up to 100 MB work.",
       "items": [
         {
           "title": "Check the complete file",
@@ -69,7 +69,7 @@
         },
         {
           "title": "Check the encoding",
-          "body": "If the browser cannot read the file, try another local copy that plays on the same device. Renaming the extension won't change how the sound inside the file was encoded."
+          "body": "If the browser cannot read the file, the tool says so next to the file picker and keeps your current edit. Try another local copy that plays on the same device — renaming the extension won't change how the sound inside the file was encoded."
         },
         {
           "title": "Check device memory",
@@ -85,7 +85,7 @@
     {
       "id": "try-your-track",
       "title": "Make your own mix",
-      "body": "[Make a mix](#tool)."
+      "body": "[Make a mix](#tool) — choose a file, pick a preset and hear the tail before you download."
     }
   ],
   "faq": [
@@ -94,16 +94,16 @@
       "answer": "A small speaker can make quiet details in the fade harder to hear. Check the ending on the speaker your audience is likely to use, and use headphones to hear how far the fade actually extends."
     },
     {
-      "question": "What should I note if I want to match this sound next time?",
-      "answer": "Write down the speed and reverb settings. Treat those settings as a starting preset for your next track: a recording with more room sound may need less added reverb."
+      "question": "What settings does each preset use?",
+      "answer": "Night Drive runs at 0.8× speed with 55% reverb, Tape Bedroom at 0.85× with 40%, and Cathedral Hall at 0.72× with 85%. Pick a preset and then adjust either value: the reverb amount stays independent, and Reset returns both to the preset's numbers."
     },
     {
       "question": "Does editing a track give me permission to post it?",
-      "answer": "No. Slowing a track or adding reverb doesn't give you permission to publish it. Use a recording you own or have permission to use, and check the [Terms of Use](/terms/) before sharing it."
+      "answer": "No. Slowing a track or adding reverb doesn't give you permission to publish it. Use a recording you own or have permission to use, and check the [Terms of Service](/terms/) before sharing it."
     },
     {
       "question": "Can I undo the edit after downloading?",
-      "answer": "No. The download is a separate mix and does not replace your original file. Start from the original if you want to try a different edit."
+      "answer": "No. The WAV download is a separate mix and does not replace your original file. Keep the file loaded and press the original/mix switch, or start from the original again, if you want to try a different edit."
     }
   ],
   "schema": {
