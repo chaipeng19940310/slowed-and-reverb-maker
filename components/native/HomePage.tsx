@@ -12,12 +12,21 @@ function Section({ section }: { section: PageContent["sections"][number] }) {
       <div className="section-inner">
         <h2>{section.title}</h2>
         {section.body ? <Rich text={section.body} /> : null}
+        {section.image ? (
+          <figure className="section-figure">
+            <img src={section.image.src} alt={section.image.alt} loading="lazy" />
+            {section.image.caption ? <figcaption>{section.image.caption}</figcaption> : null}
+          </figure>
+        ) : null}
         {section.steps?.length ? (
           <ol className="step-list">
             {section.steps.map((step) => (
               <li key={step.title}>
                 <h3>{step.title}</h3>
                 <Rich text={step.body} />
+                {step.image ? (
+                  <img src={step.image.src} alt={step.image.alt} loading="lazy" className="step-figure" />
+                ) : null}
               </li>
             ))}
           </ol>
@@ -54,15 +63,15 @@ export default function HomePage({
       </a>
       <SiteHeader config={config} />
       <main id="main">
-        <section className="hero">
+        <section className="hero" id="tool">
           <div className="hero-inner">
             <h1>{content.h1}</h1>
-            <Rich text={content.heroText} className="lede" />
             <SingleMixTool t={t} />
             <div className="batch-wrap">
               <h2 className="batch-heading">{t.batchChoose}</h2>
               <BatchMixTool t={t} />
             </div>
+            <Rich text={content.heroText} className="lede" />
           </div>
         </section>
         <div id="examples-credit" className="example-credit">

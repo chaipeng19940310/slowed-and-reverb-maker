@@ -12,7 +12,7 @@
   ],
   "sections": [
     {
-      "id": "tool",
+      "id": "make-your-mix",
       "title": "Make your mix",
       "body": "Choose a file, pick one of three presets or set the speed and reverb amount yourself, and hear the original and the mix from the same screen. The waveform marks where your audio ends and where the reverb tail ends, so you can leave room for it in your edit. One click downloads the full mix as a standard WAV with no watermark. To apply one set of edits to a group of files, see [batch export plans](/pricing/)."
     },
@@ -20,10 +20,12 @@
       "id": "how-it-works",
       "title": "Set the pace first",
       "body": "Make the timing decision before you pick a reverb amount. That way you can judge the space between beats at the tempo you intend to use.",
+      "image": { "src": "/images/cut.png", "alt": "A desk in warm red lighting with a monitor showing a video editing timeline.", "caption": "Keep your video running to the tail end so the fade survives the cut." },
       "steps": [
         {
           "title": "Start with the cut",
-          "body": "Choose a local copy of the track you want under your video. If you already have a timed cut, note where your strongest beat needs to land before you change the playback speed. Night Drive (0.8× speed, 55% reverb) is a calm starting point for most edits."
+          "body": "Choose a local copy of the track you want under your video. If you already have a timed cut, note where your strongest beat needs to land before you change the playback speed. Night Drive is a calm starting point for most edits.",
+          "image": { "src": "/images/beat.png", "alt": "Black-and-white close-up of a drummer's hands holding drumsticks on a snare drum." }
         },
         {
           "title": "Check the pitch",
@@ -43,6 +45,7 @@
       "id": "examples",
       "title": "Hear the last hit",
       "body": "Load the example track with one click — the same local processing chain runs on it as on your own file, so what you hear is what you get. Compare the original with the rendered mix using the Original/Mix switch.",
+      "image": { "src": "/images/listening.png", "alt": "Black over-ear headphones hanging on a dark music stand.", "caption": "Use headphones to hear how far the tail actually extends." },
       "items": [
         {
           "title": "Original",
@@ -61,7 +64,8 @@
     {
       "id": "compatibility",
       "title": "Choose a readable file",
-      "body": "All processing runs in your browser: the file never leaves your device. A file must be readable by your browser before it can be edited. WAV and MP3 up to 100 MB work.",
+      "body": "All processing runs in your browser: the file never leaves your device. A file must be readable by your browser before it can be edited; the picker beside the tool names the formats and size limit it accepts.",
+      "image": { "src": "/images/check.png", "alt": "A smartphone playing music beside coiled white wired earbuds.", "caption": "Check the mix on the speaker your audience uses." },
       "items": [
         {
           "title": "Check the complete file",

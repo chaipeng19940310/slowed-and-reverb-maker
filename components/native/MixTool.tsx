@@ -390,7 +390,7 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
   const notReadyLabel = !file ? t.notReadyNoFile : t.notReadyPress;
 
   return (
-    <div className="tool-card" data-tool="single-mix" data-capability="local-decode" data-operation="single-mix" data-state={phase}>
+    <div className="tool-card" data-tool="single-mix" data-capability="single-mix" data-operation="single-mix" data-state={phase}>
       {/* input */}
       <div className="tool-row">
         <label
@@ -700,7 +700,7 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
   }, [files, speed, stopPlayback, t.errorRender, wet]);
 
   return (
-    <div className="tool-card batch-card" data-tool="batch-mix" data-capability="local-decode" data-operation="batch-mix" data-state={busy ? "rendering" : results.length ? "ready" : "idle"}>
+    <div className="tool-card batch-card" data-tool="batch-mix" data-capability="batch-mix" data-operation="batch-mix" data-state={busy ? "rendering" : results.length ? "ready" : "idle"}>
       <div className="tool-row">
         <label
           className="dropzone dropzone-batch"

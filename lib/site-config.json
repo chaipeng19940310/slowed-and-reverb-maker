@@ -6,274 +6,216 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Slowed and Reverb Maker | Free WAV Export",
-    "description": "Use Slowed and Reverb Maker to adjust your audio, hear the full reverb tail, and export a WAV. Single-file edits are free, with no account needed.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Slowed and Reverb Maker",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "54977c1a1e530afe524b72b77fcc0c907fdca00e6c3eced70dc7989925096358",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:f6e1d9919b2f912ffb5101bdbacff6fe731d4cb8e9065b85d10a7d237e5738df",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-06"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Slowed and Reverb Maker Pricing",
-    "description": "Compare Slowed and Reverb Maker pricing for monthly and yearly Pro billing, with batch WAV exports and saved custom presets.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "78d6b248fd2db92c9d8bd54d87331ace1e4c12fbf1bfb9ac1ba79b3237ff53b2",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:7b18f49ebf2d6b8a75eb6deb0900cef8a53407c09e1d4687623e50efbd7a95bd",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-06"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Slowed and Reverb Maker Privacy",
-    "description": "See what stays on your device when you edit audio and how Slowed and Reverb Maker handles visit counts and privacy requests.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "e4f417a0fee9191bc1b7f21b188ea53eed026b9bbdb7b6f999170e036ccccb80",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:ed522f10992db00766dda80661fdc04bc66c974f3b294556b193aed1240f79e2",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-06"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Slowed and Reverb Maker | Terms of Use",
-    "description": "Read the terms for using Slowed and Reverb Maker to edit and export your audio.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms of Use",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "dfed660c7189d3e6ee572203cf29557d83cbc204b923258ccc92be66bb0531e6",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:2dd7b1a61e2da5a2c65895bbf5db2dcc1e489e3eef1e3cf073f9df0f3d0bebbe",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-06"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Slowed and Reverb Maker | Contact",
-    "description": "Send a message about an audio result, a feature, a charge, or a privacy request through the Slowed and Reverb Maker contact form.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "358a0d4e3bff1d46d437bda5b406aa8daa47afd78dd88a5bd1242da4447a8745",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:6437ca66780e158a51404a5b7e8fdd3dbe50d0da285b25ffa21ff34a3bc05ecb",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-06"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Slowed and Reverb Maker | Free WAV Export",
+      "description": "Use Slowed and Reverb Maker to adjust your audio, hear the full reverb tail, and export a WAV. Single-file edits are free, with no account needed.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Slowed and Reverb Maker",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "54977c1a1e530afe524b72b77fcc0c907fdca00e6c3eced70dc7989925096358",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:f6e1d9919b2f912ffb5101bdbacff6fe731d4cb8e9065b85d10a7d237e5738df",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Slowed and Reverb Maker Pricing",
+      "description": "Compare Slowed and Reverb Maker pricing for monthly and yearly Pro billing, with batch WAV exports and saved custom presets.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "78d6b248fd2db92c9d8bd54d87331ace1e4c12fbf1bfb9ac1ba79b3237ff53b2",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:7b18f49ebf2d6b8a75eb6deb0900cef8a53407c09e1d4687623e50efbd7a95bd",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Slowed and Reverb Maker Privacy",
+      "description": "See what stays on your device when you edit audio and how Slowed and Reverb Maker handles visit counts and privacy requests.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e4f417a0fee9191bc1b7f21b188ea53eed026b9bbdb7b6f999170e036ccccb80",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:ed522f10992db00766dda80661fdc04bc66c974f3b294556b193aed1240f79e2",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Slowed and Reverb Maker | Terms of Use",
+      "description": "Read the terms for using Slowed and Reverb Maker to edit and export your audio.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Use",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "dfed660c7189d3e6ee572203cf29557d83cbc204b923258ccc92be66bb0531e6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:2dd7b1a61e2da5a2c65895bbf5db2dcc1e489e3eef1e3cf073f9df0f3d0bebbe",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Slowed and Reverb Maker | Contact",
+      "description": "Send a message about an audio result, a feature, a charge, or a privacy request through the Slowed and Reverb Maker contact form.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "358a0d4e3bff1d46d437bda5b406aa8daa47afd78dd88a5bd1242da4447a8745",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:6437ca66780e158a51404a5b7e8fdd3dbe50d0da285b25ffa21ff34a3bc05ecb",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    }
+  ],
   "nav": [
-  {
-    "label": "Maker",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Maker",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#542432",
-  "surface": "#381b24",
-  "text": "#fff5f3",
-  "accent": "#ffb1ba",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "responsive",
-  "motionMotifs": [],
-  "typeScale": 1.33,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1248,
-  "colors": {
     "background": "#542432",
     "surface": "#381b24",
     "text": "#fff5f3",
     "accent": "#ffb1ba",
-    "secondary": "#e2c2c8",
-    "gradient": {
-      "angle": 195,
-      "from": "#693542",
-      "to": "#874e5b"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [],
+    "typeScale": 1.33,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1248,
+    "colors": {
+      "background": "#542432",
+      "surface": "#381b24",
+      "text": "#fff5f3",
+      "accent": "#ffb1ba",
+      "secondary": "#e2c2c8",
+      "gradient": {
+        "angle": 195,
+        "from": "#693542",
+        "to": "#874e5b"
+      },
+      "font": "'DM Sans', sans-serif",
+      "headingFont": "'DM Sans', sans-serif"
     },
-    "font": "'DM Sans', sans-serif",
-    "headingFont": "'DM Sans', sans-serif"
+    "variantDefaults": {
+      "buttons": "Primary button: 48px solid pink with dark plum text. Seconda",
+      "controls": "Upload area: 2px dashed visible edge, Choose file button at",
+      "tool": "One bounded dark cherry card; file and settings share its to"
+    },
+    "aestheticDirection": "",
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Hear where the mix ends",
+      "lede": "Slow your audio and hear the whole reverb tail before you download the mix."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "variantDefaults": {
-    "buttons": "Primary button: 48px solid pink with dark plum text. Seconda",
-    "controls": "Upload area: 2px dashed visible edge, Choose file button at",
-    "tool": "One bounded dark cherry card; file and settings share its to"
-  },
-  "aestheticDirection": "",
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Hear where the mix ends",
-    "lede": "Slow your audio and hear the whole reverb tail before you download the mix."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
   "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
-      },
-      {
-        "type": "group",
-        "children": [
-          {
-            "type": "hero"
-          },
-          {
-            "type": "stack",
-            "children": [
-              {
-                "type": "tool",
-                "variant": "单一工作面，末拍后以两个端标标出完整尾音",
-                "source": "tool",
-                "capability": "single-mix"
-              },
-              {
-                "type": "tool",
-                "variant": "主动请求批量才替换单件面板",
-                "capability": "batch-mix"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "steps",
-        "source": "how-it-works"
-      },
-      {
-        "type": "gallery",
-        "source": "examples"
-      },
-      {
-        "type": "prose",
-        "source": "compatibility"
-      },
-      {
-        "type": "faq",
-        "source": "faq"
-      },
-      {
-        "type": "actions",
-        "source": "try-your-track"
-      },
-      {
-        "type": "footer"
-      }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/": {
     "root": {
       "type": "shell",
       "children": [
@@ -281,20 +223,26 @@
           "type": "nav"
         },
         {
-          "type": "hero"
-        },
-        {
           "type": "group",
           "children": [
             {
-              "type": "tool",
-              "source": "tool",
-              "capability": "single-mix"
+              "type": "hero"
             },
             {
-              "type": "tool",
-              "variant": "only upon a batch request",
-              "capability": "batch-mix"
+              "type": "stack",
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "单一工作面，末拍后以两个端标标出完整尾音",
+                  "source": "tool",
+                  "capability": "single-mix"
+                },
+                {
+                  "type": "tool",
+                  "variant": "主动请求批量才替换单件面板",
+                  "capability": "batch-mix"
+                }
+              ]
             }
           ]
         },
@@ -324,455 +272,527 @@
       ]
     }
   },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "cards",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "source": "comparison"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "prose",
-          "source": "trust"
-        },
-        {
-          "type": "footer"
-        }
-      ]
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "tool",
+                "source": "tool",
+                "capability": "single-mix"
+              },
+              {
+                "type": "tool",
+                "variant": "only upon a batch request",
+                "capability": "batch-mix"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "how-it-works"
+          },
+          {
+            "type": "gallery",
+            "source": "examples"
+          },
+          {
+            "type": "prose",
+            "source": "compatibility"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "source": "try-your-track"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "prose",
+            "source": "trust"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "what-to-include"
+          },
+          {
+            "type": "prose",
+            "source": "outside-scope"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "audio-rights"
+          },
+          {
+            "type": "prose",
+            "source": "your-copies"
+          },
+          {
+            "type": "prose",
+            "source": "policy-questions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "audio"
+          },
+          {
+            "type": "prose",
+            "source": "counts"
+          },
+          {
+            "type": "prose",
+            "source": "requests"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
     }
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "what-to-include"
-        },
-        {
-          "type": "prose",
-          "source": "outside-scope"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "audio-rights"
-        },
-        {
-          "type": "prose",
-          "source": "your-copies"
-        },
-        {
-          "type": "prose",
-          "source": "policy-questions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "audio"
-        },
-        {
-          "type": "prose",
-          "source": "counts"
-        },
-        {
-          "type": "prose",
-          "source": "requests"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  }
-},
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "single-mix",
-    "title": "Make your mix",
-    "jtbd": "Adjust the speed and reverb amount of a local audio file, play the original and the rendered mix through its full reverb tail, and download that mix as a WAV file.",
-    "inputs": [
-      {
-        "id": "track",
-        "kind": "file",
-        "label": "Choose audio file",
-        "required": true,
-        "typical": {
-          "kind": "song",
-          "profile": "Complete 3:00 stereo WAV, 44.1 kHz, 15.1 MB with vocals"
-        }
-      },
-      {
-        "id": "speed",
-        "kind": "number",
-        "label": "Speed"
-      },
-      {
-        "id": "wet",
-        "kind": "number",
-        "label": "Reverb amount"
-      }
-    ],
-    "output": {
-      "label": "Rendered mix",
-      "description": "Seekable final PCM buffer with dry and tail end times, used unchanged for WAV encoding."
-    },
-    "acceptance": [
-      {
-        "id": "hear-and-save",
-        "given": {
-          "speed": "0.80",
-          "wet": "55"
+    {
+      "id": "single-mix",
+      "title": "Make your mix",
+      "jtbd": "Adjust the speed and reverb amount of a local audio file, play the original and the rendered mix through its full reverb tail, and download that mix as a WAV file.",
+      "inputs": [
+        {
+          "id": "track",
+          "kind": "file",
+          "label": "Choose audio file",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "Complete 3:00 stereo WAV, 44.1 kHz, 15.1 MB with vocals"
+          }
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Dry end 0:05.00"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
+        {
+          "id": "speed",
+          "kind": "number",
+          "label": "Speed"
+        },
+        {
+          "id": "wet",
+          "kind": "number",
+          "label": "Reverb amount"
+        }
+      ],
+      "output": {
+        "label": "Rendered mix",
+        "description": "Seekable final PCM buffer with dry and tail end times, used unchanged for WAV encoding."
+      },
+      "acceptance": [
+        {
+          "id": "hear-and-save",
+          "given": {
+            "speed": "0.80",
+            "wet": "55"
           },
-          {
-            "do": "wait-for",
-            "target": "[data-final]",
-            "attr": "data-state",
-            "value": "ready",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "click",
-            "target": "Play original"
-          },
-          {
-            "do": "expect-audio"
-          },
-          {
-            "do": "click",
-            "target": "Pause original"
-          },
-          {
-            "do": "click",
-            "target": "Play mix"
-          },
-          {
-            "do": "expect-audio"
-          },
-          {
-            "do": "download",
-            "target": "Download WAV",
-            "type": "wav",
-            "minSeconds": 5.01
-          }
-        ],
-        "files": {
-          "track": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Dry end 0:05.00"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-final]",
+              "attr": "data-state",
+              "value": "ready",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "click",
+              "target": "Play original"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "click",
+              "target": "Pause original"
+            },
+            {
+              "do": "click",
+              "target": "Play mix"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "download",
+              "target": "Download WAV",
+              "type": "wav",
+              "minSeconds": 5.01
+            }
+          ],
+          "files": {
+            "track": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
           }
         }
-      }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Your audio stays on your device."
+    },
+    {
+      "id": "batch-mix",
+      "title": "Make a batch",
+      "jtbd": "Apply the same speed and reverb settings to up to ten selected local audio files and export each rendered mix as a WAV including its full reverb tail.",
+      "inputs": [
+        {
+          "id": "tracks",
+          "kind": "file",
+          "label": "Choose audio files",
+          "required": true,
+          "multiple": true,
+          "typical": {
+            "kind": "song",
+            "profile": "Two to ten three-minute stereo WAV songs, 15.1 MB each"
+          }
+        },
+        {
+          "id": "rate",
+          "kind": "number",
+          "label": "Speed"
+        },
+        {
+          "id": "amount",
+          "kind": "number",
+          "label": "Reverb amount"
+        }
+      ],
+      "output": {
+        "label": "Batch mixes",
+        "description": "One full-tail WAV per readable file, each with its own name, dry end and tail end."
+      },
+      "acceptance": [
+        {
+          "id": "two-wavs",
+          "given": {
+            "rate": "0.8",
+            "amount": "55"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Dry end 0:05.00"
+            }
+          ],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "tracks",
+              "fixture": "music-wav",
+              "count": 2
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-batch]",
+              "attr": "data-state",
+              "value": "ready",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-wav]",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "do": "download",
+              "target": "[data-wav='0']",
+              "type": "wav",
+              "minSeconds": 5.01
+            },
+            {
+              "do": "download",
+              "target": "[data-wav='1']",
+              "type": "wav",
+              "minSeconds": 5.01
+            }
+          ],
+          "files": {
+            "tracks": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Entitlement checks do not include audio or filenames."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Adjust the speed and reverb amount of a local audio file, play the original and the rendered mix through its full reverb tail, and download that mix as a WAV file.",
+      "Apply the same speed and reverb settings to up to ten selected local audio files and export each rendered mix as a WAV including its full reverb tail."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Your audio stays on your device."
+    "requiresAuth": true,
+    "requiresBilling": false
   },
-  {
-    "id": "batch-mix",
-    "title": "Make a batch",
-    "jtbd": "Apply the same speed and reverb settings to up to ten selected local audio files and export each rendered mix as a WAV including its full reverb tail.",
-    "inputs": [
-      {
-        "id": "tracks",
-        "kind": "file",
-        "label": "Choose audio files",
-        "required": true,
-        "multiple": true,
-        "typical": {
-          "kind": "song",
-          "profile": "Two to ten three-minute stereo WAV songs, 15.1 MB each"
-        }
-      },
-      {
-        "id": "rate",
-        "kind": "number",
-        "label": "Speed"
-      },
-      {
-        "id": "amount",
-        "kind": "number",
-        "label": "Reverb amount"
-      }
-    ],
-    "output": {
-      "label": "Batch mixes",
-      "description": "One full-tail WAV per readable file, each with its own name, dry end and tail end."
-    },
-    "acceptance": [
-      {
-        "id": "two-wavs",
-        "given": {
-          "rate": "0.8",
-          "amount": "55"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Dry end 0:05.00"
-          }
-        ],
-        "actions": [
-          {
-            "do": "upload",
-            "target": "tracks",
-            "fixture": "music-wav",
-            "count": 2
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-batch]",
-            "attr": "data-state",
-            "value": "ready",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-count",
-            "target": "[data-wav]",
-            "min": 2,
-            "max": 2
-          },
-          {
-            "do": "download",
-            "target": "[data-wav='0']",
-            "type": "wav",
-            "minSeconds": 5.01
-          },
-          {
-            "do": "download",
-            "target": "[data-wav='1']",
-            "type": "wav",
-            "minSeconds": 5.01
-          }
-        ],
-        "files": {
-          "tracks": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          }
-        }
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Entitlement checks do not include audio or filenames."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Adjust the speed and reverb amount of a local audio file, play the original and the rendered mix through its full reverb tail, and download that mix as a WAV file.","Apply the same speed and reverb settings to up to ten selected local audio files and export each rendered mix as a WAV including its full reverb tail."],"requiresAuth":true,"requiresBilling":false},
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "89a19b28671f4541d0c2e03f942f2938bbe231608dab78945fb1dac9985c780c",
   "assetPlan": [
-  {
-    "path": "/images/listening.png",
-    "subject": "Musician listening through headphones",
-    "purpose": "",
-    "alt": "Musician listening through headphones",
-    "source": "https://images.pexels.com/photos/5650531/pexels-photo-5650531.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/close-up-of-headphones-hanging-on-a-metal-wall-5650531/",
-    "license": "pexels-license",
-    "attribution": "cottonbro studio via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": ""
-  },
-  {
-    "path": "/images/beat.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "Drummer striking a snare",
-    "source": "https://images.pexels.com/photos/28965355/pexels-photo-28965355.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/close-up-of-drumsticks-on-snare-drum-in-black-and-white-28965355/",
-    "license": "pexels-license",
-    "attribution": "Алина Гуцанц via Pexels",
-    "kind": "decorative",
-    "role": "gallery-media",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": ""
-  },
-  {
-    "path": "/images/cut.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "Video editor at work",
-    "source": "https://images.pexels.com/photos/11025649/pexels-photo-11025649.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/computer-monitor-beside-a-laptop-11025649/",
-    "license": "pexels-license",
-    "attribution": "Amar Preciado via Pexels",
-    "kind": "decorative",
-    "role": "gallery-media",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": ""
-  },
-  {
-    "path": "/images/check.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "Listening to audio on a phone",
-    "source": "https://images.pexels.com/photos/4114807/pexels-photo-4114807.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/silver-iphone-6-with-earphones-on-gray-surface-4114807/",
-    "license": "pexels-license",
-    "attribution": "Castorly Stock via Pexels",
-    "kind": "decorative",
-    "role": "gallery-media",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": ""
-  },
-  {
-    "path": "/images/entities/payment-schedule.svg",
-    "subject": "Payment schedule",
-    "purpose": "",
-    "alt": "Payment schedule",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "payment-schedule",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/listening.png",
+      "subject": "Musician listening through headphones",
+      "purpose": "",
+      "alt": "Musician listening through headphones",
+      "source": "https://images.pexels.com/photos/5650531/pexels-photo-5650531.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-of-headphones-hanging-on-a-metal-wall-5650531/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/beat.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "Drummer striking a snare",
+      "source": "https://images.pexels.com/photos/28965355/pexels-photo-28965355.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-of-drumsticks-on-snare-drum-in-black-and-white-28965355/",
+      "license": "pexels-license",
+      "attribution": "Алина Гуцанц via Pexels",
+      "kind": "decorative",
+      "role": "gallery-media",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/cut.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "Video editor at work",
+      "source": "https://images.pexels.com/photos/11025649/pexels-photo-11025649.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/computer-monitor-beside-a-laptop-11025649/",
+      "license": "pexels-license",
+      "attribution": "Amar Preciado via Pexels",
+      "kind": "decorative",
+      "role": "gallery-media",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/check.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "Listening to audio on a phone",
+      "source": "https://images.pexels.com/photos/4114807/pexels-photo-4114807.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/silver-iphone-6-with-earphones-on-gray-surface-4114807/",
+      "license": "pexels-license",
+      "attribution": "Castorly Stock via Pexels",
+      "kind": "decorative",
+      "role": "gallery-media",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/entities/payment-schedule.svg",
+      "subject": "Payment schedule",
+      "purpose": "",
+      "alt": "Payment schedule",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "payment-schedule",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#542432;--surface:#381B24;--text:#FFF5F3;--accent:#FFB1BA;--secondary:#E2C2C8;--ink:#241019;--section:48px}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:17px/1.55 'DM Sans',Arial,sans-serif}.container{width:min(1248px,92%);margin-inline:auto}.section{margin-block:var(--section)}h1,h2,h3,.lead{text-wrap:balance}h1{font-size:clamp(40px,5.7vw,82px);line-height:1.02;letter-spacing:-.055em}h2{font-size:30px}h3{font-size:24px}small,figcaption{font-size:15px}p,li{max-width:72ch;text-wrap:pretty}.tool{background:var(--surface);padding:clamp(16px,2vw,28px);border-radius:16px}.action,details[open]{position:static;height:auto;clear:both}.action{margin-top:20px}details:not([open])>:not(summary){display:none}.pick.drag-over,.drop.drag-over .pick{background:var(--accent);color:var(--ink);border:2px solid white}.drop.drag-over{border-style:solid}button,.pick{min-height:48px;border-radius:6px}button:active,.pick:active{background:#d78e9a;color:var(--ink);transform:translateY(2px)}button[aria-pressed=true].transport-toggle{background:var(--accent);color:var(--ink);border:2px solid var(--accent)}button:disabled,[aria-disabled=true]{background:#a97d87;color:var(--ink)}:focus-visible,.pick:focus-within{outline:3px solid white;outline-offset:3px}input[type=range]:active::-webkit-slider-thumb{background:white;outline:3px solid var(--accent)}progress{appearance:none;border:none;background:#977781;width:100%;height:10px;border-radius:4px}progress::-webkit-progress-bar{background:#977781}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}html[data-state^=result] .wave{animation:tail-arrives 180ms ease-out}@keyframes tail-arrives{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "single-mix",
-    "batch-mix"
+    "executableCapabilityIds": [
+      "single-mix",
+      "batch-mix"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap"],
   "ogImage": "/images/listening.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Editor",
-    "links": [
-      {
-        "label": "Make a mix",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Help",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Use",
-        "href": "/terms/"
-      }
+    {
+      "title": "Editor",
+      "links": [
+        {
+          "label": "Make a mix",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Use",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Keep your original recording.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
     ]
   }
-],
-  "footerNote": "Keep your original recording."
 }

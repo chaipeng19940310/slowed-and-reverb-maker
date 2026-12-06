@@ -29,10 +29,10 @@ async function grantForInvoice(env, event) { const invoice = event.data.object; 
 export async function handleApi(request, env, url) {
   const path = url.pathname;
   try {
-    if (path === "/api/auth/config" && request.method === "GET") { const connected = !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET); return json({ auth_methods: ["google"], connected, sign_in_ready: connected, provider: "google" }); }
+    if (path === "/api/auth/config" && request.method === "GET") { const connected = !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET); return json({ sign_in_ready: connected }); }
     if (path === "/api/auth/google/start" && request.method === "GET") {
+      if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return json({ error: "google_auth_not_configured" }, 409);
       if (!sameOrigin(request, url)) return error("forbidden", 403, "Start sign-in from this site.");
-      if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return redirect("/?auth=google_not_connected");
       if (!await rateLimit(env, request, "auth", 20, 600)) return error("rate_limited", 429, "Too many sign-in attempts. Try again later.");
       const state = random(), browser = random(), next = localNext(url.searchParams.get("returnTo"));
       await env.DB.prepare("INSERT INTO oauth_states (state_hash,browser_hash,next_path,expires_at) VALUES (?,?,?,?)").bind(await hash(state), await hash(browser), next, now() + 600).run();

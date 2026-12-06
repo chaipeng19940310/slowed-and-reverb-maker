@@ -164,11 +164,12 @@ img, svg { max-width: 100%; }
 
 /* --- inner pages --- */
 .doc-hero { padding: 52px 0 8px; }
-.doc-hero h1 { font-size: 36px; margin: 0 0 14px; }
-.doc-body { padding-top: 28px; max-width: 760px; }
-.doc-body h2 { font-size: 24px; margin: 0 0 12px; }
-.doc-body section + section { margin-top: 44px; }
-.doc-body ul, .doc-body ol { max-width: 72ch; padding-left: 22px; }
+.doc-hero h1 { font-size: var(--text-display, 44px); margin: 0 0 14px; }
+.doc-body { padding-top: 56px; max-width: 62ch; }
+.doc-body h2 { font-size: 24px; margin: 0 0 12px; max-width: 34ch; }
+.doc-body section + section { margin-top: 56px; }
+.doc-body ul, .doc-body ol { max-width: 62ch; padding-left: 22px; }
+.doc-points li + li { margin-top: 0.45em; }
 .doc-body li { margin: 8px 0; }
 
 .plan-grid {
@@ -226,7 +227,7 @@ img, svg { max-width: 100%; }
 .faq-list { max-width: 760px; display: grid; gap: 10px; margin-top: 18px; }
 .faq-item { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-step); }
 .faq-item summary { padding: 14px 18px; cursor: pointer; font-weight: 600; min-height: 24px; }
-.faq-item p { padding: 0 18px 14px; margin: 0; max-width: 72ch; }
+.faq-item p { padding: 0 18px 14px; margin: 0; max-width: 62ch; }
 
 .closing-back { padding-bottom: 8px; }
 
@@ -256,10 +257,10 @@ img, svg { max-width: 100%; }
   margin: 0 auto;
   padding: 0 24px;
 }
-.lede { color: var(--muted); max-width: 62ch; }
+.lede { color: var(--muted); max-width: 62ch; text-wrap: balance; }
 .prose h2 { font-size: 26px; margin: 0 0 14px; }
-.prose p { margin: 0 0 14px; max-width: 72ch; }
-.prose ul, .prose ol { max-width: 72ch; padding-left: 22px; }
+.prose p { margin: 0 0 14px; max-width: 62ch; }
+.prose ul, .prose ol { max-width: 62ch; padding-left: 22px; }
 .prose li { margin: 7px 0; }
 .section { padding: 56px 0 0; }
 
@@ -295,6 +296,7 @@ img, svg { max-width: 100%; }
 }
 .btn-quiet {
   background: transparent;
+  cursor: pointer;
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -305,16 +307,16 @@ img, svg { max-width: 100%; }
 /* --- page frame --- */
 .page { min-height: 100vh; display: flex; flex-direction: column; }
 .page > main { flex: 1; width: 100%; }
-.hero { padding: 44px 0 8px; }
+.hero { padding: 20px 0 8px; }
 .hero-inner, .section-inner {
   max-width: var(--content-width);
   margin: 0 auto;
   padding: 0 24px;
 }
 .hero h1 { font-size: clamp(32px, 4.6vw, 50px); margin: 0 0 12px; max-width: 22ch; }
-.hero .lede { margin: 0 0 26px; }
+.hero .lede { margin: 18px 0 26px; }
 .section h2 { font-size: 27px; margin: 0 0 14px; max-width: 34ch; }
-.section-body { max-width: 72ch; margin: 0; color: var(--ink); }
+.section-body { max-width: 62ch; margin: 0; color: var(--ink); }
 .section .prose p, .section p.section-body { color: var(--ink); }
 
 .step-list, .point-list {
@@ -350,7 +352,11 @@ img, svg { max-width: 100%; }
 .point-list li { padding-left: 24px; position: relative; }
 .point-list li::before { content: "•"; position: absolute; left: 4px; color: var(--accent); }
 .step-list h3, .point-list h3 { margin: 0 0 4px; font-size: 18px; }
-.step-list p, .point-list p { margin: 0; max-width: 68ch; }
+.step-list p, .point-list p { margin: 0; max-width: 62ch; }
+.section-figure { margin: 20px 0 0; max-width: 620px; }
+.section-figure img { width: auto; max-width: 100%; max-height: 440px; height: auto; display: block; border-radius: 12px; }
+.section-figure figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.step-figure { display: block; width: auto; max-width: 100%; max-height: 360px; height: auto; border-radius: 12px; margin-top: 14px; }
 
 .body-link { color: var(--accent); }
 .example-credit a { color: var(--accent); text-decoration: underline; }
