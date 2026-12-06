@@ -1,0 +1,16 @@
+{
+  "name": "Slowed and Reverb Maker",
+  "short_name": "Slowed and Reverb Maker",
+  "description": "Slow down your audio, shape the reverb, and hear the full tail before downloading your WAV. Your audio stays in your browser.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#542432",
+  "theme_color": "#542432",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

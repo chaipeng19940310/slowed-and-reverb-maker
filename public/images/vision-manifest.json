@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-06T20:14:55.134Z",
+  "assets": {
+    "/images/beat.png": {
+      "path": "/images/beat.png",
+      "width": 864,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#999999",
+        "#d6d6d6",
+        "#c9c9c9",
+        "#767676",
+        "#2b2b2b"
+      ],
+      "contentDescription": "Black-and-white close-up of a drummer's hands holding sticks resting on a snare drum; grainy, shallow depth of field.",
+      "subjectTags": [
+        "drums",
+        "snare",
+        "hands",
+        "drumsticks",
+        "black-and-white",
+        "music"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 65,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T20:14:55.134Z",
+      "sourceEtag": "d56f36c3656df96afa1d20d26a54b799"
+    },
+    "/images/check.png": {
+      "path": "/images/check.png",
+      "width": 1880,
+      "height": 1232,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#393434",
+        "#312c29",
+        "#474447",
+        "#2c2724",
+        "#423c3c"
+      ],
+      "contentDescription": "A smartphone on a dark textured surface displaying a music player with the song Twilight Zone by Golden Earring, next to coiled white wired earbuds.",
+      "subjectTags": [
+        "smartphone",
+        "music-app",
+        "earbuds",
+        "audio",
+        "playback"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T20:14:55.134Z",
+      "sourceEtag": "6d5a385fd6af1a8f7ad481f455304047"
+    },
+    "/images/cut.png": {
+      "path": "/images/cut.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#382b1b",
+        "#680801",
+        "#260a03",
+        "#7d5a47",
+        "#594637"
+      ],
+      "contentDescription": "A desk in warm red lighting with a monitor showing a video editing timeline, a keyboard, mouse, and a partially visible laptop.",
+      "subjectTags": [
+        "video-editing",
+        "monitor",
+        "timeline",
+        "desk",
+        "workspace"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 75,
+      "suitableRoles": [
+        "section-media",
+        "hero-subject",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T20:14:55.134Z",
+      "sourceEtag": "0e16e850d150e7374c1bb408a074177a"
+    },
+    "/images/listening.png": {
+      "path": "/images/listening.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#080807",
+        "#171717",
+        "#060d14",
+        "#081119",
+        "#262629"
+      ],
+      "contentDescription": "A pair of black Audio-Technica over-ear headphones hanging on a perforated dark music stand, with a blurred person and blue background behind.",
+      "subjectTags": [
+        "headphones",
+        "music",
+        "audio-equipment",
+        "studio",
+        "dark"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T20:14:55.134Z",
+      "sourceEtag": "1028cacbf461676d79fe7cc4976bc8cb"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-06T20:14:55.134Z"
+  }
+}

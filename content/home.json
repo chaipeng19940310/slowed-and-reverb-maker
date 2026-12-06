@@ -1,0 +1,163 @@
+{
+  "title": "Slowed and Reverb Maker | Free WAV Export",
+  "description": "Use Slowed and Reverb Maker to adjust your audio, hear the full reverb tail, and export a WAV. Single-file edits are free, with no account needed.",
+  "h1": "Slowed and Reverb Maker",
+  "heroText": "Slow down a local audio file and hear the full reverb tail before you download the mix. Slowed and Reverb Maker is free for single-file edits, with no account needed.",
+  "ctas": [
+    {
+      "label": "Hear the example",
+      "href": "/#examples",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Make your mix",
+      "body": "Compare the original with your mix and download the result as a WAV. To apply one set of edits to a group of files, see [batch export plans](/pricing/)."
+    },
+    {
+      "id": "how-it-works",
+      "title": "Set the pace first",
+      "body": "Make the timing decision before you pick a reverb amount. That way you can judge the space between beats at the tempo you intend to use.",
+      "steps": [
+        {
+          "title": "Start with the cut",
+          "body": "Choose a local copy of the track you want under your video. If you already have a timed cut, note where your strongest beat needs to land before you change the playback speed."
+        },
+        {
+          "title": "Check the pitch",
+          "body": "Listen for a lower voice or bass note as you slow the track. Changing the playback rate this way shifts pitch as well as timing; see this [playback rate reference](https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/playbackRate)."
+        },
+        {
+          "title": "Listen between beats",
+          "body": "Add reverb gradually. If the sound from one drum hit seems to cover the next, back off the effect until the rhythm is clear again."
+        },
+        {
+          "title": "Leave room in the cut",
+          "body": "When you bring the mix into your video, place the last beat where you want it and leave time after it. A cut on the beat itself can remove the fade you just made."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Hear the last hit",
+      "body": "A short percussion phrase makes the change easy to hear. Compare the original with the rendered version, paying particular attention to the space after the last hit.",
+      "items": [
+        {
+          "title": "Original",
+          "body": "Count the taps before the final hit. They give you a reference for how far apart the beats sound before the edit."
+        },
+        {
+          "title": "Rendered mix",
+          "body": "Listen for the sound that remains after the last tap. The waveform marks the last hit and the point where the sound ends."
+        },
+        {
+          "title": "Watch the ending",
+          "body": "Follow the playhead in the video to hear the fade while you see how long it lasts."
+        }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "title": "Choose a readable file",
+      "body": "Browser processing keeps your source audio on your device. A file must be readable by your browser before it can be edited.",
+      "items": [
+        {
+          "title": "Check the complete file",
+          "body": "If a file is still syncing, wait until the local copy is complete. Browser audio decoding needs [the whole file](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData), not a fragment."
+        },
+        {
+          "title": "Check the encoding",
+          "body": "If the browser cannot read the file, try another local copy that plays on the same device. Renaming the extension won't change how the sound inside the file was encoded."
+        },
+        {
+          "title": "Check device memory",
+          "body": "A small compressed file can take more memory once decoded. If rendering stalls, try a shorter section of the track or a device with more available memory."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Common questions",
+      "body": "Check the mix against the rest of your project before you publish. A fade that sounds clear on its own can disappear under dialogue."
+    },
+    {
+      "id": "try-your-track",
+      "title": "Make your own mix",
+      "body": "[Make a mix](#tool)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does a mix sound different on my phone speaker?",
+      "answer": "A small speaker can make quiet details in the fade harder to hear. Check the ending on the speaker your audience is likely to use, and use headphones to hear how far the fade actually extends."
+    },
+    {
+      "question": "What should I note if I want to match this sound next time?",
+      "answer": "Write down the speed and reverb settings. Treat those settings as a starting preset for your next track: a recording with more room sound may need less added reverb."
+    },
+    {
+      "question": "Does editing a track give me permission to post it?",
+      "answer": "No. Slowing a track or adding reverb doesn't give you permission to publish it. Use a recording you own or have permission to use, and check the [Terms of Use](/terms/) before sharing it."
+    },
+    {
+      "question": "Can I undo the edit after downloading?",
+      "answer": "No. The download is a separate mix and does not replace your original file. Start from the original if you want to try a different edit."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Slowed and Reverb Maker",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does a mix sound different on my phone speaker?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A small speaker can make quiet details in the fade harder to hear. Check the ending on the speaker your audience is likely to use, and use headphones to hear how far the fade actually extends."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I note if I want to match this sound next time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write down the speed and reverb settings. Treat those settings as a starting preset for your next track: a recording with more room sound may need less added reverb."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does editing a track give me permission to post it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Slowing a track or adding reverb doesn't give you permission to publish it. Use a recording you own or have permission to use, and check the <a href=\"https://site.example/terms/\">Terms of Use</a> before sharing it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I undo the edit after downloading?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The download is a separate mix and does not replace your original file. Start from the original if you want to try a different edit."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

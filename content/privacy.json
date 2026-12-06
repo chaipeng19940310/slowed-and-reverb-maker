@@ -1,0 +1,62 @@
+{
+  "title": "Slowed and Reverb Maker Privacy",
+  "description": "See what stays on your device when you edit audio and how Slowed and Reverb Maker handles visit counts and privacy requests.",
+  "h1": "Privacy",
+  "heroText": "Slowed and Reverb Maker is an independent site run by its owner. This policy explains what stays on your device and what the site receives.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "audio",
+      "title": "Your audio stays local",
+      "body": "The [audio editor](/) reads, plays and renders your tracks in your browser without uploading them. Temporary audio is released when you replace the source or close the page; downloaded copies stay wherever you saved them."
+    },
+    {
+      "id": "counts",
+      "title": "Usage counts and logs",
+      "body": "The site uses aggregate counts to understand which pages and editor actions people use. Hosting security logs are separate from those counts.",
+      "items": [
+        {
+          "title": "Usage counts",
+          "body": "The counts have no session identifiers and do not include audio, filenames, waveform data, file properties or text you enter. The editor does not use third-party analytics scripts or tracking cookies."
+        },
+        {
+          "title": "Hosting security",
+          "body": "The hosting provider may log web requests to keep the site secure. These logs are not used to measure editor activity."
+        }
+      ]
+    },
+    {
+      "id": "requests",
+      "title": "Privacy questions and requests",
+      "body": "Use the form on the [Contact page](/contact/) to ask about your information, request deletion or ask about hosting logs. Describe what you want us to look into, but do not send an audio file or payment details.",
+      "items": [
+        {
+          "title": "Advertising",
+          "body": "The site does not sell personal information or share it for advertising based on your activity across different sites."
+        },
+        {
+          "title": "Children",
+          "body": "The site is not directed to children under 13. If you believe a child sent personal information through the contact form, use that form to let us know."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Slowed and Reverb Maker",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Privacy",
+        "item": "https://site.example/privacy/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Slowed and Reverb Maker | Terms of Use",
+  "description": "Read the terms for using Slowed and Reverb Maker to edit and export your audio.",
+  "h1": "Terms of Use",
+  "heroText": "Slowed and Reverb Maker is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "audio-rights",
+      "title": "Permission to edit audio",
+      "body": "Use only audio you have permission to edit. Before sharing an export, make sure you have permission to share the edited recording."
+    },
+    {
+      "id": "your-copies",
+      "title": "Keep the original",
+      "body": "Keep your source file and save any WAV download you want to use later. A preview is not a backup."
+    },
+    {
+      "id": "policy-questions",
+      "title": "Questions about these terms",
+      "body": "Use the [contact form](/contact/) for questions about these terms. Read the [privacy policy](/privacy/) for how the site handles personal information."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Slowed and Reverb Maker",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Terms of Use",
+            "item": "https://site.example/terms/"
+          }
+        ]
+      }
+    ]
+  }
+}
