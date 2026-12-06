@@ -1,1 +1,8 @@
-{}
+{
+  "/images/listening.png": {
+    "src": "/images/derived/share/listening.12e40adb.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "12e40adbd4bb1096fd1a951669a56e796697db0a3defb574c0856ebd2c8fc27e"
+  }
+}

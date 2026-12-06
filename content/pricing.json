@@ -5,18 +5,16 @@
   "heroText": "Choose Pro if you regularly apply the same effect to several tracks. For a single edit, [try the free WAV export](/).",
   "ctas": [
     {
-      "label": "Choose monthly Pro",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro"
+      "label": "Monthly Pro (coming soon)",
+      "href": "/pricing/#plans",
+      "primary": false,
+      "action": "coming_soon"
     },
     {
-      "label": "Choose yearly Pro",
-      "href": "/pricing/",
+      "label": "Yearly Pro (coming soon)",
+      "href": "/pricing/#plans",
       "primary": false,
-      "action": "checkout",
-      "product": "pro_yearly"
+      "action": "coming_soon"
     }
   ],
   "sections": [

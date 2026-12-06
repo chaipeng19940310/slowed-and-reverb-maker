@@ -1,46 +1,55 @@
 {
-  "title": "Slowed and Reverb Maker | Terms of Use",
-  "description": "Read the terms for using Slowed and Reverb Maker to edit and export your audio.",
-  "h1": "Terms of Use",
-  "heroText": "Slowed and Reverb Maker is an independent site run by its owner.",
+  "title": "Terms of Service — Slowed and Reverb Maker",
+  "description": "Terms of Service for Slowed and Reverb Maker: data practices, commitments, and how to reach the operator.",
+  "h1": "Terms of Service",
+  "heroText": "This page states the terms of service for Slowed and Reverb Maker. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "audio-rights",
-      "title": "Permission to edit audio",
-      "body": "Use only audio you have permission to edit. Before sharing an export, make sure you have permission to share the edited recording."
+      "id": "terms",
+      "title": "Terms",
+      "body": "By using Slowed and Reverb Maker you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use; use beyond the free allowance needs an account, and the price, renewal, cancellation and refund of a paid plan are as stated on the pricing page and in the refund policy."
     },
     {
-      "id": "your-copies",
-      "title": "Keep the original",
-      "body": "Keep your source file and save any WAV download you want to use later. A preview is not a backup."
+      "id": "acceptable-use",
+      "title": "Acceptable Use",
+      "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe anyone else's copyright or other rights, do not try to disrupt, overload or get around how the site works, and do not scrape it at volume with automated tools. Use that breaks these rules may be blocked."
     },
     {
-      "id": "policy-questions",
-      "title": "Questions about these terms",
-      "body": "Use the [contact form](/contact/) for questions about these terms. Read the [privacy policy](/privacy/) for how the site handles personal information."
+      "id": "your-content",
+      "title": "Your Content",
+      "body": "Files, text and settings you provide stay yours. The site uses them only to do the processing you asked for, and processing that runs in your browser does not send your content to the operator. You are responsible for the content you provide and for how you use the results."
+    },
+    {
+      "id": "intellectual-property",
+      "title": "Intellectual Property",
+      "body": "The site's text, design, code and images belong to the operator of Slowed and Reverb Maker or its licensors. You may use the results you create with the site's tools for personal or commercial purposes; you may not copy or resell the site itself without permission."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No Warranty",
+      "body": "The site is provided “as is”, without warranties of any kind, express or implied, including accuracy of results, fitness for a particular purpose, or uninterrupted availability. Treat results as a starting point and check them before relying on them for anything important."
+    },
+    {
+      "id": "limitation-of-liability",
+      "title": "Limitation Of Liability",
+      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files."
+    },
+    {
+      "id": "changes-to-these-terms",
+      "title": "Changes To These Terms",
+      "body": "These terms may change as the site changes. The updated terms are published on this page and apply from then on; continuing to use the site after an update means you accept them."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Slowed and Reverb Maker",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Terms of Use",
-            "item": "https://site.example/terms/"
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "dateModified": "2026-12-06"
   }
 }

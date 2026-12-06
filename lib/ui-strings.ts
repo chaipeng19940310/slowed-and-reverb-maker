@@ -1,54 +1,174 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// The words the site's own code writes for a visitor: tool labels, states,
+// errors and chrome. Page copy lives in content/*.json. A client tool receives
+// these as props (uiStringsFor) and never imports lib/site-config.
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+export type MixPreset = { id: string; name: string; speed: number; wet: number };
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+export type MixStrings = {
+  chooseFile: string;
+  fileAria: string;
+  dropEmpty: string;
+  formatHint: string;
+  listenExample: string;
+  rePick: string;
+  errorUnreadable: string;
+  errorTooLarge: string;
+  errorRender: string;
+  notReadyNoFile: string;
+  notReadyPress: string;
+  workingLabel: string;
+  workingTitle: string;
+  progressAria: string;
+  stageRead: string;
+  stageRender: string;
+  stageEncode: string;
+  stageReady: string;
+  speedLabel: string;
+  reverbLabel: string;
+  presetsLabel: string;
+  presets: readonly MixPreset[];
+  auditionAria: string;
+  paramsTemplate: string;
+  resetButton: string;
+  renderLabel: string;
+  downloadWav: string;
+  redoLabel: string;
+  playLabel: string;
+  pauseLabel: string;
+  seekLabel: string;
+  waveAria: string;
+  dryEndLabel: string;
+  tailEndLabel: string;
+  mixAudition: string;
+  originalAudition: string;
+  batchChoose: string;
+  batchAria: string;
+  batchHint: string;
+  batchEmpty: string;
+  batchLoaded: string;
+  batchRender: string;
+  batchWorking: string;
+  batchStage: string;
+  batchEncoding: string;
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
+const primary = {
+  skipToContent: "Skip to the tool",
+  brandTitle: "Slowed and Reverb Maker",
+  signIn: "Sign in",
+  menuLabel: "Menu",
+
+  chooseFile: "Choose file",
+  fileAria: "Choose the audio file to slow down",
+  dropEmpty: "Drop your audio file here",
+  formatHint: "WAV or MP3, up to 100 MB",
+  listenExample: "Load the example track",
+  rePick: "Choose another file",
+  errorUnreadable: "This file could not be read.",
+  errorTooLarge: "That file is over 100 MB. Choose a shorter or more compressed copy.",
+  errorRender: "Rendering failed on this device. Try a shorter section or reload the page.",
+  notReadyNoFile: "Add an audio file",
+  notReadyPress: "Choose a readable file",
+  workingLabel: "Rendering…",
+  workingTitle: "Rendering the reverb tail",
+  progressAria: "Whole job progress",
+  stageRead: "Read",
+  stageRender: "Render",
+  stageEncode: "Encode",
+  stageReady: "Ready",
+  speedLabel: "Speed",
+  reverbLabel: "Reverb amount",
+  presetsLabel: "Presets",
+  presets: [
+    { id: "night-drive", name: "Night Drive", speed: 0.8, wet: 55 },
+    { id: "tape-bedroom", name: "Tape Bedroom", speed: 0.85, wet: 40 },
+    { id: "cathedral-hall", name: "Cathedral Hall", speed: 0.72, wet: 85 },
+  ],
+  paramsTemplate: "{speed}× speed · {wet}% reverb",
+  resetButton: "Reset",
+  renderLabel: "Render mix",
+  downloadWav: "Download WAV",
+  redoLabel: "Try different settings",
+  playLabel: "Play mix",
+  pauseLabel: "Pause mix",
+  seekLabel: "Play position",
+  waveAria: "Rendered mix waveform",
+  dryEndLabel: "Dry end",
+  tailEndLabel: "Tail end",
+  mixAudition: "Mix",
+  originalAudition: "Original",
+  auditionAria: "Original or mix",
+  batchChoose: "Choose files",
+  batchAria: "Choose audio files to render together",
+  batchHint: "Every file gets the same speed and reverb settings, each as its own WAV.",
+  batchEmpty: "No files yet",
+  batchLoaded: "{n} file(s) ready",
+  batchRender: "Render all mixes",
+  batchWorking: "Rendering {done} of {total}…",
+  batchStage: "Reading and rendering",
+  batchEncoding: "Encoding WAVs",
+} as const;
+
+const chromeStrings = {
+  signIn: "Sign in",
+};
+
+const en: UiStrings = {
+  ...primary,
+  chooseFile: primary.chooseFile,
+  fileAria: primary.fileAria,
+  dropEmpty: primary.dropEmpty,
+  formatHint: primary.formatHint,
+  listenExample: primary.listenExample,
+  rePick: primary.rePick,
+  errorUnreadable: primary.errorUnreadable,
+  errorTooLarge: primary.errorTooLarge,
+  errorRender: primary.errorRender,
+  notReadyNoFile: primary.notReadyNoFile,
+  notReadyPress: primary.notReadyPress,
+  workingLabel: primary.workingLabel,
+  workingTitle: primary.workingTitle,
+  progressAria: primary.progressAria,
+  stageRead: primary.stageRead,
+  stageRender: primary.stageRender,
+  stageEncode: primary.stageEncode,
+  stageReady: primary.stageReady,
+  speedLabel: primary.speedLabel,
+  reverbLabel: primary.reverbLabel,
+  presetsLabel: primary.presetsLabel,
+  presets: primary.presets,
+  paramsTemplate: primary.paramsTemplate,
+  resetButton: primary.resetButton,
+  renderLabel: primary.renderLabel,
+  downloadWav: primary.downloadWav,
+  redoLabel: primary.redoLabel,
+  playLabel: primary.playLabel,
+  pauseLabel: primary.pauseLabel,
+  seekLabel: primary.seekLabel,
+  waveAria: primary.waveAria,
+  dryEndLabel: primary.dryEndLabel,
+  tailEndLabel: primary.tailEndLabel,
+  mixAudition: primary.mixAudition,
+  originalAudition: primary.originalAudition,
+  batchChoose: primary.batchChoose,
+  batchAria: primary.batchAria,
+  batchHint: primary.batchHint,
+  batchEmpty: primary.batchEmpty,
+  batchLoaded: primary.batchLoaded,
+  batchRender: primary.batchRender,
+  batchWorking: primary.batchWorking,
+  batchStage: primary.batchStage,
+  batchEncoding: primary.batchEncoding,
+};
+
+const languages: Record<string, UiStrings> = { en };
+
+export type UiStrings = MixStrings & typeof chromeStrings & { brandTitle: string; skipToContent: string; menuLabel: string };
+
 export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
+  return languages[language] ?? en;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+export function formatUsd(amount: number, currency = "USD"): string {
+  return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(amount);
 }

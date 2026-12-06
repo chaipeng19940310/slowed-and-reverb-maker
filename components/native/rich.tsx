@@ -1,0 +1,79 @@
+import type { ReactNode } from "react";
+import type { PageContent } from "../../lib/content";
+
+export type CopySection = PageContent["sections"][number];
+
+/** Links inside approved body copy render as real anchors. */
+export function Rich({ text, className }: { text: string; className?: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return (
+    <p className={className ?? "section-body"}>
+      {parts.map((part, i) => {
+        const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (match) {
+          const href = match[2];
+          const external = /^https?:/.test(href);
+          return (
+            <a
+              key={i}
+              href={href}
+              className="body-link"
+              {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+            >
+              {match[1]}
+            </a>
+          );
+        }
+        return <span key={i}>{part}</span>;
+      })}
+    </p>
+  );
+}
+
+/** The page's approved sections, in the array's order, as one reading flow. */
+export function ProseSections({ sections }: { sections: readonly CopySection[] }) {
+  return (
+    <>
+      {sections.map((section) => (
+        <section key={section.id} id={section.id} className="doc-section">
+          <h2>{section.title}</h2>
+          {section.body ? <Rich text={section.body} /> : null}
+          {section.items?.length ? (
+            <ul className="doc-points">
+              {section.items.map((item) => (
+                <li key={item.title}>
+                  <h3>{item.title}</h3>
+                  <Rich text={item.body} />
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {section.steps?.length ? (
+            <ol className="doc-points">
+              {section.steps.map((step) => (
+                <li key={step.title}>
+                  <h3>{step.title}</h3>
+                  <Rich text={step.body} />
+                </li>
+              ))}
+            </ol>
+          ) : null}
+        </section>
+      ))}
+    </>
+  );
+}
+
+/** One closing band that returns the visitor to the tool with its own verb. */
+export function BackToTool({ label, line }: { label: ReactNode; line?: ReactNode }) {
+  return (
+    <section className="closing-band">
+      <div className="closing-inner">
+        {line ? <p className="closing-line">{line}</p> : null}
+        <a href="/" className="btn btn-primary closing-action">
+          {label}
+        </a>
+      </div>
+    </section>
+  );
+}

@@ -39,6 +39,11 @@
           "body": "The site is not directed to children under 13. If you believe a child sent personal information through the contact form, use that form to let us know."
         }
       ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
