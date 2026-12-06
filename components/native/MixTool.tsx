@@ -1,0 +1,814 @@
+"use client";
+
+/**
+ * The slowed + reverb instrument: decode locally, render one buffer that holds
+ * the slowed audio plus its full convolution tail, audition and encode that
+ * same buffer for the download.
+ */
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { MixStrings } from "@/lib/ui-strings";
+
+type Phase = "idle" | "decoding" | "rendering" | "encoding" | "ready" | "error";
+
+export interface Rendered {
+  buffer: AudioBuffer;
+  dryEnd: number;
+  tailEnd: number;
+  speed: number;
+  wet: number;
+  name: string;
+  url: string;
+  bytes: number;
+}
+
+const MAX_BYTES = 100 * 1024 * 1024;
+const MIN_SPEED = 0.5;
+const MAX_SPEED = 1.5;
+const TAIL_SECONDS = 2.6;
+
+function formatTime(seconds: number): string {
+  const s = Math.max(0, seconds);
+  const m = Math.floor(s / 60);
+  const r = s - m * 60;
+  return `${m}:${r < 10 ? "0" : ""}${r.toFixed(2)}`;
+}
+
+function stemOf(name: string): string {
+  return name.replace(/\.[a-z0-9]+$/i, "");
+}
+
+export function encodeWav(buffer: AudioBuffer): Blob {
+  const channels = buffer.numberOfChannels;
+  const frames = buffer.length;
+  const bytesPerSample = 2;
+  const blockAlign = channels * bytesPerSample;
+  const dataSize = frames * blockAlign;
+  const view = new DataView(new ArrayBuffer(44 + dataSize));
+  const write = (offset: number, text: string) => {
+    for (let i = 0; i < text.length; i++) view.setUint8(offset + i, text.charCodeAt(i));
+  };
+  write(0, "RIFF");
+  view.setUint32(4, 36 + dataSize, true);
+  write(8, "WAVE");
+  write(12, "fmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, channels, true);
+  view.setUint32(24, buffer.sampleRate, true);
+  view.setUint32(28, buffer.sampleRate * blockAlign, true);
+  view.setUint16(32, blockAlign, true);
+  view.setUint16(34, 16, true);
+  write(36, "data");
+  view.setUint32(40, dataSize, true);
+  let offset = 44;
+  const data: Float32Array[] = [];
+  for (let c = 0; c < channels; c++) data.push(buffer.getChannelData(c));
+  for (let i = 0; i < frames; i++) {
+    for (let c = 0; c < channels; c++) {
+      const sample = Math.max(-1, Math.min(1, data[c][i]));
+      view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+      offset += 2;
+    }
+  }
+  return new Blob([view.buffer], { type: "audio/wav" });
+}
+
+/** Exponentially decaying noise impulse — a real convolution reverb, built locally. */
+function impulse(ctx: BaseAudioContext, seconds: number, decay: number): AudioBuffer {
+  const rate = ctx.sampleRate;
+  const length = Math.floor(rate * seconds);
+  const impulseBuffer = ctx.createBuffer(2, length, rate);
+  for (let c = 0; c < 2; c++) {
+    const data = impulseBuffer.getChannelData(c);
+    for (let i = 0; i < length; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
+    }
+  }
+  return impulseBuffer;
+}
+
+export async function renderMix(
+  input: AudioBuffer,
+  speed: number,
+  wetPct: number,
+): Promise<AudioBuffer> {
+  const wet = wetPct / 100;
+  const sr = input.sampleRate;
+  const dryLength = Math.ceil(input.length / speed);
+  const length = dryLength + Math.ceil(sr * TAIL_SECONDS);
+  const offline = new OfflineAudioContext(
+    Math.min(2, input.numberOfChannels),
+    length,
+    sr,
+  );
+  const source = offline.createBufferSource();
+  source.buffer = input;
+  source.playbackRate.value = speed;
+
+  const dryGain = offline.createGain();
+  dryGain.gain.value = 1 - 0.25 * wet;
+  source.connect(dryGain).connect(offline.destination);
+
+  const convolver = offline.createConvolver();
+  convolver.normalize = true;
+  convolver.buffer = impulse(offline, TAIL_SECONDS, 2.4);
+  const wetGain = offline.createGain();
+  wetGain.gain.value = wet;
+  const preDelay = offline.createDelay(0.2);
+  preDelay.delayTime.value = 0.03;
+  source.connect(preDelay).connect(convolver).connect(wetGain).connect(offline.destination);
+
+  source.start(0);
+  return offline.startRendering();
+}
+
+function peaksOf(buffer: AudioBuffer, buckets: number): number[] {
+  const data = buffer.getChannelData(0);
+  const step = Math.max(1, Math.floor(data.length / buckets));
+  const peaks: number[] = [];
+  let max = 0.0001;
+  for (let b = 0; b < buckets; b++) {
+    let peak = 0;
+    const start = b * step;
+    for (let i = start; i < start + step && i < data.length; i += 8) {
+      const v = Math.abs(data[i]);
+      if (v > peak) peak = v;
+    }
+    peaks.push(peak);
+    if (peak > max) max = peak;
+  }
+  return peaks.map((p) => p / max);
+}
+
+function Waveform({
+  rendered,
+  position,
+  onSeek,
+  ariaLabel,
+  dryEndLabel,
+  tailEndLabel,
+}: {
+  rendered: Rendered;
+  position: number;
+  onSeek: (seconds: number) => void;
+  ariaLabel: string;
+  dryEndLabel: string;
+  tailEndLabel: string;
+}) {
+  const bars = useMemo(() => peaksOf(rendered.buffer, 220), [rendered]);
+  const width = 880;
+  const height = 120;
+  const dryX = (rendered.dryEnd / rendered.tailEnd) * width;
+  const mid = height / 2;
+  return (
+    <div className="wave-wrap">
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        className="waveform"
+        role="img"
+        aria-label={ariaLabel}
+        onClick={(event) => {
+          const rect = (event.currentTarget as SVGSVGElement).getBoundingClientRect();
+          const frac = (event.clientX - rect.left) / rect.width;
+          onSeek(Math.max(0, Math.min(1, frac)) * rendered.tailEnd);
+        }}
+      >
+        {bars.map((p, i) => {
+          const h = Math.max(2, p * (height - 12));
+          return (
+            <rect
+              key={i}
+              x={(i * width) / bars.length}
+              y={mid - h / 2}
+              width={width / bars.length - 1.4}
+              height={h}
+              rx={1.5}
+              fill={i / bars.length <= (position / rendered.tailEnd || 0) ? "var(--accent)" : "#a26b78"}
+            />
+          );
+        })}
+        <line x1={dryX} x2={dryX} y1={0} y2={height} stroke="#ffd9dd" strokeWidth={2} strokeDasharray="4 4" />
+        <line x1={width - 1} x2={width - 1} y1={0} y2={height} stroke="rgba(255,245,243,.5)" strokeWidth={2} />
+      </svg>
+      <div className="wave-marks">
+        <span>{dryEndLabel} {formatTime(rendered.dryEnd)}</span>
+        <span>{tailEndLabel} {formatTime(rendered.tailEnd)}</span>
+      </div>
+    </div>
+  );
+}
+
+interface FileMeta {
+  name: string;
+  seconds: number;
+  size: number;
+}
+
+async function decodeFile(file: Blob): Promise<AudioBuffer> {
+  const bytes = await file.arrayBuffer();
+  const ctx = new AudioContext();
+  try {
+    return await ctx.decodeAudioData(bytes);
+  } finally {
+    void ctx.close();
+  }
+}
+
+export function SingleMixTool({ t }: { t: MixStrings }) {
+  const [file, setFile] = useState<FileMeta | null>(null);
+  const [buffer, setBuffer] = useState<AudioBuffer | null>(null);
+  const [speed, setSpeed] = useState(0.85);
+  const [wet, setWet] = useState(55);
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [progress, setProgress] = useState(0);
+  const [stage, setStage] = useState("");
+  const [rendered, setRendered] = useState<Rendered | null>(null);
+  const [error, setError] = useState("");
+  const [dragOver, setDragOver] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [audition, setAudition] = useState<"mix" | "original">("mix");
+  const [position, setPosition] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const ctxRef = useRef<AudioContext | null>(null);
+  const sourceRef = useRef<AudioBufferSourceNode | null>(null);
+  const startedAtRef = useRef(0);
+  const offsetRef = useRef(0);
+  const tickRef = useRef<number | null>(null);
+  const renderAbort = useRef(0);
+
+  const busy = phase === "decoding" || phase === "rendering" || phase === "encoding";
+
+  const stopPlayback = useCallback(() => {
+    if (tickRef.current !== null) window.clearInterval(tickRef.current);
+    tickRef.current = null;
+    if (sourceRef.current) {
+      try {
+        sourceRef.current.onended = null;
+        sourceRef.current.stop();
+      } catch {
+        /* already stopped */
+      }
+      sourceRef.current = null;
+    }
+    setPlaying(false);
+  }, []);
+
+  useEffect(() => stopPlayback, [stopPlayback]);
+
+  const play = useCallback(
+    (who: "mix" | "original") => {
+      stopPlayback();
+      const active = who === "mix" ? rendered?.buffer : buffer;
+      const total = who === "mix" ? rendered?.tailEnd : (buffer?.duration ?? 0);
+      if (!active || !total) return;
+      if (!ctxRef.current) ctxRef.current = new AudioContext();
+      const ctx = ctxRef.current;
+      if (offsetRef.current >= total) offsetRef.current = 0;
+      const src = ctx.createBufferSource();
+      src.buffer = active;
+      src.connect(ctx.destination);
+      src.onended = () => {
+        if (sourceRef.current === src) {
+          stopPlayback();
+          offsetRef.current = 0;
+          setPosition(0);
+        }
+      };
+      void ctx.resume();
+      src.start(0, offsetRef.current);
+      sourceRef.current = src;
+      startedAtRef.current = ctx.currentTime;
+      setPlaying(true);
+      setAudition(who);
+      tickRef.current = window.setInterval(() => {
+        const now = offsetRef.current + (ctx.currentTime - startedAtRef.current);
+        if (now >= total) {
+          stopPlayback();
+          offsetRef.current = 0;
+          setPosition(0);
+        } else {
+          setPosition(now);
+        }
+      }, 100);
+    },
+    [buffer, rendered, stopPlayback],
+  );
+
+  const pause = useCallback(() => {
+    if (sourceRef.current && ctxRef.current) {
+      offsetRef.current += ctxRef.current.currentTime - startedAtRef.current;
+    }
+    stopPlayback();
+  }, [stopPlayback]);
+
+  const seek = useCallback(
+    (seconds: number) => {
+      offsetRef.current = seconds;
+      setPosition(seconds);
+      if (playing) play(audition);
+    },
+    [audition, play, playing],
+  );
+
+  const loadFile = useCallback(
+    async (chosen: File) => {
+      setError("");
+      stopPlayback();
+      setRendered(null);
+      setPhase("decoding");
+      setProgress(8);
+      setStage(t.stageRead);
+      if (chosen.size > MAX_BYTES) {
+        setPhase("error");
+        setError(t.errorTooLarge);
+        return;
+      }
+      try {
+        const decoded = await decodeFile(chosen);
+        setBuffer(decoded);
+        setFile({ name: chosen.name, seconds: decoded.duration, size: chosen.size });
+        setPhase("idle");
+        setProgress(0);
+        setStage("");
+        offsetRef.current = 0;
+        setPosition(0);
+      } catch {
+        setPhase("error");
+        setError(t.errorUnreadable);
+      }
+    },
+    [stopPlayback, t.errorTooLarge, t.errorUnreadable, t.stageRead],
+  );
+
+  const runRender = useCallback(async () => {
+    if (!buffer || !file) return;
+    stopPlayback();
+    const token = ++renderAbort.current;
+    setPhase("rendering");
+    setStage(t.stageRender);
+    setProgress(30);
+    const drift = window.setInterval(() => {
+      setProgress((p) => (p < 78 ? p + 3 : p));
+    }, 120);
+    let out: AudioBuffer;
+    try {
+      out = await renderMix(buffer, speed, wet);
+    } catch {
+      window.clearInterval(drift);
+      setPhase("error");
+      setError(t.errorRender);
+      return;
+    }
+    if (token !== renderAbort.current) return;
+    window.clearInterval(drift);
+    setStage(t.stageEncode);
+    setPhase("encoding");
+    setProgress(88);
+    await new Promise((resolve) => window.setTimeout(resolve, 60));
+    const blob = encodeWav(out);
+    if (token !== renderAbort.current) return;
+    const url = URL.createObjectURL(blob);
+    offsetRef.current = 0;
+    setPosition(0);
+    setProgress(100);
+    setPhase("ready");
+    setStage("");
+    setRendered({
+      buffer: out,
+      dryEnd: buffer.duration / speed,
+      tailEnd: out.duration,
+      speed,
+      wet,
+      name: `${stemOf(file.name)}-slowed-reverb.wav`,
+      url,
+      bytes: blob.size,
+    });
+  }, [buffer, file, speed, stopPlayback, t.errorRender, t.stageEncode, t.stageRender, wet]);
+
+  const total = audition === "mix" && rendered ? rendered.tailEnd : (buffer?.duration ?? 0);
+  const ready = phase === "ready" && rendered;
+  const notReadyLabel = !file ? t.notReadyNoFile : t.notReadyPress;
+
+  return (
+    <div className="tool-card" data-tool="single-mix" data-capability="local-decode" data-operation="single-mix" data-state={phase}>
+      {/* input */}
+      <div className="tool-row">
+        <label
+          className={`dropzone${dragOver ? " is-dragover" : ""}`}
+          data-shipsite-drop="track"
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDragOver(true);
+          }}
+          onDragLeave={() => setDragOver(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setDragOver(false);
+            const dropped = e.dataTransfer.files[0];
+            if (dropped) void loadFile(dropped);
+          }}
+        >
+          <span className="drop-title" aria-hidden="true">＋</span>
+          <span className="drop-text">{file ? file.name : t.dropEmpty}</span>
+          <span className="drop-meta">{file ? `${formatTime(file.seconds)} · ${(file.size / 1048576).toFixed(1)} MB` : t.formatHint}</span>
+          <input
+            ref={inputRef}
+            type="file"
+            name="track"
+            accept="audio/*"
+            data-shipsite-file-input
+            aria-label={t.fileAria}
+            className="visually-hidden-input"
+            onChange={(e) => {
+              const chosen = e.target.files?.[0];
+              if (chosen) void loadFile(chosen);
+            }}
+          />
+          <span className="btn choose-btn">{t.chooseFile}</span>
+        </label>
+        <div className="input-side">
+          <p className="format-hint">{t.formatHint}</p>
+          {error && (
+            <p className="form-error" role="alert" data-shipsite-error>
+              {error}{" "}
+              <button type="button" className="btn-quiet" onClick={() => inputRef.current?.click()}>
+                {t.rePick}
+              </button>
+            </p>
+          )}
+          <button type="button" className="btn-quiet" data-shipsite-example="come-up-for-air" onClick={() => {
+            void fetch("/examples/come-up-for-air.mp3")
+              .then((res) => res.blob())
+              .then((blob) => loadFile(new File([blob], "come-up-for-air.mp3", { type: "audio/mpeg" })));
+          }}>
+            {t.listenExample}
+          </button>
+        </div>
+      </div>
+
+      {/* settings */}
+      <div className="tool-settings">
+        <div className="setting">
+          <label htmlFor="speed-range">{t.speedLabel}</label>
+          <input
+            id="speed-range"
+            type="range"
+            min={MIN_SPEED}
+            max={MAX_SPEED}
+            step={0.01}
+            value={speed}
+            data-shipsite-param="speed"
+            aria-label={t.speedLabel}
+            onChange={(e) => setSpeed(Number(e.target.value))}
+          />
+          <output htmlFor="speed-range" className="setting-value">{speed.toFixed(2)}×</output>
+        </div>
+        <div className="setting">
+          <label htmlFor="wet-range">{t.reverbLabel}</label>
+          <input
+            id="wet-range"
+            type="range"
+            min={0}
+            max={100}
+            step={1}
+            value={wet}
+            data-shipsite-param="wet"
+            aria-label={t.reverbLabel}
+            onChange={(e) => setWet(Number(e.target.value))}
+          />
+          <output htmlFor="wet-range" className="setting-value">{wet}%</output>
+        </div>
+        <div className="setting presets">
+          <span className="presets-label">{t.presetsLabel}</span>
+          <div className="preset-row">
+            {t.presets.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                className={`chip${speed === p.speed && wet === p.wet ? " chip-on" : ""}`}
+                data-shipsite-preset={p.id}
+                onClick={() => {
+                  setSpeed(p.speed);
+                  setWet(p.wet);
+                }}
+              >
+                {p.name}
+              </button>
+            ))}
+            <button type="button" className="btn-quiet" data-shipsite-action="reset" onClick={() => { setSpeed(1); setWet(0); }}>
+              {t.resetButton}
+            </button>
+          </div>
+          <span className="preset-params" data-shipsite-preset-params>
+            {t.paramsTemplate.replace("{speed}", speed.toFixed(2)).replace("{wet}", String(wet))}
+          </span>
+        </div>
+      </div>
+
+      {/* primary action */}
+      <button
+        type="button"
+        className="btn btn-primary render-btn"
+        data-shipsite-primary
+        data-shipsite-action="render"
+        aria-disabled={!buffer || busy}
+        aria-busy={busy}
+        onClick={() => {
+          if (!buffer) {
+            inputRef.current?.click();
+            return;
+          }
+          if (!busy) void runRender();
+        }}
+      >
+        {busy ? t.workingLabel : buffer ? t.renderLabel : notReadyLabel}
+      </button>
+
+      {/* progress */}
+      {busy && (
+        <div className="progress-block" data-shipsite-progress data-shipsite-stage={stage}>
+          <p className="progress-title">{t.workingTitle}</p>
+          <div
+            role="progressbar"
+            aria-valuenow={progress}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={t.progressAria}
+          >
+            <div className="progress-fill" style={{ width: `${progress}%` }} />
+          </div>
+          <p className="progress-stages">
+            <span>{t.stageRead}</span>
+            <span>{t.stageRender}</span>
+            <span>{t.stageEncode}</span>
+            <span>{t.stageReady}</span>
+          </p>
+        </div>
+      )}
+
+      {/* result */}
+      {ready && rendered && (
+        <div className="result" data-tool-output="single-mix" data-shipsite-result data-state="ready">
+          <div className="result-head">
+            <button
+              type="button"
+              className="btn btn-primary play-btn"
+              data-shipsite-play="mix"
+              aria-label={playing && audition === "mix" ? t.pauseLabel : t.playLabel}
+              onClick={() => {
+                if (playing && audition === "mix") pause();
+                else play("mix");
+              }}
+            >
+              {playing && audition === "mix" ? "❚❚" : "▶"} {playing && audition === "mix" ? t.pauseLabel : t.playLabel}
+            </button>
+            <div className="audition-toggle" role="group" aria-label={t.auditionAria}>
+              <button
+                type="button"
+                className={`chip${audition === "mix" ? " chip-on" : ""}`}
+                data-shipsite-audition="mix"
+                onClick={() => { pause(); setAudition("mix"); offsetRef.current = 0; setPosition(0); }}
+              >
+                {t.mixAudition}
+              </button>
+              <button
+                type="button"
+                className={`chip${audition === "original" ? " chip-on" : ""}`}
+                data-shipsite-audition="original"
+                onClick={() => { pause(); setAudition("original"); offsetRef.current = 0; setPosition(0); }}
+              >
+                {t.originalAudition}
+              </button>
+            </div>
+            <span className="result-time">{formatTime(position)} / {formatTime(total)}</span>
+          </div>
+          <Waveform
+            rendered={audition === "mix" ? rendered : { ...rendered, buffer: buffer!, dryEnd: buffer!.duration, tailEnd: buffer!.duration }}
+            position={position}
+            onSeek={seek}
+            ariaLabel={t.waveAria}
+            dryEndLabel={t.dryEndLabel}
+            tailEndLabel={t.tailEndLabel}
+          />
+          <input
+            type="range"
+            className="seek-range"
+            min={0}
+            max={Math.max(total, 0.1)}
+            step={0.05}
+            value={Math.min(position, total)}
+            aria-label={t.seekLabel}
+            onChange={(e) => seek(Number(e.target.value))}
+          />
+          <div className="result-foot">
+            <a
+              className="btn btn-primary download-btn"
+              data-shipsite-download="wav"
+              data-shipsite-name={rendered.name}
+              href={rendered.url}
+              download={rendered.name}
+            >
+              ⬇ {t.downloadWav} · {(rendered.bytes / 1048576).toFixed(1)} MB
+            </a>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => { pause(); setRendered(null); setPhase("idle"); setProgress(0); }}
+            >
+              {t.redoLabel}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function BatchMixTool({ t }: { t: MixStrings }) {
+  const [files, setFiles] = useState<File[]>([]);
+  const [speed, setSpeed] = useState(0.85);
+  const [wet, setWet] = useState(55);
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(0);
+  const [results, setResults] = useState<{ name: string; url: string; bytes: number; duration: number }[]>([]);
+  const [error, setError] = useState("");
+  const [playingIndex, setPlayingIndex] = useState<number | null>(null);
+  const ctxRef = useRef<AudioContext | null>(null);
+  const sourceRef = useRef<AudioBufferSourceNode | null>(null);
+
+  const stopPlayback = useCallback(() => {
+    if (sourceRef.current) {
+      try {
+        sourceRef.current.stop();
+      } catch {
+        /* already stopped */
+      }
+      sourceRef.current = null;
+    }
+    setPlayingIndex(null);
+  }, []);
+
+  useEffect(() => stopPlayback, [stopPlayback]);
+
+  const playRow = useCallback(
+    async (index: number) => {
+      stopPlayback();
+      const row = results[index];
+      if (!row) return;
+      if (!ctxRef.current) ctxRef.current = new AudioContext();
+      const ctx = ctxRef.current;
+      const bytes = await (await fetch(row.url)).arrayBuffer();
+      const decoded = await ctx.decodeAudioData(bytes);
+      const src = ctx.createBufferSource();
+      src.buffer = decoded;
+      src.connect(ctx.destination);
+      src.onended = () => setPlayingIndex(null);
+      void ctx.resume();
+      src.start();
+      sourceRef.current = src;
+      setPlayingIndex(index);
+    },
+    [results, stopPlayback],
+  );
+
+  const runBatch = useCallback(async () => {
+    if (!files.length) return;
+    stopPlayback();
+    setBusy(true);
+    setError("");
+    setResults([]);
+    setDone(0);
+    const out: typeof results = [];
+    try {
+      for (const file of files) {
+        const decoded = await decodeFile(file);
+        const rendered = await renderMix(decoded, speed, wet);
+        const blob = encodeWav(rendered);
+        out.push({
+          name: `${stemOf(file.name)}-slowed-reverb.wav`,
+          url: URL.createObjectURL(blob),
+          bytes: blob.size,
+          duration: rendered.duration,
+        });
+        setResults([...out]);
+        setDone(out.length);
+      }
+    } catch {
+      setError(t.errorRender);
+    }
+    setBusy(false);
+  }, [files, speed, stopPlayback, t.errorRender, wet]);
+
+  return (
+    <div className="tool-card batch-card" data-tool="batch-mix" data-capability="local-decode" data-operation="batch-mix" data-state={busy ? "rendering" : results.length ? "ready" : "idle"}>
+      <div className="tool-row">
+        <label
+          className="dropzone dropzone-batch"
+          data-shipsite-drop="tracks"
+        >
+          <span className="drop-title" aria-hidden="true">＋</span>
+          <span className="drop-text">{files.length ? t.batchLoaded.replace("{n}", String(files.length)) : t.batchEmpty}</span>
+          <span className="drop-meta">{t.batchHint}</span>
+          <input
+            type="file"
+            name="tracks"
+            accept="audio/*"
+            multiple
+            data-shipsite-file-input
+            aria-label={t.batchAria}
+            className="visually-hidden-input"
+            onChange={(e) => {
+              setFiles(Array.from(e.target.files ?? []));
+              setResults([]);
+              setDone(0);
+            }}
+          />
+          <span className="btn choose-btn">{t.batchChoose}</span>
+        </label>
+      </div>
+      <div className="tool-settings">
+        <div className="setting">
+          <label htmlFor="batch-speed">{t.speedLabel}</label>
+          <input
+            id="batch-speed"
+            type="range"
+            min={MIN_SPEED}
+            max={MAX_SPEED}
+            step={0.01}
+            value={speed}
+            data-shipsite-param="speed"
+            aria-label={t.speedLabel}
+            onChange={(e) => setSpeed(Number(e.target.value))}
+          />
+          <output htmlFor="batch-speed" className="setting-value">{speed.toFixed(2)}×</output>
+        </div>
+        <div className="setting">
+          <label htmlFor="batch-wet">{t.reverbLabel}</label>
+          <input
+            id="batch-wet"
+            type="range"
+            min={0}
+            max={100}
+            step={1}
+            value={wet}
+            data-shipsite-param="wet"
+            aria-label={t.reverbLabel}
+            onChange={(e) => setWet(Number(e.target.value))}
+          />
+          <output htmlFor="batch-wet" className="setting-value">{wet}%</output>
+        </div>
+      </div>
+      <button
+        type="button"
+        className="btn btn-primary render-btn"
+        data-shipsite-primary
+        data-shipsite-action="render-batch"
+        aria-disabled={!files.length || busy}
+        aria-busy={busy}
+        onClick={() => {
+          if (!files.length) return;
+          if (!busy) void runBatch();
+        }}
+      >
+        {busy ? t.batchWorking.replace("{done}", String(done + 1)).replace("{total}", String(files.length)) : files.length ? t.batchRender : t.notReadyNoFile}
+      </button>
+      {error && (
+        <p className="form-error" role="alert" data-shipsite-error>
+          {error}
+        </p>
+      )}
+      {results.length > 0 && (
+        <ul className="batch-results" data-tool-output="batch-mix">
+          {results.map((row, i) => (
+            <li key={row.name} className="batch-row" data-shipsite-result-row={i + 1} data-shipsite-index={i + 1} data-state="ready">
+              <button
+                type="button"
+                className="btn btn-primary row-play"
+                data-shipsite-play={i + 1}
+                aria-label={playingIndex === i ? t.pauseLabel : t.playLabel}
+                onClick={() => {
+                  if (playingIndex === i) stopPlayback();
+                  else void playRow(i);
+                }}
+              >
+                {playingIndex === i ? "❚❚" : "▶"}
+              </button>
+              <span className="batch-name">{row.name}</span>
+              <span className="batch-meta">{formatTime(row.duration)}</span>
+              <a
+                className="btn"
+                data-shipsite-download="wav"
+                data-shipsite-name={row.name}
+                data-shipsite-index={i + 1}
+                href={row.url}
+                download={row.name}
+              >
+                ⬇ WAV
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

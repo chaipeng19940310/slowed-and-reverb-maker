@@ -1,0 +1,43 @@
+{
+  "title": "Slowed and Reverb Maker | Contact",
+  "description": "Send a message about an audio result, a feature, a charge, or a privacy request through the Slowed and Reverb Maker contact form.",
+  "h1": "Contact",
+  "heroText": "Use the form to write to Slowed and Reverb Maker, an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "Describe what you expected and what happened instead. Leave out passwords and full card numbers.",
+      "items": [
+        {
+          "title": "Audio result",
+          "body": "Include your browser, file size, playback speed, and roughly where the problem starts in the waveform. If rendering stopped, include any device memory warning you saw."
+        },
+        {
+          "title": "Feature request",
+          "body": "Describe the edit you were trying to make and what you had to do outside the tool."
+        },
+        {
+          "title": "Billing",
+          "body": "Include the charge date and any receipt reference. For plan details, see [Pro pricing](/pricing/)."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say what information your request concerns. For details on how it is handled, read the [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "outside-scope",
+      "title": "Copyright permissions",
+      "body": "The site cannot grant permission to edit or publish someone else's recording. Ask the rights holder directly."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact",
+    "url": "https://site.example/contact/"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "title": "Slowed and Reverb Maker Pricing",
+  "description": "Compare Slowed and Reverb Maker pricing for monthly and yearly Pro billing, with batch WAV exports and saved custom presets.",
+  "h1": "Slowed and Reverb Maker Pricing",
+  "heroText": "Choose Pro if you regularly apply the same effect to several tracks. For a single edit, [try the free WAV export](/).",
+  "ctas": [
+    {
+      "label": "Monthly Pro (coming soon)",
+      "href": "/pricing/#plans",
+      "primary": false,
+      "action": "coming_soon"
+    },
+    {
+      "label": "Yearly Pro (coming soon)",
+      "href": "/pricing/#plans",
+      "primary": false,
+      "action": "coming_soon"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Pro plans",
+      "body": "Both billing options include 10 files per batch, 100 batch exports per month, and 30 saved custom presets.",
+      "items": [
+        {
+          "title": "Pro",
+          "body": "$4.99 a month."
+        },
+        {
+          "title": "Pro",
+          "body": "Billed $49.90 yearly. Save 17%."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare billing periods",
+      "body": "",
+      "table": {
+        "columns": [
+          "Billing",
+          "Monthly Pro",
+          "Yearly Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Payment schedule",
+              "One month at a time",
+              "One year at a time"
+            ],
+            "recordKey": "payment-schedule",
+            "observedAt": "2026-12-06T17:44:26.222Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-06T17:44:26.222Z"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Keep your receipt for billing questions."
+    },
+    {
+      "id": "trust",
+      "title": "Who runs the site",
+      "body": "Slowed and Reverb Maker is an independent site run by its owner."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When can I see the amount due?",
+      "answer": "Check the total at checkout before confirming your payment."
+    },
+    {
+      "question": "How do I stop future charges?",
+      "answer": "Request cancellation before your next renewal. If you need help, use the [billing contact form](/contact/)."
+    },
+    {
+      "question": "Can I request a refund?",
+      "answer": "You can ask for a review of a charge. Read the [Terms of Use](/terms/) for the site rules."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Slowed and Reverb Maker",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Slowed and Reverb Maker",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When can I see the amount due?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check the total at checkout before confirming your payment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I stop future charges?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Request cancellation before your next renewal. If you need help, use the billing contact form."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I request a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can ask for a review of a charge. Read the Terms of Use for the site rules."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
