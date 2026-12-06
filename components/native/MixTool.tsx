@@ -416,6 +416,7 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
             type="file"
             name="track"
             accept="audio/*"
+            data-tool-input="track"
             data-shipsite-file-input
             aria-label={t.fileAria}
             className="visually-hidden-input"
@@ -457,6 +458,7 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
             max={MAX_SPEED}
             step={0.01}
             value={speed}
+            data-tool-input="speed"
             data-shipsite-param="speed"
             aria-label={t.speedLabel}
             onChange={(e) => setSpeed(Number(e.target.value))}
@@ -472,6 +474,7 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
             max={100}
             step={1}
             value={wet}
+            data-tool-input="wet"
             data-shipsite-param="wet"
             aria-label={t.reverbLabel}
             onChange={(e) => setWet(Number(e.target.value))}
@@ -509,6 +512,7 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
       <button
         type="button"
         className="btn btn-primary render-btn"
+        data-tool-primary
         data-shipsite-primary
         data-shipsite-action="render"
         aria-disabled={!buffer || busy}
@@ -548,38 +552,32 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
 
       {/* result */}
       {ready && rendered && (
-        <div className="result" data-tool-output="single-mix" data-shipsite-result data-state="ready">
+        <div className="result" data-final data-tool-output="single-mix" data-shipsite-result data-state="ready">
           <div className="result-head">
             <button
               type="button"
               className="btn btn-primary play-btn"
               data-shipsite-play="mix"
-              aria-label={playing && audition === "mix" ? t.pauseLabel : t.playLabel}
               onClick={() => {
                 if (playing && audition === "mix") pause();
                 else play("mix");
               }}
             >
-              {playing && audition === "mix" ? "❚❚" : "▶"} {playing && audition === "mix" ? t.pauseLabel : t.playLabel}
+              {playing && audition === "mix" ? `❚❚ ${t.pauseLabel}` : `▶ ${t.playLabel}`}
             </button>
-            <div className="audition-toggle" role="group" aria-label={t.auditionAria}>
-              <button
-                type="button"
-                className={`chip${audition === "mix" ? " chip-on" : ""}`}
-                data-shipsite-audition="mix"
-                onClick={() => { pause(); setAudition("mix"); offsetRef.current = 0; setPosition(0); }}
-              >
-                {t.mixAudition}
-              </button>
-              <button
-                type="button"
-                className={`chip${audition === "original" ? " chip-on" : ""}`}
-                data-shipsite-audition="original"
-                onClick={() => { pause(); setAudition("original"); offsetRef.current = 0; setPosition(0); }}
-              >
-                {t.originalAudition}
-              </button>
-            </div>
+            <button
+              type="button"
+              className="btn play-btn"
+              data-shipsite-play="original"
+              onClick={() => {
+                if (playing && audition === "original") pause();
+                else play("original");
+              }}
+            >
+              {playing && audition === "original"
+                ? `❚❚ ${t.pauseLabel.split(" ")[0]} ${t.originalAudition}`
+                : `▶ ${t.playLabel.split(" ")[0]} ${t.originalAudition}`}
+            </button>
             <span className="result-time">{formatTime(position)} / {formatTime(total)}</span>
           </div>
           <Waveform
@@ -630,7 +628,7 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
   const [wet, setWet] = useState(55);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(0);
-  const [results, setResults] = useState<{ name: string; url: string; bytes: number; duration: number }[]>([]);
+  const [results, setResults] = useState<{ name: string; url: string; bytes: number; duration: number; dryEnd: number; tailEnd: number }[]>([]);
   const [error, setError] = useState("");
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
   const ctxRef = useRef<AudioContext | null>(null);
@@ -689,6 +687,8 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
           url: URL.createObjectURL(blob),
           bytes: blob.size,
           duration: rendered.duration,
+          dryEnd: decoded.duration / speed,
+          tailEnd: rendered.duration,
         });
         setResults([...out]);
         setDone(out.length);
@@ -714,6 +714,7 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
             name="tracks"
             accept="audio/*"
             multiple
+            data-tool-input="tracks"
             data-shipsite-file-input
             aria-label={t.batchAria}
             className="visually-hidden-input"
@@ -736,6 +737,7 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
             max={MAX_SPEED}
             step={0.01}
             value={speed}
+            data-tool-input="rate"
             data-shipsite-param="speed"
             aria-label={t.speedLabel}
             onChange={(e) => setSpeed(Number(e.target.value))}
@@ -751,6 +753,7 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
             max={100}
             step={1}
             value={wet}
+            data-tool-input="amount"
             data-shipsite-param="wet"
             aria-label={t.reverbLabel}
             onChange={(e) => setWet(Number(e.target.value))}
@@ -761,6 +764,7 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
       <button
         type="button"
         className="btn btn-primary render-btn"
+        data-tool-primary
         data-shipsite-primary
         data-shipsite-action="render-batch"
         aria-disabled={!files.length || busy}
@@ -778,7 +782,7 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
         </p>
       )}
       {results.length > 0 && (
-        <ul className="batch-results" data-tool-output="batch-mix">
+        <ul className="batch-results" data-batch data-tool-output="batch-mix" data-state={busy ? "rendering" : "ready"}>
           {results.map((row, i) => (
             <li key={row.name} className="batch-row" data-shipsite-result-row={i + 1} data-shipsite-index={i + 1} data-state="ready">
               <button
@@ -794,9 +798,12 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
                 {playingIndex === i ? "❚❚" : "▶"}
               </button>
               <span className="batch-name">{row.name}</span>
-              <span className="batch-meta">{formatTime(row.duration)}</span>
+              <span className="batch-meta">
+                {t.dryEndLabel} {formatTime(row.dryEnd)} · {t.tailEndLabel} {formatTime(row.tailEnd)}
+              </span>
               <a
                 className="btn"
+                data-wav={i}
                 data-shipsite-download="wav"
                 data-shipsite-name={row.name}
                 data-shipsite-index={i + 1}
