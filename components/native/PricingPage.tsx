@@ -1,13 +1,27 @@
+import type { ReactNode } from "react";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Rich } from "./rich";
 import { EventOnMount } from "../site/EventOnMount";
 
+const FREE_FEATURES = [
+  "Full maker: speed, reverb and presets",
+  "One slowed + reverb WAV export at a time",
+  "Runs in your browser — files stay on your device",
+];
+
+// Pro's contract numbers (1 free file, 10-file batch, 100 exports, 30 presets)
+// live here only, so the page states each fact once.
 const PRO_ENTITLEMENTS = [
   "10 files in one batch",
   "100 batch exports a month",
   "30 saved custom presets",
+];
+
+const YEARLY_FEATURES = [
+  "Everything in monthly Pro",
+  "One payment covers 12 months",
 ];
 
 function PlanCard({
@@ -15,17 +29,17 @@ function PlanCard({
   price,
   per,
   note,
-  cta,
-  planId,
+  features,
   highlighted,
+  children,
 }: {
   name: string;
   price: string;
   per: string;
   note: string;
-  cta: string;
-  planId: string;
+  features: string[];
   highlighted?: boolean;
+  children?: ReactNode;
 }) {
   return (
     <article className={highlighted ? "plan-card plan-card-lead" : "plan-card"}>
@@ -35,15 +49,11 @@ function PlanCard({
       </p>
       <p className="plan-note">{note}</p>
       <ul className="plan-list">
-        {PRO_ENTITLEMENTS.map((line) => (
+        {features.map((line) => (
           <li key={line}>{line}</li>
         ))}
       </ul>
-      <p className="plan-cta plan-cta-soon" role="status">
-        {cta} — coming soon. Pro billing is not connected yet, so nothing can be
-        bought today.
-      </p>
-      <p className="plan-terms">Renews until you cancel once billing opens. Cancel from the billing contact form.</p>
+      {children}
     </article>
   );
 }
@@ -80,23 +90,44 @@ export default function PricingPage({
           {plans?.body ? <Rich text={plans.body} /> : null}
           <div className="plan-grid">
             <PlanCard
-              name={plans?.items?.[0]?.title ?? "Pro"}
+              name="Free"
+              price="$0"
+              per="today"
+              note="No account, nothing to install."
+              features={FREE_FEATURES}
+            >
+              <a className="btn btn-primary plan-btn" href="/#tool">
+                Open the free maker
+              </a>
+            </PlanCard>
+            <PlanCard
+              name="Pro monthly"
               price="$4.99"
               per="/ month"
-              note="Try Pro one month at a time."
-              cta="Start Pro monthly"
-              planId="pro"
+              note="For regular batch edits."
+              features={PRO_ENTITLEMENTS}
               highlighted
-            />
+            >
+              <p className="plan-cta-soon" role="status">
+                Coming soon — Pro billing opens later; nothing to buy today.
+              </p>
+            </PlanCard>
             <PlanCard
-              name={plans?.items?.[1]?.title ?? "Pro"}
+              name="Pro yearly"
               price="$49.90"
               per="/ year"
-              note="Billed yearly. Save 17% — two months free."
-              cta="Start Pro yearly"
-              planId="pro_yearly"
-            />
+              note="About $4.16 a month — save 17%."
+              features={YEARLY_FEATURES}
+            >
+              <p className="plan-cta-soon" role="status">
+                Coming soon — no payment is taken today.
+              </p>
+            </PlanCard>
           </div>
+          <p className="plan-terms">
+            Once billing opens, both Pro plans renew until you cancel. To stop a
+            renewal later, use the <a href="/contact/">billing contact form</a>.
+          </p>
         </section>
 
         {table ? (
@@ -124,11 +155,6 @@ export default function PricingPage({
                 </tbody>
               </table>
             </div>
-            {table.lastCheckedAt ? (
-              <p className="table-note">
-                Checked <time dateTime={table.lastCheckedAt.slice(0, 10)}>{table.lastCheckedAt.slice(0, 10)}</time>
-              </p>
-            ) : null}
           </section>
         ) : null}
 
