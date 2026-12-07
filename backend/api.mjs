@@ -36,9 +36,41 @@ async function hash16(value) { const digest = await crypto.subtle.digest("SHA-25
 async function recordEvent(env, name, props = {}, id) {
   try { await env.DB.prepare("INSERT OR IGNORE INTO shipsite_events (id,name,path,props,occurred_at) VALUES (?,?,?,?,?)").bind(id ?? `evs_${hex16()}`, name, "/", Object.keys(props).length ? JSON.stringify(props) : null, new Date().toISOString()).run(); } catch { /* measurement must never break the route */ }
 }
+// The Worker creates its own schema on a database that has no tables yet
+// (the build check and a first boot boot from an empty local D1, and the
+// events route writes rate_limits before it can answer anything). All
+// statements are idempotent, so this is safe on a migrated database too.
+const SCHEMA = [
+  "CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, google_sub TEXT UNIQUE, email TEXT UNIQUE, name TEXT, picture TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)",
+  "CREATE INDEX IF NOT EXISTS users_email ON users(email)",
+  "CREATE INDEX IF NOT EXISTS users_google_sub ON users(google_sub)",
+  "CREATE TABLE IF NOT EXISTS login_sessions (id TEXT PRIMARY KEY, token_hash TEXT NOT NULL UNIQUE, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, expires_at INTEGER NOT NULL, created_at INTEGER NOT NULL)",
+  "CREATE INDEX IF NOT EXISTS login_sessions_expiry ON login_sessions(expires_at)",
+  "CREATE TABLE IF NOT EXISTS oauth_states (state_hash TEXT PRIMARY KEY, browser_hash TEXT NOT NULL, next_path TEXT NOT NULL, expires_at INTEGER NOT NULL, consumed_at INTEGER)",
+  "CREATE INDEX IF NOT EXISTS oauth_states_expiry ON oauth_states(expires_at)",
+  "CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, provider TEXT NOT NULL, mode TEXT NOT NULL, idempotency_key TEXT UNIQUE, account_id TEXT, provider_customer_id TEXT, provider_order_id TEXT UNIQUE, tier TEXT, amount_usd REAL, status TEXT NOT NULL, checkout_url TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)",
+  "CREATE INDEX IF NOT EXISTS orders_pending ON orders(account_id, status)",
+  "CREATE TABLE IF NOT EXISTS plan_grants (user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, tier TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, provider_customer_id TEXT, provider_order_id TEXT, started_at INTEGER, paid_through INTEGER NOT NULL, updated_at INTEGER NOT NULL)",
+  "CREATE INDEX IF NOT EXISTS plan_grants_paid_through ON plan_grants(paid_through)",
+  "CREATE TABLE IF NOT EXISTS rate_limits (id TEXT PRIMARY KEY, window_started INTEGER NOT NULL, hits INTEGER NOT NULL)",
+  "CREATE INDEX IF NOT EXISTS rate_limits_window ON rate_limits(window_started)",
+  "CREATE TABLE IF NOT EXISTS order_events (id TEXT PRIMARY KEY, provider_event_id TEXT NOT NULL UNIQUE, event_type TEXT NOT NULL, created_at INTEGER, received_at INTEGER NOT NULL, mode TEXT, account_id TEXT, provider_customer_id TEXT, provider_order_id TEXT, tier TEXT, amount_usd REAL, status TEXT, raw_json TEXT NOT NULL)",
+  "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, email TEXT NOT NULL, message TEXT NOT NULL, created_at TEXT NOT NULL)",
+  "CREATE INDEX IF NOT EXISTS contact_messages_created ON shipsite_contact_messages(created_at)",
+  "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL, sid TEXT)",
+  "CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred_at ON shipsite_events (occurred_at)",
+  "CREATE INDEX IF NOT EXISTS idx_shipsite_events_name ON shipsite_events (name)"
+];
+let schemaReady = false;
+async function ensureSchema(env) {
+  if (schemaReady) return;
+  try { await env.DB.batch(SCHEMA.map(statement => env.DB.prepare(statement))); schemaReady = true; }
+  catch { schemaReady = false; }
+}
 export async function handleApi(request, env, url) {
   const path = url.pathname;
   try {
+    await ensureSchema(env);
     if (path === "/api/auth/config" && request.method === "GET") { const connected = !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET); return json({ sign_in_ready: connected }); }
     if (path === "/api/auth/google/start" && request.method === "GET") {
       if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return json({ error: "google_auth_not_configured" }, 409);
