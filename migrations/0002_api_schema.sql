@@ -52,4 +52,5 @@ CREATE TABLE IF NOT EXISTS order_events (
   status TEXT,
   raw_json TEXT
 );
-ALTER TABLE oauth_states ADD COLUMN consumed_at INTEGER;
+-- oauth_states.consumed_at comes from 0001 (the rewritten 0001 creates the
+-- table with the column already in it), so no ALTER is needed here.

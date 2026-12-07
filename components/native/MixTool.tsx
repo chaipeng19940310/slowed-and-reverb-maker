@@ -7,6 +7,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { MixStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/analytics";
 
 type Phase = "idle" | "decoding" | "rendering" | "encoding" | "ready" | "error";
 
@@ -235,6 +236,12 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
   const offsetRef = useRef(0);
   const tickRef = useRef<number | null>(null);
   const renderAbort = useRef(0);
+  // One measurement flag per moment (owner-accounts.md "Events"): the task's
+  // first adjusted audition, whether this edit was actually auditioned before
+  // the export, and whether that export already counted as previewed_export.
+  const previewFlag = useRef(false);
+  const auditionFlag = useRef(false);
+  const previewExportFlag = useRef(false);
 
   const busy = phase === "decoding" || phase === "rendering" || phase === "encoding";
 
@@ -280,6 +287,13 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
       startedAtRef.current = ctx.currentTime;
       setPlaying(true);
       setAudition(who);
+      if (who === "mix") {
+        if (!previewFlag.current) {
+          previewFlag.current = true;
+          track("adjusted_preview");
+        }
+        auditionFlag.current = true;
+      }
       tickRef.current = window.setInterval(() => {
         const now = offsetRef.current + (ctx.currentTime - startedAtRef.current);
         if (now >= total) {
@@ -311,16 +325,18 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
   );
 
   const loadFile = useCallback(
-    async (chosen: File) => {
+    async (chosen: File, via: "pick" | "drop" | "example" = "pick") => {
       setError("");
       stopPlayback();
       setRendered(null);
       setPhase("decoding");
       setProgress(8);
       setStage(t.stageRead);
+      track("task_start", { via });
       if (chosen.size > MAX_BYTES) {
         setPhase("error");
         setError(t.errorTooLarge);
+        track("task_failure", { stage: "decode", reason: "too_large" });
         return;
       }
       try {
@@ -332,9 +348,14 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
         setStage("");
         offsetRef.current = 0;
         setPosition(0);
+        previewFlag.current = false;
+        auditionFlag.current = false;
+        previewExportFlag.current = false;
+        track("decode_success");
       } catch {
         setPhase("error");
         setError(t.errorUnreadable);
+        track("task_failure", { stage: "decode", reason: "unreadable" });
       }
     },
     [stopPlayback, t.errorTooLarge, t.errorUnreadable, t.stageRead],
@@ -357,6 +378,7 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
       window.clearInterval(drift);
       setPhase("error");
       setError(t.errorRender);
+      track("task_failure", { stage: "render", reason: "error" });
       return;
     }
     if (token !== renderAbort.current) return;
@@ -383,6 +405,9 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
       url,
       bytes: blob.size,
     });
+    auditionFlag.current = false;
+    previewExportFlag.current = false;
+    track("task_complete", { mode: "single" });
   }, [buffer, file, speed, stopPlayback, t.errorRender, t.stageEncode, t.stageRender, wet]);
 
   const total = audition === "mix" && rendered ? rendered.tailEnd : (buffer?.duration ?? 0);
@@ -405,7 +430,7 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
             e.preventDefault();
             setDragOver(false);
             const dropped = e.dataTransfer.files[0];
-            if (dropped) void loadFile(dropped);
+            if (dropped) void loadFile(dropped, "drop");
           }}
         >
           <span className="drop-title" aria-hidden="true">＋</span>
@@ -440,7 +465,7 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
           <button type="button" className="btn-quiet" data-shipsite-example="come-up-for-air" onClick={() => {
             void fetch("/examples/come-up-for-air.mp3")
               .then((res) => res.blob())
-              .then((blob) => loadFile(new File([blob], "come-up-for-air.mp3", { type: "audio/mpeg" })));
+              .then((blob) => loadFile(new File([blob], "come-up-for-air.mp3", { type: "audio/mpeg" }), "example"));
           }}>
             {t.listenExample}
           </button>
@@ -605,6 +630,13 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
               data-shipsite-name={rendered.name}
               href={rendered.url}
               download={rendered.name}
+              onClick={() => {
+                track("export", { mode: "single" });
+                if (auditionFlag.current && !previewExportFlag.current) {
+                  previewExportFlag.current = true;
+                  track("previewed_export");
+                }
+              }}
             >
               ⬇ {t.downloadWav} · {(rendered.bytes / 1048576).toFixed(1)} MB
             </a>
@@ -633,6 +665,12 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
   const ctxRef = useRef<AudioContext | null>(null);
   const sourceRef = useRef<AudioBufferSourceNode | null>(null);
+  // The batch task's own measurement flags: first adjusted audition, whether a
+  // result was auditioned before its export, and that export once counted.
+  const batchPreviewFlag = useRef(false);
+  const batchAuditionFlag = useRef(false);
+  const batchPreviewExportFlag = useRef(false);
+  const batchDecodeFlag = useRef(false);
 
   const stopPlayback = useCallback(() => {
     if (sourceRef.current) {
@@ -665,6 +703,11 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
       src.start();
       sourceRef.current = src;
       setPlayingIndex(index);
+      if (!batchPreviewFlag.current) {
+        batchPreviewFlag.current = true;
+        track("adjusted_preview");
+      }
+      batchAuditionFlag.current = true;
     },
     [results, stopPlayback],
   );
@@ -677,10 +720,22 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
     setResults([]);
     setDone(0);
     const out: typeof results = [];
+    batchPreviewFlag.current = false;
+    batchAuditionFlag.current = false;
+    batchPreviewExportFlag.current = false;
+    batchDecodeFlag.current = false;
+    let stage: "decode" | "render" = "decode";
+    let failed = false;
     try {
       for (const file of files) {
         const decoded = await decodeFile(file);
+        if (!batchDecodeFlag.current) {
+          batchDecodeFlag.current = true;
+          track("decode_success");
+        }
+        stage = "render";
         const rendered = await renderMix(decoded, speed, wet);
+        stage = "decode";
         const blob = encodeWav(rendered);
         out.push({
           name: `${stemOf(file.name)}-slowed-reverb.wav`,
@@ -694,9 +749,12 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
         setDone(out.length);
       }
     } catch {
+      failed = true;
       setError(t.errorRender);
+      track("task_failure", { stage, reason: "error" });
     }
     setBusy(false);
+    if (!failed) track("task_complete", { mode: "batch" });
   }, [files, speed, stopPlayback, t.errorRender, wet]);
 
   return (
@@ -719,7 +777,9 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
             aria-label={t.batchAria}
             className="visually-hidden-input"
             onChange={(e) => {
-              setFiles(Array.from(e.target.files ?? []));
+              const picked = Array.from(e.target.files ?? []);
+              if (picked.length) track("task_start", { via: "pick" });
+              setFiles(picked);
               setResults([]);
               setDone(0);
             }}
@@ -809,6 +869,13 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
                 data-shipsite-index={i + 1}
                 href={row.url}
                 download={row.name}
+                onClick={() => {
+                  track("export", { mode: "batch" });
+                  if (batchAuditionFlag.current && !batchPreviewExportFlag.current) {
+                    batchPreviewExportFlag.current = true;
+                    track("previewed_export");
+                  }
+                }}
               >
                 ⬇ WAV
               </a>

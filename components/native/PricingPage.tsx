@@ -2,6 +2,7 @@ import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Rich } from "./rich";
+import { EventOnMount } from "../site/EventOnMount";
 
 const PRO_ENTITLEMENTS = [
   "10 files in one batch",
@@ -59,8 +60,11 @@ export default function PricingPage({
   const faqSection = content.sections.find((s) => s.id === "faq");
   const trust = content.sections.find((s) => s.id === "trust");
   const table = comparison?.table;
+  // The pricing moment (owner-accounts.md "Events"): the visitor sees the
+  // plans with their prices, so price_view fires when this page mounts.
   return (
     <div className="page">
+      <EventOnMount name="price_view" props={{ where: "pricing" }} />
       <a href="#main" className="skip-link">
         Skip to content
       </a>
