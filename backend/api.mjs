@@ -74,11 +74,17 @@ export async function handleApi(request, env, url) {
     if (path === "/api/auth/config" && request.method === "GET") { const connected = !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET); return json({ sign_in_ready: connected }); }
     if (path === "/api/auth/google/start" && request.method === "GET") {
       // Sign-in readiness gate (semantic:backend:sign-in-readiness): while the
-      // Google keys are not bound, the route answers a caller — a script's call
-      // included — with 409 and the same error /api/auth/config's
-      // sign_in_ready:false implies, never a redirect that would send a visitor
-      // or a probe on to Google with no client id.
-      if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return json({ error: "google_auth_not_configured" }, 409);
+      // Google keys are not bound, a script's call still gets 409 with the same
+      // error /api/auth/config's sign_in_ready:false implies, never a redirect
+      // that would send a probe on to Google with no client id. A browser
+      // request (a navigation or an Accept: text/html call, not fetch) is sent
+      // home instead of a raw JSON error, where the page can surface that
+      // sign-in is not set up yet.
+      if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+        const accept = request.headers.get("Accept") || "";
+        if (accept.includes("text/html") && request.headers.get("X-Requested-With") !== "fetch") return redirect("/?auth=not_configured", new Headers(), 302);
+        return json({ error: "google_auth_not_configured" }, 409);
+      }
       if (!sameOrigin(request, url)) return error("forbidden", 403, "Start sign-in from this site.");
       if (!await rateLimit(env, request, "auth", 20, 600)) return error("rate_limited", 429, "Too many sign-in attempts. Try again later.");
       const state = random(), browser = random(), next = localNext(url.searchParams.get("returnTo"));
