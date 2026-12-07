@@ -1,0 +1,11 @@
+{
+  "available": [
+    "/images/beat.png",
+    "/images/check.png",
+    "/images/cut.png",
+    "/images/listening.png",
+    "/images/vision-manifest.json",
+    "/images/entities/payment-schedule.svg"
+  ],
+  "missing": []
+}

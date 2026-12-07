@@ -1,0 +1,108 @@
+import type { SiteConfig } from "../../lib/site-config";
+import type { PageContent } from "../../lib/content";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { SingleMixTool, BatchMixTool } from "./MixTool";
+import { Rich } from "./rich";
+
+/** Render one approved copy section, in the array's order. */
+function Section({ section }: { section: PageContent["sections"][number] }) {
+  return (
+    <section id={section.id} className="section">
+      <div className="section-inner">
+        <h2>{section.title}</h2>
+        {section.body ? <Rich text={section.body} /> : null}
+        {section.image ? (
+          <figure className="section-figure">
+            <img src={section.image.src} alt={section.image.alt} loading="lazy" />
+            {section.image.caption ? <figcaption>{section.image.caption}</figcaption> : null}
+          </figure>
+        ) : null}
+        {section.steps?.length ? (
+          <ol className="step-list">
+            {section.steps.map((step) => (
+              <li key={step.title}>
+                <h3>{step.title}</h3>
+                <Rich text={step.body} />
+                {step.image ? (
+                  <img src={step.image.src} alt={step.image.alt} loading="lazy" className="step-figure" />
+                ) : null}
+              </li>
+            ))}
+          </ol>
+        ) : null}
+        {section.items?.length ? (
+          <ul className="point-list">
+            {section.items.map((item) => (
+              <li key={item.title}>
+                <h3>{item.title}</h3>
+                <Rich text={item.body} />
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
+export default function HomePage({
+  content,
+  config,
+}: {
+  content: PageContent;
+  config: SiteConfig;
+}) {
+  const t = uiStringsFor(config.language);
+  const faqSection = content.sections.find((s) => s.id === "faq");
+  const faq = content.faq ?? [];
+  return (
+    <div className="page">
+      <a href="#tool" className="skip-link">
+        {t.skipToContent}
+      </a>
+      <SiteHeader config={config} />
+      <main id="main">
+        <section className="hero" id="tool">
+          <div className="hero-inner">
+            <h1>{content.h1}</h1>
+            <SingleMixTool t={t} />
+            <div className="batch-wrap">
+              <h2 className="batch-heading">{t.batchChoose}</h2>
+              <BatchMixTool t={t} />
+            </div>
+            <Rich text={content.heroText} className="lede" />
+          </div>
+        </section>
+        <div id="examples-credit" className="example-credit">
+          Example track: &ldquo;Come Up For Air&rdquo; by SackJo22,{" "}
+          <a href="https://ccmixter.org/files/SackJo22/30285" target="_blank" rel="noreferrer">
+            ccMixter
+          </a>
+          , CC BY 3.0.
+        </div>
+        {content.sections.map((section) =>
+          section.id === "faq" ? (
+            <section key={section.id} id={faqSection?.id} className="section">
+              <div className="section-inner">
+                <h2>{faqSection?.title ?? section.title}</h2>
+                {section.body ? <Rich text={section.body} /> : null}
+                <div className="faq-list">
+                  {faq.map((item) => (
+                    <details key={item.question} className="faq-item">
+                      <summary>{item.question}</summary>
+                      <Rich text={item.answer} />
+                    </details>
+                  ))}
+                </div>
+              </div>
+            </section>
+          ) : (
+            <Section key={section.id} section={section} />
+          ),
+        )}
+      </main>
+      <SiteFooter config={config} />
+    </div>
+  );
+}
