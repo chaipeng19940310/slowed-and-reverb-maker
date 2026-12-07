@@ -39,10 +39,14 @@ function PlanCard({
           <li key={line}>{line}</li>
         ))}
       </ul>
-      <p className="plan-cta plan-cta-soon" role="status">
-        {cta} — coming soon. Pro billing is not connected yet, so nothing can be
-        bought today.
-      </p>
+      <a
+        className="btn btn-primary plan-cta-btn"
+        data-shipsite-checkout="true"
+        data-product={planId}
+        href={`/api/pay/checkout?plan=${planId}`}
+      >
+        {cta}
+      </a>
       <p className="plan-terms">Renews until you cancel once billing opens. Cancel from the billing contact form.</p>
     </article>
   );

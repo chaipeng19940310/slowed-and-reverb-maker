@@ -17,6 +17,7 @@ _(none yet)_
 - 2026-12-06 · 最终试听和 WAV 编码使用同一个含完整卷积尾音的缓冲，波形分别标记干声和尾音终点。 — why: 剪辑者需要知道镜头应留到哪里，仅核对文件比干声长不能证明尾段有声。 (from run_15bfa6b1-621-design)
 
 ## Open issues
+- 2026-12-07 · QA keeps finding: route-1:jtbd-e2e-failed:single-mix,batch-mix:single-mix:sample:hear-and-save:acceptance_failed:single-mix:hear-and-save: click "Pause original": nothing on the page matches it — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_9d36d38b-259-infra-qa)
 - 2026-12-07 · QA keeps finding: semantic:backend:sign-in-readiness:not-ready-script:/api/auth/google/start answers a script's call with HTTP 303 while /api/auth/config says sign_in_ready false: expected 409 {"error":"google_auth_not_c — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_dca29c5d-ea4-infra-qa)
 
 ## Lessons

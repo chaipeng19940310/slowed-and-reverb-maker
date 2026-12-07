@@ -583,6 +583,7 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
               type="button"
               className="btn btn-primary play-btn"
               data-shipsite-play="mix"
+              aria-label={playing && audition === "mix" ? t.pauseLabel : t.playLabel}
               onClick={() => {
                 if (playing && audition === "mix") pause();
                 else play("mix");
@@ -594,14 +595,19 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
               type="button"
               className="btn play-btn"
               data-shipsite-play="original"
+              aria-label={
+                playing && audition === "original"
+                  ? `${t.pauseLabel.split(" ")[0]} ${t.originalAudition.toLowerCase()}`
+                  : `${t.playLabel.split(" ")[0]} ${t.originalAudition.toLowerCase()}`
+              }
               onClick={() => {
                 if (playing && audition === "original") pause();
                 else play("original");
               }}
             >
               {playing && audition === "original"
-                ? `❚❚ ${t.pauseLabel.split(" ")[0]} ${t.originalAudition}`
-                : `▶ ${t.playLabel.split(" ")[0]} ${t.originalAudition}`}
+                ? `❚❚ ${t.pauseLabel.split(" ")[0]} ${t.originalAudition.toLowerCase()}`
+                : `▶ ${t.playLabel.split(" ")[0]} ${t.originalAudition.toLowerCase()}`}
             </button>
             <span className="result-time">{formatTime(position)} / {formatTime(total)}</span>
           </div>

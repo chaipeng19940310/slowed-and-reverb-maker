@@ -73,7 +73,11 @@ export async function handleApi(request, env, url) {
     await ensureSchema(env);
     if (path === "/api/auth/config" && request.method === "GET") { const connected = !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET); return json({ sign_in_ready: connected }); }
     if (path === "/api/auth/google/start" && request.method === "GET") {
-      if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return json({ error: "google_auth_not_configured" }, 409);
+      if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+        const wantsPage = (request.headers.get("Accept") || "").includes("text/html") && request.headers.get("X-Requested-With") !== "fetch";
+        if (wantsPage) return redirect("/?auth=google_not_connected", new Headers(), 302);
+        return json({ error: "google_auth_not_configured" }, 409);
+      }
       if (!sameOrigin(request, url)) return error("forbidden", 403, "Start sign-in from this site.");
       if (!await rateLimit(env, request, "auth", 20, 600)) return error("rate_limited", 429, "Too many sign-in attempts. Try again later.");
       const state = random(), browser = random(), next = localNext(url.searchParams.get("returnTo"));

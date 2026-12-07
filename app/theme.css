@@ -196,6 +196,7 @@ img, svg { max-width: 100%; }
 .plan-list li { margin: 6px 0; padding-left: 20px; position: relative; }
 .plan-list li::before { content: "•"; position: absolute; left: 4px; color: var(--accent); }
 .plan-cta { width: 100%; margin-top: 4px; }
+.plan-cta-btn { width: 100%; margin-top: 4px; display: block; text-align: center; }
 .plan-cta-soon {
   border: 1px solid var(--line);
   background: rgba(31, 20, 24, 0.04);

@@ -148,6 +148,7 @@ const look: Record<string, CSSProperties> = {
   menu: { position: "absolute", insetInlineEnd: 0, top: "calc(100% + 8px)", zIndex: 50, display: "grid", gap: "2px", minWidth: "220px", padding: "8px", background: "var(--surface, Canvas)", color: "var(--text, CanvasText)", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 12px)", boxShadow: "0 12px 32px rgba(0, 0, 0, 0.16)" },
   meta: { margin: 0, padding: "6px 10px", fontSize: "0.875rem", color: "var(--text-muted, inherit)", overflowWrap: "anywhere" },
   item: { display: "block", width: "100%", padding: "10px", border: "none", borderRadius: "var(--radius-control, 8px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", textAlign: "start", textDecoration: "none", cursor: "pointer" },
+  notice: { margin: "0 0 8px", padding: "10px 12px", borderRadius: "var(--radius-control, 8px)", background: "var(--surface, rgba(127, 127, 127, 0.12))", color: "var(--text, inherit)", font: "inherit", fontSize: "0.875rem" },
 };
 
 /** The name a signed-in visitor is shown by: their name, else their email before the @. */
@@ -176,9 +177,21 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const words = { ...ENGLISH, ...labels };
   const [open, setOpen] = useState(false);
   const [here, setHere] = useState("/");
+  const [notice, setNotice] = useState<string | null>(null);
   const menuId = useId();
   const root = useRef<HTMLDivElement | null>(null);
   useEffect(() => { setHere(`${window.location.pathname}${window.location.search}`); }, []);
+  useEffect(() => {
+    // The Worker sends a browser whose sign-in is not set up back here with ?auth=google_not_connected:
+    // say so in plain words, then clean the parameter from the address bar.
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("auth") === "google_not_connected") {
+      setNotice("Google sign-in is not set up on this site yet, so you cannot sign in right now.");
+      params.delete("auth");
+      const rest = params.toString();
+      window.history.replaceState(null, "", `${window.location.pathname}${rest ? `?${rest}` : ""}`);
+    }
+  }, []);
   useEffect(() => {
     if (!open) return;
     const away = (event: MouseEvent) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };
@@ -193,6 +206,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     const ready = account.status === "signed-out" && account.signInReady;
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
+        {notice ? <p role="status" style={look.notice}>{notice}</p> : null}
         {ready
           ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}

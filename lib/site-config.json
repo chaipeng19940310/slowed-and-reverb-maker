@@ -636,9 +636,9 @@
       "Apply the same speed and reverb settings to up to ten selected local audio files and export each rendered mix as a WAV including its full reverb tail."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -789,13 +789,6 @@
     }
   ],
   "footerNote": "Keep your original recording.",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-YQY206Q9Q4",
     "clarity": "zpdqperuqz",

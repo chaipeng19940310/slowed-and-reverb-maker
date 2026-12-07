@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
+import { AccountArea } from "@/components/AccountArea";
 
 /** The site's brand mark (drawn from the approved comp); used when no raster logo is set. */
 export function BrandMark({ size = 30 }: { size?: number }) {
@@ -45,6 +46,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           </ul>
         </nav>
         <div className="shell-header-end">
+          <AccountArea />
           <Link href="/contact/" className="shell-contact-link" aria-current={current === "/contact/" ? "page" : undefined}>
             Contact
           </Link>
