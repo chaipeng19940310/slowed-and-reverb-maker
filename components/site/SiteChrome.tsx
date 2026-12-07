@@ -9,7 +9,7 @@ export function BrandMark({ size = 30 }: { size?: number }) {
   return (
     <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true" focusable="false">
       <path
-        fill="#ffb1ba"
+        fill="#c22945"
         d="M9 35V12h10v23a7 7 0 0 0 14 0V19h9v16a16 16 0 0 1-33 0zm38-10h8v10a28 28 0 0 1-14 23l-4-7a20 20 0 0 0 10-16z"
       />
     </svg>

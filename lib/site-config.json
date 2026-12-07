@@ -171,10 +171,10 @@
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#542432",
-    "surface": "#381b24",
-    "text": "#fff5f3",
-    "accent": "#ffb1ba",
+    "background": "#ffffff",
+    "surface": "#f6f3f4",
+    "text": "#1f1418",
+    "accent": "#c22945",
     "font": "system-ui, sans-serif"
   },
   "visual": {
@@ -188,23 +188,23 @@
     "contentMeasure": 72,
     "maxWidth": 1248,
     "colors": {
-      "background": "#542432",
-      "surface": "#381b24",
-      "text": "#fff5f3",
-      "accent": "#ffb1ba",
-      "secondary": "#e2c2c8",
+      "background": "#ffffff",
+      "surface": "#f6f3f4",
+      "text": "#1f1418",
+      "accent": "#c22945",
+      "secondary": "#f3d9de",
       "gradient": {
         "angle": 195,
-        "from": "#693542",
-        "to": "#874e5b"
+        "from": "#ffffff",
+        "to": "#f3e9ec"
       },
       "font": "'DM Sans', sans-serif",
       "headingFont": "'DM Sans', sans-serif"
     },
     "variantDefaults": {
-      "buttons": "Primary button: 48px solid pink with dark plum text. Seconda",
+      "buttons": "Primary button: 48px solid deep rose with warm-white text. Seconda",
       "controls": "Upload area: 2px dashed visible edge, Choose file button at",
-      "tool": "One bounded dark cherry card; file and settings share its to"
+      "tool": "One bounded light card; file and settings share its to"
     },
     "aestheticDirection": "",
     "firstScreenBrief": "",
@@ -739,7 +739,7 @@
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#542432;--surface:#381B24;--text:#FFF5F3;--accent:#FFB1BA;--secondary:#E2C2C8;--ink:#241019;--section:48px}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:17px/1.55 'DM Sans',Arial,sans-serif}.container{width:min(1248px,92%);margin-inline:auto}.section{margin-block:var(--section)}h1,h2,h3,.lead{text-wrap:balance}h1{font-size:clamp(40px,5.7vw,82px);line-height:1.02;letter-spacing:-.055em}h2{font-size:30px}h3{font-size:24px}small,figcaption{font-size:15px}p,li{max-width:72ch;text-wrap:pretty}.tool{background:var(--surface);padding:clamp(16px,2vw,28px);border-radius:16px}.action,details[open]{position:static;height:auto;clear:both}.action{margin-top:20px}details:not([open])>:not(summary){display:none}.pick.drag-over,.drop.drag-over .pick{background:var(--accent);color:var(--ink);border:2px solid white}.drop.drag-over{border-style:solid}button,.pick{min-height:48px;border-radius:6px}button:active,.pick:active{background:#d78e9a;color:var(--ink);transform:translateY(2px)}button[aria-pressed=true].transport-toggle{background:var(--accent);color:var(--ink);border:2px solid var(--accent)}button:disabled,[aria-disabled=true]{background:#a97d87;color:var(--ink)}:focus-visible,.pick:focus-within{outline:3px solid white;outline-offset:3px}input[type=range]:active::-webkit-slider-thumb{background:white;outline:3px solid var(--accent)}progress{appearance:none;border:none;background:#977781;width:100%;height:10px;border-radius:4px}progress::-webkit-progress-bar{background:#977781}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}html[data-state^=result] .wave{animation:tail-arrives 180ms ease-out}@keyframes tail-arrives{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}",
+  "recipeCss": ":root{--background:#FFFFFF;--surface:#F6F3F4;--text:#1F1418;--accent:#C22945;--secondary:#F3D9DE;--ink:#241019;--section:48px}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:17px/1.55 'DM Sans',Arial,sans-serif}.container{width:min(1248px,92%);margin-inline:auto}.section{margin-block:var(--section)}h1,h2,h3,.lead{text-wrap:balance}h1{font-size:clamp(40px,5.7vw,82px);line-height:1.02;letter-spacing:-.055em}h2{font-size:30px}h3{font-size:24px}small,figcaption{font-size:15px}p,li{max-width:72ch;text-wrap:pretty}.tool{background:var(--surface);padding:clamp(16px,2vw,28px);border-radius:16px}.action,details[open]{position:static;height:auto;clear:both}.action{margin-top:20px}details:not([open])>:not(summary){display:none}.pick.drag-over,.drop.drag-over .pick{background:var(--accent);color:#fff;border:2px solid white}.drop.drag-over{border-style:solid}button,.pick{min-height:48px;border-radius:6px}button:active,.pick:active{background:#f0e4e7;color:var(--ink);transform:translateY(2px)}button[aria-pressed=true].transport-toggle{background:var(--accent);color:#fff;border:2px solid var(--accent)}button:disabled,[aria-disabled=true]{background:#e3d3d7;color:var(--ink)}:focus-visible,.pick:focus-within{outline:3px solid var(--accent);outline-offset:3px}input[type=range]:active::-webkit-slider-thumb{background:white;outline:3px solid var(--accent)}progress{appearance:none;border:none;background:#e0d7da;width:100%;height:10px;border-radius:4px}progress::-webkit-progress-bar{background:#e0d7da}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}html[data-state^=result] .wave{animation:tail-arrives 180ms ease-out}@keyframes tail-arrives{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [

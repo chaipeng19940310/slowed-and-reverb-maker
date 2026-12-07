@@ -183,12 +183,12 @@ function Waveform({
               width={width / bars.length - 1.4}
               height={h}
               rx={1.5}
-              fill={i / bars.length <= (position / rendered.tailEnd || 0) ? "var(--accent)" : "#a26b78"}
+              fill={i / bars.length <= (position / rendered.tailEnd || 0) ? "var(--accent)" : "#d9c9ce"}
             />
           );
         })}
-        <line x1={dryX} x2={dryX} y1={0} y2={height} stroke="#ffd9dd" strokeWidth={2} strokeDasharray="4 4" />
-        <line x1={width - 1} x2={width - 1} y1={0} y2={height} stroke="rgba(255,245,243,.5)" strokeWidth={2} />
+        <line x1={dryX} x2={dryX} y1={0} y2={height} stroke="#a81f3a" strokeWidth={2} strokeDasharray="4 4" />
+        <line x1={width - 1} x2={width - 1} y1={0} y2={height} stroke="rgba(31,20,24,.45)" strokeWidth={2} />
       </svg>
       <div className="wave-marks">
         <span>{dryEndLabel} {formatTime(rendered.dryEnd)}</span>
