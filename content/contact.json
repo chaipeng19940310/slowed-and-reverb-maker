@@ -38,6 +38,11 @@
     "@context": "https://schema.org",
     "@type": "ContactPage",
     "name": "Contact",
-    "url": "https://site.example/contact/"
+    "url": "https://site.example/contact/",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "email": "hello@slowed-and-reverb-maker.com",
+      "contactType": "customer support"
+    }
   }
 }

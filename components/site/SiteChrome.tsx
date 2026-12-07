@@ -74,6 +74,14 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         </div>
         <div className="footer-smallprint">
           <p>{config.footerNote}</p>
+          {config.contactEmail ? (
+            <p>
+              Contact:{" "}
+              <a href={`mailto:${config.contactEmail}`}>
+                {config.contactEmail}
+              </a>
+            </p>
+          ) : null}
           <p>
             Free plan on{" "}
             <a href="https://shipsite.ai" rel="noopener">

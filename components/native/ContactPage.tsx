@@ -28,6 +28,13 @@ export default function ContactPage({
           <div className="contact-form-col">
             <h2>Send a message</h2>
             <ContactForm submitLabel="Send message" />
+            <p className="contact-email-line">
+              Prefer email? Write to{" "}
+              <a href={`mailto:${config.contactEmail ?? "hello@slowed-and-reverb-maker.com"}`}>
+                {config.contactEmail ?? "hello@slowed-and-reverb-maker.com"}
+              </a>
+              .
+            </p>
           </div>
           <aside className="contact-aside">
             {include ? (

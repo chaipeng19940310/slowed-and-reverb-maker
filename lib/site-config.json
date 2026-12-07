@@ -3,6 +3,7 @@
   "description": "Slow down your audio, shape the reverb, and hear the full tail before downloading your WAV. Your audio stays in your browser.",
   "brandName": "Slowed and Reverb Maker",
   "domain": "slowed-and-reverb-maker.shipsite-preview.dev",
+  "contactEmail": "hello@slowed-and-reverb-maker.com",
   "language": "en",
   "locales": [],
   "routes": [
@@ -233,13 +234,13 @@
               "children": [
                 {
                   "type": "tool",
-                  "variant": "单一工作面，末拍后以两个端标标出完整尾音",
+                  "variant": "one work surface; two end markers mark the full tail after the final beat",
                   "source": "tool",
                   "capability": "single-mix"
                 },
                 {
                   "type": "tool",
-                  "variant": "主动请求批量才替换单件面板",
+                  "variant": "batch panel replaces the single panel only when asked for",
                   "capability": "batch-mix"
                 }
               ]
@@ -796,6 +797,12 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-YQY206Q9Q4"
+    "ga4": "G-YQY206Q9Q4",
+    "clarity": "zpdqperuqz",
+    "gtm": "GTM-W3SN9BZ5",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "slowed-and-reverb-maker.com"
+    }
   }
 }

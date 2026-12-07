@@ -112,10 +112,26 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Production answers its workers.dev address with a 301 to the same path and
+// query on the site's own domain, so connecting the domain later moves
+// visitors and search ranking to it. The preview never redirects.
+export function workersDevRedirectFor(requestUrl, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production") return null;
+  const target = env.NEXT_PUBLIC_SITE_URL;
+  const url = new URL(requestUrl);
+  if (!target || !url.hostname.endsWith(".workers.dev") || new URL(target).hostname === url.hostname || url.protocol !== "https:") return null;
+  const redirect = new URL(target);
+  redirect.pathname = url.pathname;
+  redirect.search = url.search;
+  return redirect.toString();
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const domainRedirect = workersDevRedirectFor(request.url, env);
+    if (domainRedirect) return new Response(null, { status: request.method === "GET" || request.method === "HEAD" ? 301 : 308, headers: { Location: domainRedirect, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname.startsWith("/api/")) {
       const apiResponse = await handleApi(request, env, new URL(request.url));
       const apiHeaders = new Headers(apiResponse.headers);
