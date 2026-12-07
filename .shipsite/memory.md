@@ -20,4 +20,4 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
-_(none yet)_
+- 2026-12-07 · The token-cascade check pairs every stylesheet token ending in "-ink" (like --accent-ink) with the page ground --background and demands 4.5:1, even when the token is only painted on --accent surfaces; so light inks for a — why: After switching the site to a white background (orq_rve8wob17r), --accent-ink #fff6f7 — correct on the rose accent at ~5:1 — still failed the cascade pairing against white at 1.06:1 and blocked the build check. (from run_d21328fc-350)
