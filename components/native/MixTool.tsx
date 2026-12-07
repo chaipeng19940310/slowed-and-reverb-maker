@@ -7,6 +7,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { MixStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/analytics";
 
 type Phase = "idle" | "decoding" | "rendering" | "encoding" | "ready" | "error";
 
@@ -235,6 +236,9 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
   const offsetRef = useRef(0);
   const tickRef = useRef<number | null>(null);
   const renderAbort = useRef(0);
+  const attemptRef = useRef(0);
+  const toolStartSent = useRef(false);
+  const resultSent = useRef(false);
 
   const busy = phase === "decoding" || phase === "rendering" || phase === "encoding";
 
@@ -321,12 +325,17 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
       if (chosen.size > MAX_BYTES) {
         setPhase("error");
         setError(t.errorTooLarge);
+        track("task_error", { reason: "file_too_large" });
         return;
       }
       try {
         const decoded = await decodeFile(chosen);
         setBuffer(decoded);
         setFile({ name: chosen.name, seconds: decoded.duration, size: chosen.size });
+        if (!toolStartSent.current) {
+          toolStartSent.current = true;
+          track("tool_start");
+        }
         setPhase("idle");
         setProgress(0);
         setStage("");
@@ -335,6 +344,7 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
       } catch {
         setPhase("error");
         setError(t.errorUnreadable);
+        track("task_error", { reason: "decode_failed" });
       }
     },
     [stopPlayback, t.errorTooLarge, t.errorUnreadable, t.stageRead],
@@ -344,6 +354,8 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
     if (!buffer || !file) return;
     stopPlayback();
     const token = ++renderAbort.current;
+    const attempt = ++attemptRef.current;
+    track("task_start", { attempt_id: attempt, retry: attempt > 1 });
     setPhase("rendering");
     setStage(t.stageRender);
     setProgress(30);
@@ -357,6 +369,7 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
       window.clearInterval(drift);
       setPhase("error");
       setError(t.errorRender);
+      track("task_error", { attempt_id: attempt, reason: "render_failed" });
       return;
     }
     if (token !== renderAbort.current) return;
@@ -371,6 +384,11 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
     offsetRef.current = 0;
     setPosition(0);
     setProgress(100);
+    track("task_complete", { attempt_id: attempt });
+    if (!resultSent.current) {
+      resultSent.current = true;
+      track("result");
+    }
     setPhase("ready");
     setStage("");
     setRendered({
@@ -633,6 +651,9 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
   const ctxRef = useRef<AudioContext | null>(null);
   const sourceRef = useRef<AudioBufferSourceNode | null>(null);
+  const batchAttempt = useRef(0);
+  const batchToolStart = useRef(false);
+  const batchResultSent = useRef(false);
 
   const stopPlayback = useCallback(() => {
     if (sourceRef.current) {
@@ -672,6 +693,12 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
   const runBatch = useCallback(async () => {
     if (!files.length) return;
     stopPlayback();
+    const attempt = ++batchAttempt.current;
+    track("task_start", { attempt_id: attempt, files: files.length });
+    if (!batchToolStart.current) {
+      batchToolStart.current = true;
+      track("tool_start");
+    }
     setBusy(true);
     setError("");
     setResults([]);
@@ -695,6 +722,14 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
       }
     } catch {
       setError(t.errorRender);
+      track("task_error", { attempt_id: attempt, reason: "render_failed" });
+    }
+    if (out.length === files.length) {
+      track("task_complete", { attempt_id: attempt, files: out.length });
+      if (!batchResultSent.current) {
+        batchResultSent.current = true;
+        track("result");
+      }
     }
     setBusy(false);
   }, [files, speed, stopPlayback, t.errorRender, wet]);

@@ -10,6 +10,7 @@ import { shareCard } from "../lib/share-card";
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
+import { Analytics } from "./Analytics";
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
@@ -416,8 +417,11 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
       <body data-composition="native-authored">
         {/* Nothing is stamped around the page: the skip link, the preview
             notice, sign-in, checkout, analytics and ads are the site's own
-            code (owner 2026-11-20); QA measures each outcome. */}
+            code (owner 2026-11-20); QA measures each outcome. Analytics is
+            that site code: the first-party page_view beacon and the funnel
+            delegate, mounted here once on every page. */}
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
+        <Analytics tags={renderConfig.analyticsTags} />
       </body>
     </html>
   );
