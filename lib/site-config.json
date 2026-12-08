@@ -156,6 +156,10 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/api/pay/checkout/",
+      "index": false
     }
   ],
   "nav": [
@@ -233,13 +237,13 @@
               "children": [
                 {
                   "type": "tool",
-                  "variant": "单一工作面，末拍后以两个端标标出完整尾音",
+                  "variant": "single work surface; the full tail is marked with two end flags after the last beat",
                   "source": "tool",
                   "capability": "single-mix"
                 },
                 {
                   "type": "tool",
-                  "variant": "主动请求批量才替换单件面板",
+                  "variant": "replace the single-clip panel with the batch panel only when the visitor asks for batch",
                   "capability": "batch-mix"
                 }
               ]
