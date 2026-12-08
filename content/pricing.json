@@ -97,7 +97,7 @@
     },
     {
       "question": "How do I stop future charges?",
-      "answer": "Request cancellation before your next renewal. If you need help, use the [billing contact form](/contact/)."
+      "answer": "Request cancellation before your next renewal. You can cancel yourself any time in the [billing portal](/api/pay/portal); if you need more help, use the [billing contact form](/contact/)."
     },
     {
       "question": "Can I request a refund?",
@@ -153,7 +153,7 @@
             "name": "How do I stop future charges?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Request cancellation before your next renewal. If you need help, use the billing contact form."
+              "text": "Request cancellation before your next renewal. You can cancel yourself any time in the billing portal; if you need more help, use the billing contact form."
             }
           },
           {

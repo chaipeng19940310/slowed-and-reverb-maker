@@ -178,7 +178,13 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const [here, setHere] = useState("/");
   const menuId = useId();
   const root = useRef<HTMLDivElement | null>(null);
-  useEffect(() => { setHere(`${window.location.pathname}${window.location.search}`); }, []);
+  useEffect(() => {
+    // A checkout or portal link for a signed-out visitor redirects here with
+    // returnTo=<the api path>; after sign-in the browser continues to it.
+    const carry = new URLSearchParams(window.location.search).get("returnTo");
+    const target = carry && carry.startsWith("/") && !carry.startsWith("//") ? carry : `${window.location.pathname}${window.location.search}`;
+    setHere(target);
+  }, []);
   useEffect(() => {
     if (!open) return;
     const away = (event: MouseEvent) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };

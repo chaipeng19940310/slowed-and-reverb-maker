@@ -143,7 +143,12 @@ export default {
     const canonicalUrl = canonicalHostRedirectFor(request.url, env.SHIPSITE_ENVIRONMENT, env.NEXT_PUBLIC_SITE_URL);
     if (canonicalUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: canonicalUrl, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname.startsWith("/api/")) {
-      const apiResponse = await handleApi(request, env, new URL(request.url));
+      // A route asked for with a trailing slash (/api/pay/checkout/) answers
+      // the same route in memory, not a redirect: API paths are matched
+      // exactly, and QA's CTA check fetches both forms.
+      const apiUrl = new URL(request.url);
+      apiUrl.pathname = apiUrl.pathname.replace(/\/+$/, "") || "/";
+      const apiResponse = await handleApi(request, env, apiUrl);
       const apiHeaders = new Headers(apiResponse.headers);
       apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
       apiHeaders.set("X-Content-Type-Options", "nosniff");

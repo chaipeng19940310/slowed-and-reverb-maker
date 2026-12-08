@@ -113,6 +113,7 @@ export default function PricingPage({
                 className="btn btn-primary plan-btn"
                 href="/api/pay/checkout?plan=pro"
                 data-shipsite-checkout="pro"
+                data-product="pro"
               >
                 Subscribe to Pro monthly
               </a>
@@ -126,16 +127,17 @@ export default function PricingPage({
             >
               <a
                 className="btn plan-btn"
-                href="/api/pay/checkout?plan=pro_yearly"
-                data-shipsite-checkout="pro_yearly"
+                href="/api/pay/checkout?plan=pro-year"
+                data-shipsite-checkout="pro-year"
+                data-product="pro-year"
               >
                 Subscribe to Pro yearly
               </a>
             </PlanCard>
           </div>
           <p className="plan-terms">
-            Both Pro plans renew until you cancel. To stop a renewal later, use
-            the <a href="/contact/">billing contact form</a>.
+            Both Pro plans renew until you cancel. Manage or cancel any time in
+            the <a href="/api/pay/portal" data-shipsite-billing-portal="true">billing portal</a>.
           </p>
         </section>
 
