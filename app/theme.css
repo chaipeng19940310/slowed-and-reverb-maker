@@ -59,46 +59,89 @@ img, svg { max-width: 100%; }
 }
 
 /* --- shell --- */
+/* The header has exactly one definition, here: brand left, nav centred,
+   Contact (outline button) + Sign in (primary, from AccountArea) right. */
 .shell-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: var(--bg-deep);
-  border-bottom: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
 }
 .shell-header-inner {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: 12px 24px;
+  padding: 10px 24px;
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 20px;
 }
-.brand {
+.shell-brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
   color: var(--ink);
   text-decoration: none;
   font-weight: 700;
 }
-.brand svg, .brand img { width: 30px; height: 30px; }
+.shell-brand svg, .shell-brand img { width: 30px; height: 30px; flex: 0 0 auto; }
+.shell-brand b { color: var(--ink); font-size: 16.5px; white-space: nowrap; }
 .shell-nav {
   display: flex;
   align-items: center;
-  gap: 22px;
-  margin-left: auto;
+  margin-inline: auto; /* keeps Maker and Pricing centred between brand and actions */
+}
+.shell-nav-list {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
 }
 .shell-nav a {
+  display: inline-flex;
+  align-items: center;
   color: var(--ink);
   text-decoration: none;
   font-size: 15.5px;
-  padding: 12px 6px; /* keeps the tap target at 44px+ */
+  font-weight: 600;
+  padding: 11px 16px; /* keeps the tap target at 44px+ */
+  border-radius: var(--radius-sm);
 }
-.shell-nav a:hover { color: var(--accent); }
-.shell-nav a[aria-current="page"] {
+.shell-nav a:hover { color: var(--accent); background: var(--bg-step); }
+.shell-nav a[aria-current="page"] { color: var(--accent); background: var(--bg-step); }
+.shell-header-end {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+/* Contact: a real secondary/outline button, aligned with the sign-in button's height */
+.shell-contact-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  background: transparent;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.shell-contact-link:hover {
+  border-color: var(--accent);
   color: var(--accent);
-  border-bottom: 2px solid var(--accent);
+  background: var(--bg-step);
+}
+.shell-contact-link[aria-current="page"] {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .shell-footer {
@@ -124,7 +167,6 @@ img, svg { max-width: 100%; }
 .footer-group ul { list-style: none; margin: 0; padding: 0; }
 .footer-group li { margin: 6px 0; }
 .footer-group a { color: var(--ink); text-decoration: none; font-size: 15.5px; display: inline-block; padding: 11px 0; }
-.shell-brand b { color: var(--ink); }
 .footer-group a:hover { color: var(--accent); text-decoration: underline; }
 .footer-smallprint {
   margin-top: 44px;
@@ -557,22 +599,6 @@ input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-of
 .batch-meta { color: var(--muted); font-size: 14px; }
 .row-play { min-width: 84px; }
 
-/* header extras */
-.shell-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
-.shell-brand svg, .shell-brand img { width: 30px; height: 30px; }
-.shell-header-end { display: flex; align-items: center; gap: 18px; margin-left: auto; }
-.shell-nav { margin-left: 0; }
-.shell-nav-list { list-style: none; display: flex; align-items: center; gap: 20px; margin: 0; padding: 0; }
-.shell-nav-end .shell-nav-list { gap: 12px; }
-.shell-signin {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  min-height: 24px;
-  display: inline-flex;
-  align-items: center;
-}
-
 @media (max-width: 700px) {
   .hero { padding-top: 26px; }
   .hero-inner, .section-inner { padding: 0 16px; }
@@ -580,7 +606,16 @@ input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-of
   .tool-row { grid-template-columns: 1fr; }
   .batch-row { grid-template-columns: 1fr auto; }
   .batch-name { grid-column: 1 / -1; }
-  .shell-header-end .shell-signin { display: none; }
+  /* the header wraps: brand alone on the first line, the two buttons right-aligned
+     under it, the nav on its own full-width line that scrolls sideways, never off-screen */
+  .shell-header-inner { flex-wrap: wrap; padding: 10px 16px; gap: 8px 12px; }
+  .shell-brand { flex: 1 1 auto; }
+  .shell-brand b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .shell-header-end { margin-left: auto; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+  .shell-contact-link { padding: 8px 12px; }
+  .shell-nav { order: 3; flex: 1 1 100%; min-width: 0; margin-inline: 0; overflow-x: auto; }
+  .shell-nav-list { gap: 4px; flex-wrap: nowrap; }
+  .shell-nav a { font-size: 14.5px; padding: 10px 14px; }
 }
 
 /* --- sign-in return notice (the homepage's answer to ?auth=required&returnTo=…) --- */

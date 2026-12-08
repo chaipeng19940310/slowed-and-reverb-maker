@@ -46,10 +46,10 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           </ul>
         </nav>
         <div className="shell-header-end">
-          <AccountArea />
           <Link href="/contact/" className="shell-contact-link" aria-current={current === "/contact/" ? "page" : undefined}>
             Contact
           </Link>
+          <AccountArea />
         </div>
       </div>
     </header>
