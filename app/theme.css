@@ -137,10 +137,14 @@ img, svg { max-width: 100%; }
 }
 
 @media (max-width: 700px) {
-  .shell-header-inner { padding: 10px 16px; gap: 14px; }
-  .shell-nav { gap: 14px; }
-  .shell-nav a { font-size: 14.5px; }
-  .brand span { font-size: 15px; }
+  .shell-header-inner { flex-wrap: wrap; padding: 10px 16px; gap: 8px 14px; align-items: center; }
+  .shell-brand { min-width: 0; }
+  .shell-brand b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .shell-header-end { margin-left: auto; min-width: 0; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+  /* the nav drops to its own full-width line and scrolls sideways, never off-screen */
+  .shell-nav { order: 3; flex: 1 1 100%; min-width: 0; margin-left: 0; gap: 14px; overflow-x: auto; }
+  .shell-nav-list { flex-wrap: nowrap; }
+  .shell-nav a { font-size: 14.5px; padding: 10px 6px; }
   .footer-groups { gap: 28px 44px; }
 }
 
@@ -299,8 +303,9 @@ img, svg { max-width: 100%; }
 .btn-primary:hover { background: var(--accent-strong); }
 .btn-primary:active { background: #9a1b32; }
 .btn-primary[aria-disabled="true"] {
-  background: #e8d2d7;
-  color: rgba(31, 20, 24, 0.72);
+  /* not-ready keeps the accent fill and shape; only the contrast drops */
+  background: var(--accent);
+  color: rgba(255, 246, 247, 0.68);
   cursor: not-allowed;
 }
 .btn-quiet {
@@ -468,7 +473,11 @@ input[type="range"] {
   -webkit-appearance: none;
   width: 100%;
   height: 32px;
+  box-sizing: border-box;
+  padding: 0 10px;
   background: transparent;
+  border: 1px solid var(--muted); /* the field's edge: 6.5:1 against the panel behind it */
+  border-radius: 10px;
   cursor: pointer;
 }
 input[type="range"]::-webkit-slider-runnable-track {

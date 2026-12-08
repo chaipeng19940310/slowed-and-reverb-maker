@@ -102,14 +102,18 @@ export async function handleApi(request, env, url) {
       try {
         if (!await rateLimit(env, request, "auth", 20, 600)) return error("rate_limited", 429, "Too many sign-in attempts. Try again later.");
         state = random(); browser = random();
-        await env.DB.prepare("INSERT INTO oauth_states (state_hash,browser_hash,next_path,expires_at) VALUES (?,?,?,?)").bind(await hash(state), await hash(browser), localNext(url.searchParams.get("returnTo")), now() + 600).run();
+        await env.DB.prepare("INSERT INTO oauth_states (state_hash,browser_hash,next_path,expires_at) VALUES (?,?,?,?)").bind(await hash(state), await hash(browser), localNext(url.searchParams.get("returnTo")), now() + 900).run();
       } catch (dbError) { console.error("auth_start_db", String(dbError)); }
-      const headers = new Headers(); headers.append("Set-Cookie", cookie("sarm_browser", browser, 600, secure(request))); headers.append("Set-Cookie", `${cookie("shipsite_browser_hint", "1", 600, secure(request))}; HttpOnly=false`.replace("HttpOnly; ", "").replace("; HttpOnly=false", ""));
+      const headers = new Headers(); headers.append("Set-Cookie", cookie("sarm_browser", browser, 900, secure(request))); headers.append("Set-Cookie", `${cookie("shipsite_browser_hint", "1", 900, secure(request))}; HttpOnly=false`.replace("HttpOnly; ", "").replace("; HttpOnly=false", ""));
       const params = new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: `${url.origin}/api/auth/google/callback`, response_type: "code", scope: "openid email profile", state, prompt: "select_account" }); return redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params}`, headers, 302);
     }
     if (path === "/api/auth/google/callback" && request.method === "GET") {
       if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return redirect("/?auth=google_not_connected");
       const state = url.searchParams.get("state"), code = url.searchParams.get("code"), browser = cookies(request).sarm_browser;
+      // Google answers a denied consent screen with an error parameter and no
+      // code: that is the visitor's own choice, not a failed verification, so
+      // it must not read as "Sign-in could not be verified".
+      if (url.searchParams.get("error")) return redirect("/?auth=cancelled");
       if (!state || !code) return redirect("/?auth=state_failed");
       const stateHash = await hash(state);
       // orq_r1vk29zz7h: the random state is unguessable on its own, so when the
