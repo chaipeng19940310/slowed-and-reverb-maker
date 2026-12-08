@@ -2,26 +2,26 @@
   "title": "Slowed and Reverb Maker Pricing",
   "description": "Compare Slowed and Reverb Maker pricing for monthly and yearly Pro billing, with batch WAV exports and saved custom presets.",
   "h1": "Slowed and Reverb Maker Pricing",
-  "heroText": "Choose Pro if you regularly apply the same effect to several tracks — billing opens soon. For a single edit, [the free WAV export](/) is live today.",
+  "heroText": "Choose Pro if you regularly apply the same effect to several tracks — subscribe below. For a single edit, [the free WAV export](/) is live today.",
   "ctas": [
     {
-      "label": "Monthly Pro (coming soon)",
-      "href": "/pricing/#plans",
+      "label": "Monthly Pro",
+      "href": "/api/pay/checkout?plan=pro",
       "primary": false,
-      "action": "coming_soon"
+      "action": "checkout"
     },
     {
-      "label": "Yearly Pro (coming soon)",
-      "href": "/pricing/#plans",
+      "label": "Yearly Pro",
+      "href": "/api/pay/checkout?plan=pro_yearly",
       "primary": false,
-      "action": "coming_soon"
+      "action": "checkout"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "The maker runs free in your browser today — no account, no audio tag. Pro adds batch exports and saved presets; billing is not connected yet, so nothing can be bought today.",
+      "body": "The maker runs free in your browser today — no account, no audio tag. Pro adds batch exports and saved presets; subscribe to monthly or yearly billing below.",
       "items": [
         {
           "title": "Free",
@@ -29,7 +29,7 @@
         },
         {
           "title": "Pro monthly",
-          "body": "$4.99 a month once billing opens."
+          "body": "$4.99 a month."
         },
         {
           "title": "Pro yearly",
@@ -60,7 +60,7 @@
             "cells": [
               "Available today",
               "Yes — in your browser",
-              "Coming soon"
+              "Yes — via checkout"
             ],
             "recordKey": "available-today"
           },
@@ -68,7 +68,7 @@
             "cells": [
               "Renews",
               "Nothing to renew",
-              "Until you cancel, once billing opens"
+              "Until you cancel"
             ],
             "recordKey": "renews"
           }
@@ -78,7 +78,7 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Billing opens with Pro. Until then, the whole maker is free."
+      "body": "Billing is live. Without a subscription, the whole maker is free."
     },
     {
       "id": "trust",
@@ -89,7 +89,7 @@
   "faq": [
     {
       "question": "What can I use today?",
-      "answer": "The whole slowed + reverb maker — speed, reverb, presets and WAV export — runs free in your browser, with no sign-in. Pro billing is not connected yet."
+      "answer": "The whole slowed + reverb maker — speed, reverb, presets and WAV export — runs free in your browser, with no sign-in. Pro billing is live."
     },
     {
       "question": "When can I see the amount due?",
@@ -137,7 +137,7 @@
             "name": "What can I use today?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The whole slowed + reverb maker — speed, reverb, presets and WAV export — runs free in your browser, with no sign-in. Pro billing is not connected yet."
+              "text": "The whole slowed + reverb maker — speed, reverb, presets and WAV export — runs free in your browser, with no sign-in. Pro billing is live."
             }
           },
           {

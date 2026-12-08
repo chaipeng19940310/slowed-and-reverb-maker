@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { AccountArea } from "../AccountArea";
 import { Rich } from "./rich";
 import { EventOnMount } from "../site/EventOnMount";
 
@@ -108,9 +109,13 @@ export default function PricingPage({
               features={PRO_ENTITLEMENTS}
               highlighted
             >
-              <p className="plan-cta-soon" role="status">
-                Coming soon — Pro billing opens later; nothing to buy today.
-              </p>
+              <a
+                className="btn btn-primary plan-btn"
+                href="/api/pay/checkout?plan=pro"
+                data-shipsite-checkout="pro"
+              >
+                Subscribe to Pro monthly
+              </a>
             </PlanCard>
             <PlanCard
               name="Pro yearly"
@@ -119,14 +124,18 @@ export default function PricingPage({
               note="About $4.16 a month — save 17%."
               features={YEARLY_FEATURES}
             >
-              <p className="plan-cta-soon" role="status">
-                Coming soon — no payment is taken today.
-              </p>
+              <a
+                className="btn plan-btn"
+                href="/api/pay/checkout?plan=pro_yearly"
+                data-shipsite-checkout="pro_yearly"
+              >
+                Subscribe to Pro yearly
+              </a>
             </PlanCard>
           </div>
           <p className="plan-terms">
-            Once billing opens, both Pro plans renew until you cancel. To stop a
-            renewal later, use the <a href="/contact/">billing contact form</a>.
+            Both Pro plans renew until you cancel. To stop a renewal later, use
+            the <a href="/contact/">billing contact form</a>.
           </p>
         </section>
 

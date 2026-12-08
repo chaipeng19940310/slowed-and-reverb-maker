@@ -95,6 +95,30 @@ export function httpsRedirectStatus(method) {
   return method === "GET" || method === "HEAD" ? 301 : 308;
 }
 
+// - Search engines must see one host. A production Worker reached on its
+//   *.workers.dev address while NEXT_PUBLIC_SITE_URL names the site's own
+//   domain answers every request with a 301 to the same path and query on
+//   that domain (308 for other methods, like the https redirect), so a later
+//   domain connection moves visitors and ranking to it instead of leaving a
+//   second live copy. The preview, localhost and a production Worker whose
+//   NEXT_PUBLIC_SITE_URL is still its own workers.dev host never redirect.
+export function canonicalHostRedirectFor(requestUrl, environment, siteUrl) {
+  if (environment !== "production" || !siteUrl) return null;
+  let url, target;
+  try {
+    url = new URL(requestUrl);
+    target = new URL(siteUrl);
+  } catch { return null; }
+  if (target.protocol !== "https:") return null;
+  const host = url.hostname.toLowerCase();
+  const targetHost = target.hostname.toLowerCase();
+  if (host === targetHost || host === "localhost" || host.endsWith(".localhost") || /^[\d.]+$/.test(host) || host.startsWith("[")) return null;
+  target.pathname = url.pathname;
+  target.search = url.search;
+  target.hash = url.hash;
+  return target.toString();
+}
+
 // - The asset layer's trailing-slash redirect (/pricing -> /pricing/) is a
 //   307, which says "temporary"; the slash URL is the canonical one for
 //   good, so the redirect says so (308 keeps the method like 307 does).
@@ -116,6 +140,8 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const canonicalUrl = canonicalHostRedirectFor(request.url, env.SHIPSITE_ENVIRONMENT, env.NEXT_PUBLIC_SITE_URL);
+    if (canonicalUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: canonicalUrl, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname.startsWith("/api/")) {
       const apiResponse = await handleApi(request, env, new URL(request.url));
       const apiHeaders = new Headers(apiResponse.headers);

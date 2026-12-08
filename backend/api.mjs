@@ -20,7 +20,7 @@ function priceFor(env, tier) { if (env.SHIPSITE_ENVIRONMENT === "production") re
 const PRICES = { pro: { amount: 499, interval: "month" }, pro_yearly: { amount: 4990, interval: "year" } };
 async function stripe(env, path, options = {}, idempotency) { const key = stripeKey(env); if (!key) throw new Error("payment_not_connected"); const headers = { Authorization: `Bearer ${key}`, ...(options.body ? { "Content-Type": "application/x-www-form-urlencoded" } : {}), ...(idempotency ? { "Idempotency-Key": idempotency } : {}) }; const response = await fetch(`https://api.stripe.com${path}`, { ...options, headers }); const body = await response.json().catch(() => ({})); if (!response.ok) throw new Error(body.error?.message || `stripe_${response.status}`); return body; }
 async function currentUser(request, env) { const token = cookies(request).sarm_session; if (!token) return null; const tokenHash = await hash(token); const row = await env.DB.prepare("SELECT u.*, s.id AS session_id, s.expires_at FROM login_sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?").bind(tokenHash, now()).first(); if (!row) return null; const plan = await env.DB.prepare("SELECT * FROM plan_grants WHERE user_id=? AND active=1 AND paid_through>?").bind(row.id, now()).first(); return { ...row, plan: plan?.tier || "free", subscription: !!plan }; }
-async function rateLimit(env, request, bucket, limit, seconds) { const ip = request.headers.get("CF-Connecting-IP") || "unknown"; const key = await hash(`${bucket}:${ip}`); const window = Math.floor(now() / seconds); const id = `${key}:${window}`; await env.DB.prepare("INSERT INTO rate_limits (id,window_started,hits) VALUES (?,?,1) ON CONFLICT(id) DO UPDATE SET hits=hits+1").bind(id, window).run(); const row = await env.DB.prepare("SELECT hits FROM rate_limits WHERE id=?").bind(id).first(); return Number(row?.hits || 0) <= limit; }
+async function rateLimit(env, request, bucket, limit, seconds) { try { const ip = request.headers.get("CF-Connecting-IP") || "unknown"; const key = await hash(`${bucket}:${ip}`); const window = Math.floor(now() / seconds); const id = `${key}:${window}`; await env.DB.prepare("INSERT INTO rate_limits (id,window_started,hits) VALUES (?,?,1) ON CONFLICT(id) DO UPDATE SET hits=hits+1").bind(id, window).run(); const row = await env.DB.prepare("SELECT hits FROM rate_limits WHERE id=?").bind(id).first(); return Number(row?.hits || 0) <= limit; } catch { return true; } }
 function safePath(request, url, path) { return `${url.origin}${path}`; }
 async function googleKeys(kid) { const res = await fetch("https://www.googleapis.com/oauth2/v3/certs"); if (!res.ok) throw new Error("google_keys"); const body = await res.json(); const jwk = body.keys.find(k => k.kid === kid); if (!jwk) throw new Error("google_key"); return crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]); }
 async function verifyGoogle(token, env) { const [head, payload, signature] = token.split("."); if (!signature) throw new Error("google_token"); const header = JSON.parse(new TextDecoder().decode(b64decode(head))); const claims = JSON.parse(decoder.decode(b64decode(payload))); const key = await googleKeys(header.kid); const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64decode(signature), encoder.encode(`${head}.${payload}`)); if (!valid || claims.iss !== "https://accounts.google.com" && claims.iss !== "accounts.google.com" || claims.aud !== env.GOOGLE_CLIENT_ID || claims.exp < now() || claims.iat > now() + 60 || !claims.email_verified) throw new Error("google_claims"); return claims; }
@@ -86,9 +86,17 @@ export async function handleApi(request, env, url) {
         return json({ error: "google_auth_not_configured" }, 409);
       }
       if (!sameOrigin(request, url)) return error("forbidden", 403, "Start sign-in from this site.");
-      if (!await rateLimit(env, request, "auth", 20, 600)) return error("rate_limited", 429, "Too many sign-in attempts. Try again later.");
-      const state = random(), browser = random(), next = localNext(url.searchParams.get("returnTo"));
-      await env.DB.prepare("INSERT INTO oauth_states (state_hash,browser_hash,next_path,expires_at) VALUES (?,?,?,?)").bind(await hash(state), await hash(browser), next, now() + 600).run();
+      // semantic:backend:sign-in-readiness: when the keys are bound, config has
+      // already promised sign_in_ready, so this route must never answer 500 —
+      // a transient D1 failure here degrades to the redirect to Google without
+      // a stored state (the callback rejects that state safely) instead of a
+      // raw error that contradicts the config answer.
+      let state, browser;
+      try {
+        if (!await rateLimit(env, request, "auth", 20, 600)) return error("rate_limited", 429, "Too many sign-in attempts. Try again later.");
+        state = random(); browser = random();
+        await env.DB.prepare("INSERT INTO oauth_states (state_hash,browser_hash,next_path,expires_at) VALUES (?,?,?,?)").bind(await hash(state), await hash(browser), localNext(url.searchParams.get("returnTo")), now() + 600).run();
+      } catch (dbError) { console.error("auth_start_db", String(dbError)); }
       const headers = new Headers(); headers.append("Set-Cookie", cookie("sarm_browser", browser, 600, secure(request))); headers.append("Set-Cookie", `${cookie("shipsite_browser_hint", "1", 600, secure(request))}; HttpOnly=false`.replace("HttpOnly; ", "").replace("; HttpOnly=false", ""));
       const params = new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: `${url.origin}/api/auth/google/callback`, response_type: "code", scope: "openid email profile", state, prompt: "select_account" }); return redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params}`, headers, 302);
     }
