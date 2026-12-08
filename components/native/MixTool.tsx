@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { MixStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/analytics";
+import { OfferCard } from "@/components/Paywall";
 
 type Phase = "idle" | "decoding" | "rendering" | "encoding" | "ready" | "error";
 
@@ -26,6 +27,22 @@ const MAX_BYTES = 100 * 1024 * 1024;
 const MIN_SPEED = 0.5;
 const MAX_SPEED = 1.5;
 const TAIL_SECONDS = 2.6;
+
+// The result-moment offer, verbatim from the pricing contract's entry offer
+// (components/Paywall.tsx paints it; the plan comparison lives on /pricing/).
+const RESULT_OFFER = {
+  id: "pro",
+  tierId: "pro",
+  button: "Get Pro — $4.99/month",
+  terms: "Then $4.99/month. Cancel any time.",
+  href: "/api/pay/checkout?plan=pro",
+} as const;
+const RESULT_TITLE = "Your mix is ready — keep this sound";
+const RESULT_BULLETS = [
+  "Finish a set of clips without dialing in the same sound again.",
+  "Export up to 10 WAVs per batch and run up to 100 batch exports per month.",
+  "Save up to 30 custom presets on this device.",
+];
 
 function formatTime(seconds: number): string {
   const s = Math.max(0, seconds);
@@ -414,6 +431,16 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
   const ready = phase === "ready" && rendered;
   const notReadyLabel = !file ? t.notReadyNoFile : t.notReadyPress;
 
+  // Selling-funnel contract: the offer card becomes visible with the result,
+  // so the result paywall moment is reported then (once per visibility).
+  const paywallShownRef = useRef(false);
+  useEffect(() => {
+    if (ready && !paywallShownRef.current) {
+      paywallShownRef.current = true;
+      track("paywall_shown", { moment: "result", offer_id: "pro" });
+    }
+  }, [ready]);
+
   return (
     <div className="tool-card" data-tool="single-mix" data-capability="single-mix" data-operation="single-mix" data-state={phase}>
       {/* input */}
@@ -648,6 +675,20 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
               {t.redoLabel}
             </button>
           </div>
+        </div>
+      )}
+      {ready && (
+        <div
+          className="result-offer"
+          onClickCapture={(e) => {
+            // Funnel: the checkout CTA was pressed; the link still navigates.
+            const target = e.target as HTMLElement | null;
+            if (target?.closest("[data-shipsite-cta]")) {
+              track("cta_click", { moment: "result", offer_id: "pro" });
+            }
+          }}
+        >
+          <OfferCard moment="result" offer={RESULT_OFFER} title={RESULT_TITLE} bullets={RESULT_BULLETS} />
         </div>
       )}
     </div>
