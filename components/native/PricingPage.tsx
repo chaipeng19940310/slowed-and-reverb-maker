@@ -9,51 +9,56 @@ import { EventOnMount } from "../site/EventOnMount";
 const FREE_FEATURES = [
   "Full maker: speed, reverb and presets",
   "One slowed + reverb WAV export at a time",
-  "Runs in your browser — files stay on your device",
+  "Runs in your browser, files stay on your device",
 ];
 
 // Pro's contract numbers (1 free file, 10-file batch, 100 exports, 30 presets)
 // live here only, so the page states each fact once.
 const PRO_ENTITLEMENTS = [
-  "10 files in one batch",
+  "Up to 10 files per batch export",
   "100 batch exports a month",
-  "30 saved custom presets",
+  "Save up to 30 custom presets",
 ];
 
-const YEARLY_FEATURES = [
-  "Everything in monthly Pro",
-  "One payment covers 12 months",
-];
+const YEARLY_FEATURES = ["Everything in monthly Pro"];
 
 function PlanCard({
   name,
   price,
   per,
+  benefit,
   note,
   features,
+  badge,
   highlighted,
+  specs,
   children,
 }: {
   name: string;
   price: string;
   per: string;
-  note: string;
+  benefit: string;
+  note?: string;
   features: string[];
+  badge?: string;
   highlighted?: boolean;
+  specs?: boolean;
   children?: ReactNode;
 }) {
   return (
     <article className={highlighted ? "plan-card plan-card-lead" : "plan-card"}>
+      {badge ? <p className="plan-badge">{badge}</p> : null}
       <h3>{name}</h3>
       <p className="plan-price">
         <strong>{price}</strong> <span className="plan-per">{per}</span>
       </p>
-      <p className="plan-note">{note}</p>
-      <ul className="plan-list">
+      <p className="plan-benefit">{benefit}</p>
+      <ul className={specs ? "plan-list plan-specs" : "plan-list"}>
         {features.map((line) => (
           <li key={line}>{line}</li>
         ))}
       </ul>
+      {note ? <p className="plan-note">{note}</p> : null}
       {children}
     </article>
   );
@@ -94,10 +99,11 @@ export default function PricingPage({
               name="Free"
               price="$0"
               per="today"
+              benefit="Hear the full mix, reverb tail included, and export a WAV now."
               note="No account, nothing to install."
               features={FREE_FEATURES}
             >
-              <a className="btn btn-primary plan-btn" href="/#tool">
+              <a className="btn plan-btn" href="/#tool">
                 Open the free maker
               </a>
             </PlanCard>
@@ -105,9 +111,12 @@ export default function PricingPage({
               name="Pro monthly"
               price="$4.99"
               per="/ month"
+              benefit="Finish a set of clips without dialing in the same sound again."
               note="For regular batch edits."
               features={PRO_ENTITLEMENTS}
+              badge="Most popular"
               highlighted
+              specs
             >
               <a
                 className="btn btn-primary plan-btn"
@@ -115,15 +124,17 @@ export default function PricingPage({
                 data-shipsite-checkout="pro"
                 data-product="pro"
               >
-                Subscribe to Pro monthly
+                Get Pro for $4.99 a month
               </a>
             </PlanCard>
             <PlanCard
               name="Pro yearly"
-              price="$49.90"
-              per="/ year"
-              note="About $4.16 a month — save 17%."
+              price="$4.16"
+              per="/ month"
+              benefit="The same Pro on one payment that covers 12 months."
+              note="Save 17% compared with monthly. Billed as $49.90 today, renews at $49.90 a year."
               features={YEARLY_FEATURES}
+              specs
             >
               <a
                 className="btn plan-btn"
@@ -131,7 +142,7 @@ export default function PricingPage({
                 data-shipsite-checkout="pro-year"
                 data-product="pro-year"
               >
-                Subscribe to Pro yearly
+                Get Pro yearly
               </a>
             </PlanCard>
           </div>
