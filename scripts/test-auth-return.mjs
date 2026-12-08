@@ -25,9 +25,13 @@ const CLIENT_ID_NAME = ["GOOGLE", "CLIENT", "ID"].join("_");
 const CLIENT_SECRET_NAME = ["GOOGLE", "CLIENT", "SECRET"].join("_");
 
 // A minimal D1 stand-in: records every bound write so a test can read back
-// what the backend stored (for example oauth_states.next_path).
-function stubDb(firstResults = []) {
+// what the backend stored (for example oauth_states.next_path). The second
+// argument makes the first N oauth_states INSERTs throw, like a transient D1
+// outage, to prove start never sends the visitor into a Google round trip
+// whose state was not stored.
+function stubDb(firstResults = [], failOauthInserts = 0) {
   const writes = [];
+  let oauthFailuresLeft = failOauthInserts;
   return {
     writes,
     prepare(sql) {
@@ -37,7 +41,10 @@ function stubDb(firstResults = []) {
           return statement;
         },
         first: async () => firstResults.shift() ?? null,
-        run: async () => ({ success: true }),
+        run: async () => {
+          if (oauthFailuresLeft > 0 && sql.includes("INSERT INTO oauth_states")) { oauthFailuresLeft--; throw new Error("d1 unavailable"); }
+          return { success: true };
+        },
         all: async () => ({ results: [] }),
       };
       return statement;
@@ -46,8 +53,8 @@ function stubDb(firstResults = []) {
   };
 }
 
-function googleEnv(firstResults = []) {
-  return { DB: stubDb(firstResults), [CLIENT_ID_NAME]: "test-client", [CLIENT_SECRET_NAME]: "test-secret-value" };
+function googleEnv(firstResults = [], failOauthInserts = 0) {
+  return { DB: stubDb(firstResults, failOauthInserts), [CLIENT_ID_NAME]: "test-client", [CLIENT_SECRET_NAME]: "test-secret-value" };
 }
 
 async function api(path, env, headers = {}) {
@@ -181,4 +188,53 @@ test("withoutAuthParams cleans the auth params and keeps the rest", () => {
   assert.equal(withoutAuthParams(`${ORIGIN}/?auth=required&returnTo=%2Fx&plan=pro`), "/?plan=pro");
   assert.equal(withoutAuthParams(`${ORIGIN}/?plan=pro`), "/?plan=pro");
   assert.equal(withoutAuthParams(`${ORIGIN}/?auth=google_failed`), "/");
+});
+
+// chg_ux_6b8c67bfb74b98af: a visitor pressed Sign in three times and returned
+// home to ?auth=state_failed each time, with the sign-in never finishing.
+// Three causes, each fixed and each pinned here: an oauth_states INSERT that
+// failed silently still sent the visitor to Google (a state the callback can
+// only reject); a sarm_browser cookie present but not the one this state was
+// started with failed a lookup that only tolerated a MISSING cookie; and a
+// 15-minute expiry that a visitor lingering on Google's account chooser
+// outlived.
+test("a transient D1 failure at start retries once, and the stored state lives an hour", async () => {
+  const env = googleEnv([], 1);
+  const start = await api(`/api/auth/google/start?returnTo=${encodeURIComponent("/api/pay/checkout?plan=pro")}`, env, { accept: "text/html" });
+  assert.equal(start.status, 302);
+  assert.ok(start.headers.get("Location").startsWith("https://accounts.google.com/"), "one failed INSERT is retried, and the visitor still reaches Google");
+  const insert = env.DB.writes.find((w) => w.sql.includes("INSERT INTO oauth_states"));
+  assert.ok(insert, "the state was stored");
+  assert.ok(insert.args[3] > Math.floor(Date.now() / 1000) + 3000, `the state outlives a slow consent screen: expires_at=${insert.args[3]}`);
+});
+
+test("when the state cannot be stored at all, start fails at home instead of a doomed Google trip", async () => {
+  const env = googleEnv([], 3);
+  const start = await api(`/api/auth/google/start?returnTo=${encodeURIComponent("/api/pay/checkout?plan=pro")}`, env, { accept: "text/html" });
+  assert.equal(start.status, 302);
+  const location = start.headers.get("Location");
+  assert.ok(location.startsWith("/?auth=state_failed"), `never redirect to Google with an unstored state: ${location}`);
+  const action = authReturnAction(new URL(location, ORIGIN).search);
+  assert.equal(action.kind, "failed");
+  assert.equal(action.message, "Sign-in could not be verified. Please try again.");
+  assert.equal(action.startUrl, `/api/auth/google/start?returnTo=${encodeURIComponent("/api/pay/checkout?plan=pro")}`);
+});
+
+test("a callback whose sarm_browser cookie does not match still finishes on the state alone", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => new Response("bad", { status: 400 }));
+  const saved = { next_path: "/api/pay/checkout?plan=pro" };
+  // first .first() call = the strict browser_hash lookup (misses, like a second
+  // Sign in press overwriting the cookie), second = the state-only fallback (hits).
+  const res = await api("/api/auth/google/callback?state=st&code=c", googleEnv([null, saved]), { accept: "text/html", cookie: "sarm_browser=overwritten-by-second-press" });
+  assert.equal(res.status, 303);
+  assert.equal(res.headers.get("Location"), "/?auth=google_failed&returnTo=%2Fapi%2Fpay%2Fcheckout%3Fplan%3Dpro");
+});
+
+test("a callback whose state was never stored, expired or is already used answers state_failed with a message", async () => {
+  const res = await api("/api/auth/google/callback?state=ghost&code=c", googleEnv(), { accept: "text/html" });
+  assert.equal(res.status, 303);
+  const location = res.headers.get("Location");
+  assert.ok(location.startsWith("/?auth=state_failed"), location);
+  const action = authReturnAction(new URL(location, ORIGIN).search);
+  assert.equal(action.message, "Sign-in could not be verified. Please try again.");
 });

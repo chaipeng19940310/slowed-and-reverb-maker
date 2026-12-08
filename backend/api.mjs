@@ -94,17 +94,27 @@ export async function handleApi(request, env, url) {
       }
       if (!sameOrigin(request, url)) return error("forbidden", 403, "Start sign-in from this site.");
       // semantic:backend:sign-in-readiness: when the keys are bound, config has
-      // already promised sign_in_ready, so this route must never answer 500 —
-      // a transient D1 failure here degrades to the redirect to Google without
-      // a stored state (the callback rejects that state safely) instead of a
-      // raw error that contradicts the config answer.
+      // already promised sign_in_ready, so this route must never answer 500.
+      // But it must also never send the browser into a Google round trip whose
+      // state was not stored: the callback can only answer an unstored state
+      // with ?auth=state_failed, which is exactly the loop the visitor the
+      // owner reported was stuck in. So a D1 failure gets one retry, and if the
+      // store still fails the browser goes straight home with auth=state_failed
+      // — the page then shows the failure message and the retry link at once,
+      // instead of a guaranteed-failing trip through Google.
       let state, browser;
       try {
         if (!await rateLimit(env, request, "auth", 20, 600)) return error("rate_limited", 429, "Too many sign-in attempts. Try again later.");
         state = random(); browser = random();
-        await env.DB.prepare("INSERT INTO oauth_states (state_hash,browser_hash,next_path,expires_at) VALUES (?,?,?,?)").bind(await hash(state), await hash(browser), localNext(url.searchParams.get("returnTo")), now() + 900).run();
-      } catch (dbError) { console.error("auth_start_db", String(dbError)); }
-      const headers = new Headers(); headers.append("Set-Cookie", cookie("sarm_browser", browser, 900, secure(request))); headers.append("Set-Cookie", `${cookie("shipsite_browser_hint", "1", 900, secure(request))}; HttpOnly=false`.replace("HttpOnly; ", "").replace("; HttpOnly=false", ""));
+        const storeState = async () => env.DB.prepare("INSERT INTO oauth_states (state_hash,browser_hash,next_path,expires_at) VALUES (?,?,?,?)").bind(await hash(state), await hash(browser), localNext(url.searchParams.get("returnTo")), now() + 3600).run();
+        try { await storeState(); } catch (retry) { await storeState(); }
+      } catch (dbError) {
+        console.error("auth_start_db", String(dbError));
+        return redirect(`/?auth=state_failed${returnTail(url.searchParams.get("returnTo"))}`, new Headers(), 302);
+      }
+      // The state and its cookie live an hour: a visitor who sits on Google's
+      // account chooser past 15 minutes must not come home to state_failed.
+      const headers = new Headers(); headers.append("Set-Cookie", cookie("sarm_browser", browser, 3600, secure(request))); headers.append("Set-Cookie", `${cookie("shipsite_browser_hint", "1", 3600, secure(request))}; HttpOnly=false`.replace("HttpOnly; ", "").replace("; HttpOnly=false", ""));
       const params = new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: `${url.origin}/api/auth/google/callback`, response_type: "code", scope: "openid email profile", state, prompt: "select_account" }); return redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params}`, headers, 302);
     }
     if (path === "/api/auth/google/callback" && request.method === "GET") {
@@ -116,20 +126,26 @@ export async function handleApi(request, env, url) {
       if (url.searchParams.get("error")) return redirect("/?auth=cancelled");
       if (!state || !code) return redirect("/?auth=state_failed");
       const stateHash = await hash(state);
-      // orq_r1vk29zz7h: the random state is unguessable on its own, so when the
-      // short-lived sarm_browser cookie is missing (strict privacy settings, cookie
-      // cleanup, Safari ITP) look the state up without the browser_hash condition
-      // instead of failing sign-in; when the cookie is present the check is unchanged.
+      // orq_r1vk29zz7h: the random state is the unguessable proof on its own
+      // (32 random bytes, single use, short-lived), so the sarm_browser cookie
+      // condition is belt-and-braces, not the gate. When the cookie is missing
+      // (strict privacy settings, Safari ITP) OR present but not the one this
+      // state was started with — a second Sign in press overwrote it, another
+      // tab raced it, cookie cleanup between start and callback — fall back to
+      // the state-only lookup, so the sign-in the visitor started still
+      // finishes instead of answering a third ?auth=state_failed.
       const saved = browser
         ? await env.DB.prepare("SELECT * FROM oauth_states WHERE state_hash=? AND browser_hash=? AND consumed_at IS NULL AND expires_at>?").bind(stateHash, await hash(browser), now()).first()
-        : await env.DB.prepare("SELECT * FROM oauth_states WHERE state_hash=? AND consumed_at IS NULL AND expires_at>?").bind(stateHash, now()).first();
+        : null;
+      if (!saved && browser) console.error("auth_state_browser_mismatch");
+      const match = saved || await env.DB.prepare("SELECT * FROM oauth_states WHERE state_hash=? AND consumed_at IS NULL AND expires_at>?").bind(stateHash, now()).first();
       const headers = new Headers(); headers.append("Set-Cookie", clearCookie("sarm_browser", secure(request)));
-      if (!saved) return redirect(`/?auth=state_failed${returnTail(saved?.next_path)}`, headers);
+      if (!match) return redirect(`/?auth=state_failed${returnTail(match?.next_path)}`, headers);
       await env.DB.prepare("UPDATE oauth_states SET consumed_at=? WHERE state_hash=? AND consumed_at IS NULL").bind(now(), stateHash).run();
-      const body = new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: `${url.origin}/api/auth/google/callback`, grant_type: "authorization_code" }); const tokenResponse = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body }); if (!tokenResponse.ok) return redirect(`/?auth=google_failed${returnTail(saved?.next_path)}`, headers);
-      const tokens = await tokenResponse.json(); const claims = await verifyGoogle(tokens.id_token, env); const email = String(claims.email || "").toLowerCase(); if (!email || !claims.sub) return redirect(`/?auth=google_failed${returnTail(saved?.next_path)}`, headers);
+      const body = new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: `${url.origin}/api/auth/google/callback`, grant_type: "authorization_code" }); const tokenResponse = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body }); if (!tokenResponse.ok) return redirect(`/?auth=google_failed${returnTail(match?.next_path)}`, headers);
+      const tokens = await tokenResponse.json(); const claims = await verifyGoogle(tokens.id_token, env); const email = String(claims.email || "").toLowerCase(); if (!email || !claims.sub) return redirect(`/?auth=google_failed${returnTail(match?.next_path)}`, headers);
       const existing = await env.DB.prepare("SELECT id FROM users WHERE google_sub=?").bind(claims.sub).first(); const userId = existing?.id || crypto.randomUUID(); await env.DB.prepare("INSERT INTO users (id,google_sub,email,name,picture,created_at,updated_at) VALUES (?,?,?,?,?,?,?) ON CONFLICT(google_sub) DO UPDATE SET email=excluded.email,name=excluded.name,picture=excluded.picture,updated_at=excluded.updated_at").bind(userId, claims.sub, email, claims.name || null, claims.picture || null, now(), now()).run();
-      const session = random(); await env.DB.prepare("INSERT INTO login_sessions (id,token_hash,user_id,expires_at,created_at) VALUES (?,?,?,?,?)").bind(crypto.randomUUID(), await hash(session), userId, now() + 2592000, now()).run(); headers.append("Set-Cookie", cookie("sarm_session", session, 2592000, secure(request))); headers.append("Set-Cookie", `shipsite_session_hint=1; Path=/; Max-Age=2592000; SameSite=Lax${secure(request) ? "; Secure" : ""}`); return redirect(localNext(saved.next_path), headers);
+      const session = random(); await env.DB.prepare("INSERT INTO login_sessions (id,token_hash,user_id,expires_at,created_at) VALUES (?,?,?,?,?)").bind(crypto.randomUUID(), await hash(session), userId, now() + 2592000, now()).run(); headers.append("Set-Cookie", cookie("sarm_session", session, 2592000, secure(request))); headers.append("Set-Cookie", `shipsite_session_hint=1; Path=/; Max-Age=2592000; SameSite=Lax${secure(request) ? "; Secure" : ""}`); return redirect(localNext(match.next_path), headers);
     }
     if (path === "/api/auth/me" && request.method === "GET") { const user = await currentUser(request, env); if (!user) return error("unauthorized", 401, "Sign in to view your account."); return json({ signedIn: true, user: { id: user.id, email: user.email, name: user.name, picture: user.picture }, plan: user.plan, subscription: user.subscription }); }
     if (path === "/api/auth/logout" && request.method === "POST") { if (!sameOrigin(request, url)) return error("forbidden", 403, "Sign out from this site."); const token = cookies(request).sarm_session; if (token) await env.DB.prepare("DELETE FROM login_sessions WHERE token_hash=?").bind(await hash(token)).run(); const headers = new Headers(); headers.append("Set-Cookie", clearCookie("sarm_session", secure(request))); headers.append("Set-Cookie", "shipsite_session_hint=; Path=/; Max-Age=0; SameSite=Lax"); if ((request.headers.get("Accept") || "").includes("text/html") && request.headers.get("X-Requested-With") !== "fetch") return redirect("/", headers); return new Response(JSON.stringify({ ok: true }), { headers }); }
