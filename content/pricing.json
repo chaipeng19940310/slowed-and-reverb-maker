@@ -12,7 +12,7 @@
     },
     {
       "label": "Yearly Pro",
-      "href": "/api/pay/checkout?plan=pro_yearly",
+      "href": "/api/pay/checkout?plan=pro-year",
       "primary": false,
       "action": "checkout"
     }

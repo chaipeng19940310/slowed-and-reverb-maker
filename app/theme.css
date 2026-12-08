@@ -567,3 +567,34 @@ input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-of
   .batch-name { grid-column: 1 / -1; }
   .shell-header-end .shell-signin { display: none; }
 }
+
+/* --- sign-in return notice (the homepage's answer to ?auth=required&returnTo=…) --- */
+.auth-notice {
+  box-sizing: border-box;
+  max-width: var(--content-width);
+  margin: 16px auto 0;
+  padding: 14px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  background: var(--bg-step);
+  border-radius: var(--radius-sm);
+}
+.auth-notice-text { margin: 0; font-weight: 600; }
+.auth-notice-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.auth-notice-link:hover { background: var(--accent-strong); color: #ffffff; }
+@media (max-width: 1128px) {
+  .auth-notice { margin-left: 24px; margin-right: 24px; }
+}

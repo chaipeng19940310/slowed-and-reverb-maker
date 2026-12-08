@@ -55,7 +55,7 @@ export type MixStrings = {
 const primary = {
   skipToContent: "Skip to the tool",
   brandTitle: "Slowed and Reverb Maker",
-  signIn: "Sign in",
+  signIn: "Sign in with Google",
   menuLabel: "Menu",
 
   chooseFile: "Choose file",
@@ -110,7 +110,7 @@ const primary = {
 } as const;
 
 const chromeStrings = {
-  signIn: "Sign in",
+  signIn: "Sign in with Google",
 };
 
 const en: UiStrings = {

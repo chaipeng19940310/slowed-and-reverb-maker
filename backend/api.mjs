@@ -72,6 +72,13 @@ export async function handleApi(request, env, url) {
   try {
     await ensureSchema(env);
     if (path === "/api/auth/config" && request.method === "GET") { const connected = !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET); return json({ sign_in_ready: connected }); }
+    // A failure redirect carries the destination home with it, the same
+    // returnTo contract as the auth=required redirects, so the home page's
+    // retry link continues to the checkout or portal the visitor asked for.
+    const returnTail = (value) => {
+      const next = localNext(value);
+      return next && next !== "/" ? `&returnTo=${encodeURIComponent(next)}` : "";
+    };
     if (path === "/api/auth/google/start" && request.method === "GET") {
       // Sign-in readiness gate (semantic:backend:sign-in-readiness): while the
       // Google keys are not bound, a script's call still gets 409 with the same
@@ -82,7 +89,7 @@ export async function handleApi(request, env, url) {
       // sign-in is not set up yet.
       if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
         const accept = request.headers.get("Accept") || "";
-        if (accept.includes("text/html") && request.headers.get("X-Requested-With") !== "fetch") return redirect("/?auth=not_configured", new Headers(), 302);
+        if (accept.includes("text/html") && request.headers.get("X-Requested-With") !== "fetch") return redirect(`/?auth=not_configured${returnTail(url.searchParams.get("returnTo"))}`, new Headers(), 302);
         return json({ error: "google_auth_not_configured" }, 409);
       }
       if (!sameOrigin(request, url)) return error("forbidden", 403, "Start sign-in from this site.");
@@ -107,8 +114,8 @@ export async function handleApi(request, env, url) {
       const stateHash = await hash(state); const saved = await env.DB.prepare("SELECT * FROM oauth_states WHERE state_hash=? AND browser_hash=? AND consumed_at IS NULL AND expires_at>?").bind(stateHash, await hash(browser), now()).first();
       const headers = new Headers(); headers.append("Set-Cookie", clearCookie("sarm_browser", secure(request))); if (!saved) return redirect("/?auth=state_failed", headers);
       await env.DB.prepare("UPDATE oauth_states SET consumed_at=? WHERE state_hash=? AND consumed_at IS NULL").bind(now(), stateHash).run();
-      const body = new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: `${url.origin}/api/auth/google/callback`, grant_type: "authorization_code" }); const tokenResponse = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body }); if (!tokenResponse.ok) return redirect("/?auth=google_failed", headers);
-      const tokens = await tokenResponse.json(); const claims = await verifyGoogle(tokens.id_token, env); const email = String(claims.email || "").toLowerCase(); if (!email || !claims.sub) return redirect("/?auth=google_failed", headers);
+      const body = new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: `${url.origin}/api/auth/google/callback`, grant_type: "authorization_code" }); const tokenResponse = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body }); if (!tokenResponse.ok) return redirect(`/?auth=google_failed${returnTail(saved?.next_path)}`, headers);
+      const tokens = await tokenResponse.json(); const claims = await verifyGoogle(tokens.id_token, env); const email = String(claims.email || "").toLowerCase(); if (!email || !claims.sub) return redirect(`/?auth=google_failed${returnTail(saved?.next_path)}`, headers);
       const existing = await env.DB.prepare("SELECT id FROM users WHERE google_sub=?").bind(claims.sub).first(); const userId = existing?.id || crypto.randomUUID(); await env.DB.prepare("INSERT INTO users (id,google_sub,email,name,picture,created_at,updated_at) VALUES (?,?,?,?,?,?,?) ON CONFLICT(google_sub) DO UPDATE SET email=excluded.email,name=excluded.name,picture=excluded.picture,updated_at=excluded.updated_at").bind(userId, claims.sub, email, claims.name || null, claims.picture || null, now(), now()).run();
       const session = random(); await env.DB.prepare("INSERT INTO login_sessions (id,token_hash,user_id,expires_at,created_at) VALUES (?,?,?,?,?)").bind(crypto.randomUUID(), await hash(session), userId, now() + 2592000, now()).run(); headers.append("Set-Cookie", cookie("sarm_session", session, 2592000, secure(request))); headers.append("Set-Cookie", `shipsite_session_hint=1; Path=/; Max-Age=2592000; SameSite=Lax${secure(request) ? "; Secure" : ""}`); return redirect(localNext(saved.next_path), headers);
     }
