@@ -4,9 +4,9 @@
 // backend/api.mjs answers a signed-out checkout or billing-portal request with
 // 303 → /?auth=required&returnTo=<the api path>; until now nothing read those
 // params, so the visitor landed on the home page with no prompt and no way on.
-// This handler shows the prompt at once and sends the browser to Google
-// sign-in carrying the same returnTo, so the checkout or portal the visitor
-// asked for completes right after sign-in without a second click on Subscribe.
+// This handler shows the prompt at once, and its Sign in with Google control
+// carries the same returnTo, so the checkout or portal the visitor asked for
+// completes right after sign-in without a second click on Subscribe.
 // Sign-in failures (?auth=state_failed, google_failed, not_configured,
 // google_not_connected) get a plain-English message and a retry link instead
 // of a silent trip back home. The account area's signed-in behaviour (avatar,
@@ -49,15 +49,16 @@ export default function AuthReturnHandler() {
     // The prompt shows before anything else: it is what the visitor reads
     // while the redirect runs, and the link is the fallback if it cannot run.
     setNotice({ message: action.message, startUrl: action.startUrl });
-    // Already signed in (a stale link, another tab): continue to the action
-    // directly instead of a second Google round-trip — never a loop.
+    // The sign-in control stays on the page and waits for a click: auto-navigating
+    // a signed-out visitor to Google strips the control before it can be pressed
+    // (commerce:google-sign-in). Only a visitor already signed in (a stale link,
+    // another tab) continues automatically — never a loop.
     fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
       .then((response) => (response.ok ? response.json() : null))
       .then((body) => {
         if (body?.signedIn) window.location.replace(action.returnTo ?? "/");
-        else window.location.replace(action.startUrl);
       })
-      .catch(() => window.location.replace(action.startUrl));
+      .catch(() => {});
   }, []);
 
   if (!notice) return null;

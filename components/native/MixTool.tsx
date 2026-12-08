@@ -28,8 +28,10 @@ const MIN_SPEED = 0.5;
 const MAX_SPEED = 1.5;
 const TAIL_SECONDS = 2.6;
 
-// The result-moment offer, verbatim from the pricing contract's entry offer
+// The export-moment offer, verbatim from the pricing contract's entry offer
 // (components/Paywall.tsx paints it; the plan comparison lives on /pricing/).
+// The plan puts the paywall at export (conversion_design.paywall.moment), so
+// the card is reported and tracked with moment "export" / where "download".
 const RESULT_OFFER = {
   id: "pro",
   tierId: "pro",
@@ -38,6 +40,7 @@ const RESULT_OFFER = {
   href: "/api/pay/checkout?plan=pro",
 } as const;
 const RESULT_TITLE = "Your mix is ready — keep this sound";
+const BATCH_TITLE = "Your batch is ready — keep this sound";
 const RESULT_BULLETS = [
   "Finish a set of clips without dialing in the same sound again.",
   "Export up to 10 WAVs per batch and run up to 100 batch exports per month.",
@@ -437,7 +440,7 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
   useEffect(() => {
     if (ready && !paywallShownRef.current) {
       paywallShownRef.current = true;
-      track("paywall_shown", { moment: "result", offer_id: "pro" });
+      track("paywall_shown", { moment: "export", where: "download", offer_id: "pro" });
     }
   }, [ready]);
 
@@ -684,11 +687,11 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
             // Funnel: the checkout CTA was pressed; the link still navigates.
             const target = e.target as HTMLElement | null;
             if (target?.closest("[data-shipsite-cta]")) {
-              track("cta_click", { moment: "result", offer_id: "pro" });
+              track("cta_click", { moment: "export", offer_id: "pro" });
             }
           }}
         >
-          <OfferCard moment="result" offer={RESULT_OFFER} title={RESULT_TITLE} bullets={RESULT_BULLETS} />
+          <OfferCard moment="export" offer={RESULT_OFFER} title={RESULT_TITLE} bullets={RESULT_BULLETS} />
         </div>
       )}
     </div>
@@ -702,6 +705,16 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(0);
   const [results, setResults] = useState<{ name: string; url: string; bytes: number; duration: number; dryEnd: number; tailEnd: number }[]>([]);
+
+  // Selling-funnel contract: the batch offer card becomes visible with the
+  // results, so the export paywall moment is reported then (once per run).
+  const batchPaywallRef = useRef(false);
+  useEffect(() => {
+    if (results.length > 0 && !busy && !batchPaywallRef.current) {
+      batchPaywallRef.current = true;
+      track("paywall_shown", { moment: "export", where: "download", offer_id: "pro" });
+    }
+  }, [busy, results.length]);
   const [error, setError] = useState("");
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
   const ctxRef = useRef<AudioContext | null>(null);
@@ -923,6 +936,20 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
             </li>
           ))}
         </ul>
+      )}
+      {results.length > 0 && !busy && (
+        <div
+          className="result-offer"
+          onClickCapture={(e) => {
+            // Funnel: the checkout CTA was pressed; the link still navigates.
+            const target = e.target as HTMLElement | null;
+            if (target?.closest("[data-shipsite-cta]")) {
+              track("cta_click", { moment: "export", offer_id: "pro" });
+            }
+          }}
+        >
+          <OfferCard moment="export" offer={RESULT_OFFER} title={BATCH_TITLE} bullets={RESULT_BULLETS} />
+        </div>
       )}
     </div>
   );

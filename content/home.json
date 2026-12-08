@@ -24,20 +24,20 @@
       "steps": [
         {
           "title": "Start with the cut",
-          "body": "Choose a local copy of the track you want under your video. If you already have a timed cut, note where your strongest beat needs to land before you change the playback speed. Night Drive is a calm starting point for most edits.",
+          "body": "Choose a local copy of the track under your video and note where your strongest beat needs to land before you change the speed. Night Drive is a calm starting point.",
           "image": { "src": "/images/beat.png", "alt": "Black-and-white close-up of a drummer's hands holding drumsticks on a snare drum." }
         },
         {
           "title": "Check the pitch",
-          "body": "Listen for a lower voice or bass note as you slow the track. The speed control shifts pitch along with timing — Tape Bedroom sits at 0.85×, Cathedral Hall stretches a track to 0.72×. See this [playback rate reference](https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/playbackRate)."
+          "body": "The speed control shifts pitch along with timing — that lower voice is expected. Tape Bedroom sits at 0.85×, Cathedral Hall at 0.72×. See this [playback rate reference](https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/playbackRate)."
         },
         {
           "title": "Listen between beats",
-          "body": "Add reverb gradually with the Reverb amount control, which stays adjustable after a preset. If the sound from one drum hit seems to cover the next, back off the effect until the rhythm is clear again. Reset returns both controls to the preset's values."
+          "body": "Add reverb gradually with the Reverb amount control; it stays adjustable after a preset. If one drum hit covers the next, back off. Reset restores the preset's values."
         },
         {
           "title": "Leave room in the cut",
-          "body": "The waveform marks the dry end — the last moment of your own audio — and the tail end, where the reverb finishes. A cut on the beat itself can remove the fade you just made, so keep your video running to the tail end."
+          "body": "The waveform marks the dry end and the tail end, where the reverb finishes. Keep your video running to the tail end: a cut on the beat itself can remove the fade you just made."
         }
       ]
     },
@@ -49,7 +49,7 @@
       "items": [
         {
           "title": "Original",
-          "body": "The example is a short percussion phrase under a CC licence, credited beside the tool. Count the taps before the final hit: they give you a reference for how far apart the beats sound before the edit."
+          "body": "A short percussion phrase under a CC licence, credited beside the tool. Count the taps before the final hit for a reference of the original beat spacing."
         },
         {
           "title": "Rendered mix",
@@ -69,15 +69,15 @@
       "items": [
         {
           "title": "Check the complete file",
-          "body": "If a file is still syncing, wait until the local copy is complete. Browser audio decoding needs [the whole file](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData), not a fragment."
+          "body": "If a file is still syncing, wait until the local copy is complete: browser decoding needs [the whole file](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData), not a fragment."
         },
         {
           "title": "Check the encoding",
-          "body": "If the browser cannot read the file, the tool says so next to the file picker and keeps your current edit. Try another local copy that plays on the same device — renaming the extension won't change how the sound inside the file was encoded."
+          "body": "If the browser cannot read the file, the tool says so beside the picker and keeps your current edit. Try another local copy — renaming the extension doesn't change the encoding inside."
         },
         {
           "title": "Check device memory",
-          "body": "A small compressed file can take more memory once decoded. If rendering stalls, try a shorter section of the track or a device with more available memory."
+          "body": "A small compressed file can take more memory once decoded. If rendering stalls, try a shorter section or a device with more available memory."
         }
       ]
     },

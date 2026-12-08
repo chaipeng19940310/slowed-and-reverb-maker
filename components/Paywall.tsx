@@ -38,15 +38,15 @@ export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
 /** The entry offer, every field from the pricing contract. */
 export type PaywallOffer = {
-  /** The offer's id for the funnel (data-shipsite-offer): short, no spaces, such as "studio-intro". */
+  /** The offer's id for the funnel (data-shipsite-offer): short, no spaces, such as "pro". */
   id: string;
   /** The plan's tier id (data-product). */
   tierId: string;
-  /** The button's words with today's price: "Get Studio — $2 first month". */
+  /** The button's words with today's price: "Get Pro — $4.99/month". */
   button: string;
   /** The terms line under it: "then $9/month"; null when nothing follows today's price. */
   terms: string | null;
-  /** Straight to the plan's checkout: "/api/pay/checkout?plan=studio". */
+  /** Straight to the plan's checkout: "/api/pay/checkout?plan=pro". */
   href: string;
 };
 
