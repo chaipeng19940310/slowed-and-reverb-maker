@@ -10,7 +10,10 @@ export async function generateStaticParams() {
   // Primary inner pages plus every locale page. The locale homepage is an
   // inner path here ("/es/" -> ["es"]), so it is never filtered out.
   const primary = siteConfig.routes
-    .filter((r) => normalizeRoutePath(r.path) !== "/")
+    // A route entry without a contentKey is a configured non-page path (an
+    // API route a CTA promises, e.g. /api/pay/checkout/): never a page, so it
+    // is not exported here and cannot shadow the Worker's API route.
+    .filter((r) => normalizeRoutePath(r.path) !== "/" && typeof r.contentKey === "string")
     .map((r) => ({ path: r.path.split("/").filter(Boolean) }));
   const locales = (siteConfig.locales ?? []).flatMap((locale) =>
     locale.routes.map((r) => ({ path: localePublicPath(locale.code, r.path).split("/").filter(Boolean) })));
@@ -38,7 +41,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function CatchAllPage({ params }: { params: Promise<Params> }) {
   const { path } = await params;
   const resolved = resolveRoute("/" + (path?.join("/") ?? ""));
-  if (!resolved) return notFound();
+  // Configured non-page paths (no contentKey) are Worker API routes, not pages.
+  if (!resolved || typeof resolved.route.contentKey !== "string") return notFound();
   const content = await loadPageContent(resolved.route.contentKey, resolved.route);
   return <PageRenderer route={resolved.route} content={content} config={siteConfig} locale={resolved.locale ?? undefined} />;
 }

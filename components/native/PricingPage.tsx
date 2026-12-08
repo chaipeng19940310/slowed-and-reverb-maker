@@ -13,11 +13,12 @@ const FREE_FEATURES = [
 ];
 
 // Pro's contract numbers (1 free file, 10-file batch, 100 exports, 30 presets)
-// live here only, so the page states each fact once.
+// live here only, so the page states each fact once. The felt benefit leads
+// (what changes for the visitor); the raw counts follow as small print.
 const PRO_ENTITLEMENTS = [
+  "Save up to 30 custom presets",
   "Up to 10 files per batch export",
   "100 batch exports a month",
-  "Save up to 30 custom presets",
 ];
 
 const YEARLY_FEATURES = ["Everything in monthly Pro"];
@@ -111,10 +112,9 @@ export default function PricingPage({
               name="Pro monthly"
               price="$4.99"
               per="/ month"
-              benefit="Finish a set of clips without dialing in the same sound again."
+              benefit="The most popular choice — finish a set of clips without dialing in the same sound again."
               note="For regular batch edits."
               features={PRO_ENTITLEMENTS}
-              badge="Most popular"
               highlighted
               specs
             >
