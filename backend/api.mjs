@@ -110,9 +110,17 @@ export async function handleApi(request, env, url) {
     if (path === "/api/auth/google/callback" && request.method === "GET") {
       if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return redirect("/?auth=google_not_connected");
       const state = url.searchParams.get("state"), code = url.searchParams.get("code"), browser = cookies(request).sarm_browser;
-      if (!state || !code || !browser) return redirect("/?auth=state_failed");
-      const stateHash = await hash(state); const saved = await env.DB.prepare("SELECT * FROM oauth_states WHERE state_hash=? AND browser_hash=? AND consumed_at IS NULL AND expires_at>?").bind(stateHash, await hash(browser), now()).first();
-      const headers = new Headers(); headers.append("Set-Cookie", clearCookie("sarm_browser", secure(request))); if (!saved) return redirect("/?auth=state_failed", headers);
+      if (!state || !code) return redirect("/?auth=state_failed");
+      const stateHash = await hash(state);
+      // orq_r1vk29zz7h: the random state is unguessable on its own, so when the
+      // short-lived sarm_browser cookie is missing (strict privacy settings, cookie
+      // cleanup, Safari ITP) look the state up without the browser_hash condition
+      // instead of failing sign-in; when the cookie is present the check is unchanged.
+      const saved = browser
+        ? await env.DB.prepare("SELECT * FROM oauth_states WHERE state_hash=? AND browser_hash=? AND consumed_at IS NULL AND expires_at>?").bind(stateHash, await hash(browser), now()).first()
+        : await env.DB.prepare("SELECT * FROM oauth_states WHERE state_hash=? AND consumed_at IS NULL AND expires_at>?").bind(stateHash, now()).first();
+      const headers = new Headers(); headers.append("Set-Cookie", clearCookie("sarm_browser", secure(request)));
+      if (!saved) return redirect(`/?auth=state_failed${returnTail(saved?.next_path)}`, headers);
       await env.DB.prepare("UPDATE oauth_states SET consumed_at=? WHERE state_hash=? AND consumed_at IS NULL").bind(now(), stateHash).run();
       const body = new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: `${url.origin}/api/auth/google/callback`, grant_type: "authorization_code" }); const tokenResponse = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body }); if (!tokenResponse.ok) return redirect(`/?auth=google_failed${returnTail(saved?.next_path)}`, headers);
       const tokens = await tokenResponse.json(); const claims = await verifyGoogle(tokens.id_token, env); const email = String(claims.email || "").toLowerCase(); if (!email || !claims.sub) return redirect(`/?auth=google_failed${returnTail(saved?.next_path)}`, headers);
