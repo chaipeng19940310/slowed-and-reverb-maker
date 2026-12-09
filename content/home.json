@@ -18,8 +18,8 @@
     },
     {
       "id": "how-it-works",
-      "title": "Set the pace first",
-      "body": "Make the timing decision before you pick a reverb amount. That way you can judge the space between beats at the tempo you intend to use.",
+      "title": "Guide: how to make a slowed and reverb mix",
+      "body": "Turn any local track into a slowed and reverb mix in four steps, using the tool at the top of the page. Make the timing decision before you pick a reverb amount. That way you can judge the space between beats at the tempo you intend to use.",
       "image": { "src": "/images/cut.png", "alt": "A desk in warm red lighting with a monitor showing a video editing timeline.", "caption": "Cut a beat or two later than feels natural so the fade has room to play out." },
       "steps": [
         {
@@ -39,7 +39,16 @@
           "title": "Leave room in the cut",
           "body": "The waveform marks the dry end and the tail end, where the reverb finishes. Keep your video running to the tail end: a cut on the beat itself can remove the fade you just made."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What each preset sets",
+        "columns": ["Preset", "Speed", "Reverb amount", "Good for"],
+        "rows": [
+          { "cells": ["Night Drive", "0.8×", "55%", "A calm starting point"] },
+          { "cells": ["Tape Bedroom", "0.85×", "40%", "Staying nearest the original timing"] },
+          { "cells": ["Cathedral Hall", "0.72×", "85%", "The slowest pace and the longest tail"] }
+        ]
+      }
     },
     {
       "id": "examples",
