@@ -156,10 +156,6 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-06"
-    },
-    {
-      "path": "/api/pay/checkout/",
-      "index": false
     }
   ],
   "nav": [
@@ -797,6 +793,7 @@
   "analyticsTags": {
     "ga4": "G-YQY206Q9Q4",
     "clarity": "zpdqperuqz",
+    "cloudflare": "134fcb9c53c2465cae7803540197c39a",
     "gtm": "GTM-W3SN9BZ5",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
