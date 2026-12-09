@@ -42,6 +42,33 @@ function Section({ section }: { section: PageContent["sections"][number] }) {
             ))}
           </ul>
         ) : null}
+        {section.table ? (
+          <figure className="section-table">
+            <figcaption>{section.table.caption}</figcaption>
+            <div className="table-scroll">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    {section.table.columns.map((col) => (
+                      <th key={col} scope="col">
+                        {col}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map((row, ri) => (
+                    <tr key={ri}>
+                      {row.cells.map((cell, i) => (
+                        <td key={i}>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </figure>
+        ) : null}
       </div>
     </section>
   );
@@ -68,6 +95,13 @@ export default function HomePage({
         <section className="hero" id="tool">
           <div className="hero-inner">
             <h1>{content.h1}</h1>
+            <p className="hero-guide-link">
+              Making your first mix? Follow the{" "}
+              <a href="#how-it-works" className="body-link">
+                four-step guide
+              </a>{" "}
+              below — or drop a file straight in.
+            </p>
             <SingleMixTool t={t} />
             <div className="batch-wrap">
               <h2 className="batch-heading">{t.batchChoose}</h2>
