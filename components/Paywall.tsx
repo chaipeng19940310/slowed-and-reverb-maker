@@ -1,5 +1,7 @@
 "use client";
 
+import { useCheckoutPress } from "./CheckoutLink";
+
 // The paywall moments' standard cards (Shipsite's starter; the site's engineer owns the file once it is in the tree).
 // Owner, 2026-12-04 (conversion system, layer 3): sites stop hand-building paywalls; each moment shows one offer from
 // these components, painted with the site's own tokens (the CSS variables its globals.css defines: --accent,
@@ -212,9 +214,19 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
   // Every paid card carries the refund and cancel promise; an offer that names no line of its own gets the default one.
   const terms = (offer.terms ?? "").trim() || DEFAULT_OFFER_TERMS;
+  // The press records the checkout and carries a signed-out buyer into the
+  // sign-in checkout needs, so no second press stands between buy and pay.
+  const press = useCheckoutPress();
   return (
     <>
-      <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+      <a
+        href={offer.href}
+        {...ctaMarks(moment, offer, marks)}
+        style={look.button}
+        onClick={(event) => press(event, offer.href, moment, offer.tierId)}
+      >
+        {offer.button}
+      </a>
       <p style={look.terms}>{terms}</p>
     </>
   );

@@ -490,9 +490,22 @@ img, svg { max-width: 100%; }
 .setting { display: grid; gap: 6px; min-width: 180px; flex: 1; }
 .setting.presets { flex: 1 1 100%; min-width: 0; }
 .setting-value { font-size: 14px; color: var(--muted); }
+.setting-live { color: var(--ink); font-variant-numeric: tabular-nums; }
 .presets-label { font-size: 14.5px; color: var(--muted); }
 .preset-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.preset-params { display: block; font-size: 13.5px; color: var(--muted); }
+.chip-name { display: block; }
+.preset-params { display: block; font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chip-on .preset-params { color: #fff6f7; }
+.pitch-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; }
+.pitch-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; cursor: pointer; }
+.pitch-toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+.mix-summary {
+  margin: 10px 0 0;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.render-btn { align-self: flex-start; margin-top: 12px; padding-left: 28px; padding-right: 28px; }
 
 .chip {
   appearance: none;

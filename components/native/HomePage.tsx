@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import type { SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
@@ -82,6 +85,7 @@ export default function HomePage({
   config: SiteConfig;
 }) {
   const t = uiStringsFor(config.language);
+  const [fileLoaded, setFileLoaded] = useState(false);
   const faqSection = content.sections.find((s) => s.id === "faq");
   const faq = content.faq ?? [];
   return (
@@ -102,11 +106,13 @@ export default function HomePage({
               </a>{" "}
               below — or drop a file straight in.
             </p>
-            <SingleMixTool t={t} />
-            <div className="batch-wrap">
-              <h2 className="batch-heading">{t.batchChoose}</h2>
-              <BatchMixTool t={t} />
-            </div>
+            <SingleMixTool t={t} onFileLoaded={() => setFileLoaded(true)} />
+            {fileLoaded ? (
+              <div className="batch-wrap" data-batch-section>
+                <h2 className="batch-heading">{t.batchChoose}</h2>
+                <BatchMixTool t={t} />
+              </div>
+            ) : null}
             <Rich text={content.heroText} className="lede" />
           </div>
         </section>

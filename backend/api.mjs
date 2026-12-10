@@ -55,7 +55,12 @@ const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS rate_limits (id TEXT PRIMARY KEY, window_started INTEGER NOT NULL, hits INTEGER NOT NULL)",
   "CREATE INDEX IF NOT EXISTS rate_limits_window ON rate_limits(window_started)",
   "CREATE TABLE IF NOT EXISTS order_events (id TEXT PRIMARY KEY, provider_event_id TEXT NOT NULL UNIQUE, event_type TEXT NOT NULL, created_at INTEGER, received_at INTEGER NOT NULL, mode TEXT, account_id TEXT, provider_customer_id TEXT, provider_order_id TEXT, tier TEXT, amount_usd REAL, status TEXT, raw_json TEXT NOT NULL)",
-  "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, email TEXT NOT NULL, message TEXT NOT NULL, created_at TEXT NOT NULL)",
+  // The Studio inbox holds both channels: the contact form's rows (email,
+  // message) and the domain mail the Worker's email() handler keeps (path =
+  // "mail:<address>", payload = the parsed mail), so a database this schema
+  // creates from empty can take either write (migrations/0006 does the same on
+  // the databases created earlier).
+  "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, email TEXT, message TEXT, path TEXT, payload TEXT, created_at TEXT NOT NULL)",
   "CREATE INDEX IF NOT EXISTS contact_messages_created ON shipsite_contact_messages(created_at)",
   "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL, sid TEXT)",
   "CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred_at ON shipsite_events (occurred_at)",
@@ -168,10 +173,22 @@ export async function handleApi(request, env, url) {
       // /api/mix/batch enforces — never null.
       const user = await currentUser(request, env);
       const plan = user?.plan || "free";
-      const PLAN_LIMITS = { free: { batchMaxFiles: 1, savedPresets: 0, monthlyBatchExports: 0, faster: false, standardWav: true }, pro: { batchMaxFiles: 10, savedPresets: 30, monthlyBatchExports: 100, faster: false, standardWav: true }, "pro-year": { batchMaxFiles: 10, savedPresets: 30, monthlyBatchExports: 100, faster: false, standardWav: true } };
-      const limits = PLAN_LIMITS[plan] || PLAN_LIMITS.free;
+      // monetization:entitlement-unmeasured: each entitlement the plans sell is a
+  // named number here, so GET /api/pay/plan reports what Pro actually delivers
+  // and the pricing page and paywalls quote the same figures.
+  // PL011: one entitlement per product-job (orq_rmzl9og1wy): the free plan runs a
+  // single mix at a time with no saved settings; Pro batches 10 files, keeps 30
+  // settings on the device and runs 100 batch exports a month; no plan changes
+  // the rendered audio (every tier gets the same WAV render and export).
+  const PLAN_LIMITS = { free: { batchMaxFiles: 1, savedPresets: 0, monthlyBatchExports: 0, faster: false, standardWav: true }, pro: { batchMaxFiles: 10, savedPresets: 30, monthlyBatchExports: 100, faster: false, standardWav: true }, "pro-year": { batchMaxFiles: 10, savedPresets: 30, monthlyBatchExports: 100, faster: false, standardWav: true } };
+  const PLAN_ENTITLEMENTS = (l) => ({
+    "Files per batch export": l.batchMaxFiles,
+    "Presets saved on this device": l.savedPresets,
+    "Batch exports per month": l.monthlyBatchExports,
+  });
+      const limits = PLAN_LIMITS[plan] || PLAN_LIMITS.free; const entitlements = PLAN_ENTITLEMENTS(limits);
       const connected = !!stripeKey(env) && !!priceFor(env, "pro") && !!priceFor(env, "pro-year");
-      return json({ signedIn: !!user, configured: connected, plan, subscription: user?.subscription || false, limits, tiers: [{ id: "pro", name: "Pro monthly", price_usd: 4.99, interval: "month", limits: PLAN_LIMITS.pro }, { id: "pro-year", name: "Pro yearly", price_usd: 49.9, interval: "year", limits: PLAN_LIMITS["pro-year"] }], plans: [{ tier: "free", ...PLAN_LIMITS.free }, { tier: "pro", ...PLAN_LIMITS.pro }, { tier: "pro-year", ...PLAN_LIMITS["pro-year"] }] });
+      return json({ signedIn: !!user, configured: connected, plan, subscription: user?.subscription || false, limits, entitlements, tiers: [{ id: "pro", name: "Pro monthly", price_usd: 4.99, interval: "month", limits: PLAN_LIMITS.pro }, { id: "pro-year", name: "Pro yearly", price_usd: 49.9, interval: "year", limits: PLAN_LIMITS["pro-year"] }], plans: [{ tier: "free", features: PLAN_ENTITLEMENTS(PLAN_LIMITS.free), ...PLAN_LIMITS.free }, { tier: "pro", features: PLAN_ENTITLEMENTS(PLAN_LIMITS.pro), ...PLAN_LIMITS.pro }, { tier: "pro-year", features: PLAN_ENTITLEMENTS(PLAN_LIMITS["pro-year"]), ...PLAN_LIMITS["pro-year"] }] });
     }
     if (path === "/api/pay/status" && request.method === "GET") { const key = stripeKey(env); return json({ keysBound: !!key, mode: key?.startsWith("sk_live_") || key?.startsWith("rk_live_") ? "live" : "test" }); }
     if (path === "/api/pay/checkout" && request.method === "GET") {

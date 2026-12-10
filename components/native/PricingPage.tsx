@@ -5,6 +5,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { AccountArea } from "../AccountArea";
 import { Rich } from "./rich";
 import { EventOnMount } from "../site/EventOnMount";
+import { CheckoutLink } from "../CheckoutLink";
 
 const FREE_FEATURES = [
   "Full maker: speed, reverb and presets",
@@ -119,14 +120,16 @@ export default function PricingPage({
               highlighted
               specs
             >
-              <a
+              <CheckoutLink
                 className="btn btn-primary plan-btn"
                 href="/api/pay/checkout?plan=pro"
+                via="pricing"
+                tier="pro"
                 data-shipsite-checkout="pro"
                 data-product="pro"
               >
                 Get Pro for $4.99 a month
-              </a>
+              </CheckoutLink>
             </PlanCard>
             <PlanCard
               name="Pro yearly"
@@ -137,21 +140,24 @@ export default function PricingPage({
               features={YEARLY_FEATURES}
               specs
             >
-              <a
+              <CheckoutLink
                 className="btn plan-btn"
                 href="/api/pay/checkout?plan=pro-year"
+                via="pricing"
+                tier="pro-year"
                 data-shipsite-checkout="pro-year"
                 data-product="pro-year"
               >
-                Get Pro yearly
-              </a>
+                Get Pro yearly for $49.90 ($4.16 a month)
+              </CheckoutLink>
             </PlanCard>
           </div>
           <p className="plan-terms">
-            7-day money-back guarantee. Billed monthly, cancel any time — cancellation
-            runs to the end of the current billing period. Both Pro plans renew until
-            you cancel; manage or cancel any time in the{" "}
-            <a href="/api/pay/portal" data-shipsite-billing-portal="true">billing portal</a>.
+            7-day money-back guarantee: if you have not used Pro, request a full refund
+            within 7 days of purchase. Cancel any time in the{" "}
+            <a href="/api/pay/portal" data-shipsite-billing-portal="true">billing portal</a>
+            {" "}— cancellation runs to the end of the current billing period, and your Pro
+            access continues until then. Both Pro plans renew until you cancel.
           </p>
         </section>
 

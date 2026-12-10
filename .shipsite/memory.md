@@ -11,9 +11,11 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
-_(none yet)_
+- 2026-12-10 · Every version keeps the domain-mail email() handler in worker.mjs beside fetch() and a production-only mail-forward hash var in wrangler.toml: the owner's forwarding address itself is a secret on the production Worker an — why: The owner asked that mail to the domain be copied into the Studio inbox next to contact-form messages; Shipsite points Email Routing at the production Worker once that handler is live, so removing the handler or the var breaks delivery. (from run_eb89f48c-361)
+- 2026-12-10 · Never leave a render failure with no inline reason and no retry: MixTool keeps data-shipsite-retry on both the single-mix and batch error blocks (retry render when a buffer/files exist, else reopen the picker). — why: orq_r1b7ajn51p: 47.6% of runs ended with no result; a visitor with no result never pays. (from run_68ba6dfb-13d)
 
 ## Product decisions
+- 2026-12-10 · Refund and cancellation are stated in exactly two places: content/pricing.json plans body ("7-day money-back guarantee: if you have not used Pro, request a full refund within 7 days of purchase… cancellation runs to the  — why: Owner requests orq_rrwkmet3ql and orq_r1br9r131u: no refund promise beyond the owner's conditional, and every paid control leads with the entry price — repeating these facts elsewhere triggers the repetition findings. (from run_68ba6dfb-13d)
 - 2026-12-06 · 最终试听和 WAV 编码使用同一个含完整卷积尾音的缓冲，波形分别标记干声和尾音终点。 — why: 剪辑者需要知道镜头应留到哪里，仅核对文件比干声长不能证明尾段有声。 (from run_15bfa6b1-621-design)
 
 ## Open issues
