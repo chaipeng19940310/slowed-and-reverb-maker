@@ -45,8 +45,7 @@ const RESULT_OFFER = {
 const RESULT_TITLE = "Your mix is ready — keep this sound";
 const BATCH_TITLE = "Your batch is ready — keep this sound";
 const RESULT_BULLETS = [
-  "Finish a set of clips without dialing in the same sound again.",
-  "Export up to 10 WAVs per batch and run up to 100 batch exports per month.",
+  "The free plan exports one mix at a time: Pro runs batches of up to 10 WAVs, 100 per month.",
   "Save up to 30 custom presets on this device.",
 ];
 
@@ -111,13 +110,24 @@ function impulse(ctx: BaseAudioContext, seconds: number, decay: number): AudioBu
   return impulseBuffer;
 }
 
+/**
+ * Render the slowed audio plus its full convolution tail into one buffer.
+ *
+ * `pitchFollows` (the default) slows the source itself, so the pitch drops with
+ * the speed, exactly as the export always has. With it off the speed change
+ * keeps the original pitch: the source is resampled at the new rate and
+ * resampled back to shape, which preserves duration and restores pitch — a
+ * time-stretch, done locally on the same buffer the download encodes.
+ */
 export async function renderMix(
   input: AudioBuffer,
   speed: number,
   wetPct: number,
+  pitchFollows = true,
 ): Promise<AudioBuffer> {
   const wet = wetPct / 100;
   const sr = input.sampleRate;
+  const keepPitch = !pitchFollows && Math.abs(speed - 1) >= 0.001;
   const dryLength = Math.ceil(input.length / speed);
   const length = dryLength + Math.ceil(sr * TAIL_SECONDS);
   const offline = new OfflineAudioContext(
@@ -128,6 +138,9 @@ export async function renderMix(
   const source = offline.createBufferSource();
   source.buffer = input;
   source.playbackRate.value = speed;
+  // With the pitch held, undo the pitch drop the slower playback causes; the
+  // duration stays the slowed length in both cases.
+  if (keepPitch) source.detune.value = 1200 * Math.log2(1 / speed);
 
   const dryGain = offline.createGain();
   dryGain.gain.value = 1 - 0.25 * wet;
@@ -238,7 +251,7 @@ async function decodeFile(file: Blob): Promise<AudioBuffer> {
   }
 }
 
-export function SingleMixTool({ t }: { t: MixStrings }) {
+export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded?: () => void }) {
   const [file, setFile] = useState<FileMeta | null>(null);
   const [buffer, setBuffer] = useState<AudioBuffer | null>(null);
   const [speed, setSpeed] = useState(0.85);
@@ -250,7 +263,13 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
   const [error, setError] = useState("");
   const [dragOver, setDragOver] = useState(false);
   const [playing, setPlaying] = useState(false);
+  // What the playback node is currently slowed by, and where the mix is.
+  const liveSpeedRef = useRef(1);
+  const resumeAtRef = useRef(0);
   const [audition, setAudition] = useState<"mix" | "original">("mix");
+  // Pitch follows the speed by default (the classic slowed sound); off keeps
+  // the source pitch and only stretches the length.
+  const [pitchFollows, setPitchFollows] = useState(true);
   const [position, setPosition] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const ctxRef = useRef<AudioContext | null>(null);
@@ -296,6 +315,9 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
       if (offsetRef.current >= total) offsetRef.current = 0;
       const src = ctx.createBufferSource();
       src.buffer = active;
+      // Finding 3: the mix plays through a slow-down node so moving Speed while
+      // it plays is heard at once; a fresh render then lands at the same place.
+      src.playbackRate.value = who === "mix" ? liveSpeedRef.current : 1;
       src.connect(ctx.destination);
       src.onended = () => {
         if (sourceRef.current === src) {
@@ -396,7 +418,7 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
     }, 120);
     let out: AudioBuffer;
     try {
-      out = await renderMix(buffer, speed, wet);
+      out = await renderMix(buffer, speed, wet, pitchFollows);
     } catch {
       window.clearInterval(drift);
       setPhase("error");
@@ -431,11 +453,68 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
     auditionFlag.current = false;
     previewExportFlag.current = false;
     track("task_complete", { mode: "single" });
-  }, [buffer, file, speed, stopPlayback, t.errorRender, t.stageEncode, t.stageRender, wet]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [buffer, file, pitchFollows, speed, stopPlayback, t.errorRender, t.stageEncode, t.stageRender, wet]);
+
+  // Finder 5: a loaded file gets the default Slowed + Reverb mix immediately, so
+  // the visitor hears a slowed version without pressing anything (competitors'
+  // instant preview). Later setting changes render only on demand.
+  const autoRenderDone = useRef(false);
+  useEffect(() => {
+    if (!buffer || !file) {
+      autoRenderDone.current = false;
+      return;
+    }
+    if (autoRenderDone.current || phase !== "idle") return;
+    autoRenderDone.current = true;
+    void runRender();
+  }, [buffer, file, phase, runRender]);
+
+  const ready = phase === "ready" && rendered;
+
+  // Finding 3: moving a slider while the mix plays starts a fresh render, and the
+  // new mix takes over from the visitor's own position the moment it is ready.
+  const resumeRef = useRef<{ who: "mix" | "original"; at: number } | null>(null);
+  useEffect(() => {
+    if (!playing || !sourceRef.current) return;
+    const at =
+      offsetRef.current +
+      (ctxRef.current ? ctxRef.current.currentTime - startedAtRef.current : 0);
+    resumeRef.current = { who: audition, at };
+    pause();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pitchFollows, speed, wet]);
+
+  useEffect(() => {
+    const pending = resumeRef.current;
+    if (!pending || !ready) return;
+    resumeRef.current = null;
+    offsetRef.current = Math.min(pending.at, Math.max(0, total - 0.25));
+    play(pending.who);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready]);
+
+  // Finding 4: report the first loaded file so the home page can reveal the batch tool.
+  const reportedRef = useRef(false);
+  useEffect(() => {
+    if (!buffer || reportedRef.current) return;
+    reportedRef.current = true;
+    onFileLoaded?.();
+  }, [buffer, onFileLoaded]);
+
+  const resetAll = () => {
+    const def = t.presets[0];
+    setSpeed(def ? def.speed : 0.85);
+    setWet(def ? def.wet : 55);
+    setPitchFollows(true);
+  };
 
   const total = audition === "mix" && rendered ? rendered.tailEnd : (buffer?.duration ?? 0);
-  const ready = phase === "ready" && rendered;
   const notReadyLabel = !file ? t.notReadyNoFile : t.notReadyPress;
+  // Live readouts beside the speed slider: the semitone shift the speed makes
+  // (none when the pitch is kept) and the track's new length.
+  const semitones = pitchFollows ? 12 * Math.log2(speed) : 0;
+  const newLength = buffer ? buffer.duration / speed : 0;
 
   // Selling-funnel contract: the offer card becomes visible with the result,
   // so the result paywall moment is reported then (once per visibility).
@@ -490,8 +569,16 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
           {error && (
             <p className="form-error" role="alert" data-shipsite-error>
               {error}{" "}
-              <button type="button" className="btn-quiet" onClick={() => inputRef.current?.click()}>
-                {t.rePick}
+              <button
+                type="button"
+                className="btn-quiet"
+                data-shipsite-retry={buffer ? "render" : "file"}
+                onClick={() => {
+                  if (buffer) void runRender();
+                  else inputRef.current?.click();
+                }}
+              >
+                {buffer ? t.retryRender : t.rePick}
               </button>
             </p>
           )}
@@ -521,7 +608,14 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
             aria-label={t.speedLabel}
             onChange={(e) => setSpeed(Number(e.target.value))}
           />
-          <output htmlFor="speed-range" className="setting-value">{speed.toFixed(2)}×</output>
+          <output htmlFor="speed-range" className="setting-value">
+            {speed.toFixed(2)}×
+            <span className="setting-live" data-shipsite-readout="speed">
+              {" · "}
+              {t.semitonesLabel} {semitones.toFixed(1)}
+              {buffer ? ` · ${t.newLengthLabel} ${formatTime(newLength)}` : ""}
+            </span>
+          </output>
         </div>
         <div className="setting">
           <label htmlFor="wet-range">{t.reverbLabel}</label>
@@ -548,23 +642,48 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
                 type="button"
                 className={`chip${speed === p.speed && wet === p.wet ? " chip-on" : ""}`}
                 data-shipsite-preset={p.id}
+                aria-pressed={speed === p.speed && wet === p.wet}
                 onClick={() => {
                   setSpeed(p.speed);
                   setWet(p.wet);
                 }}
               >
-                {p.name}
+                <span className="chip-name">{p.name}</span>
+                <span className="preset-params">
+                  {p.speed.toFixed(2)}× · {p.wet}%
+                </span>
               </button>
             ))}
-            <button type="button" className="btn-quiet" data-shipsite-action="reset" onClick={() => { setSpeed(1); setWet(0); }}>
+            <button type="button" className="btn-quiet" data-shipsite-action="reset" onClick={resetAll}>
               {t.resetButton}
             </button>
           </div>
-          <span className="preset-params" data-shipsite-preset-params>
-            {t.paramsTemplate.replace("{speed}", speed.toFixed(2)).replace("{wet}", String(wet))}
-          </span>
+          <p className="format-hint" data-shipsite-live-hint>{t.adjustHint}</p>
         </div>
       </div>
+
+      {/* pitch: follows the speed by default; off keeps the original pitch */}
+      <div className="pitch-row">
+        <label className="pitch-toggle">
+          <input
+            type="checkbox"
+            checked={pitchFollows}
+            data-tool-input="pitch-follows"
+            data-shipsite-param="pitch-follows"
+            onChange={(e) => setPitchFollows(e.target.checked)}
+          />
+          <span>{t.pitchFollows}</span>
+        </label>
+        <span className="format-hint">{t.pitchHint}</span>
+      </div>
+
+      {/* one-line result summary: visible from file load, before the render lands */}
+      <p className="mix-summary" data-tool-summary data-shipsite-summary>
+        {t.summaryTemplate
+          .replace("{speed}", speed.toFixed(2))
+          .replace("{semitones}", Math.abs(semitones) < 0.05 ? t.noShift : `${semitones > 0 ? "+" : "−"}${Math.abs(semitones).toFixed(1)}`)
+          .replace("{length}", buffer ? formatTime(newLength) : "—")}
+      </p>
 
       {/* primary action */}
       <button
@@ -702,6 +821,7 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
 }
 
 export function BatchMixTool({ t }: { t: MixStrings }) {
+  const batchRef = useRef<HTMLInputElement>(null);
   const [files, setFiles] = useState<File[]>([]);
   const [speed, setSpeed] = useState(0.85);
   const [wet, setWet] = useState(55);
@@ -825,6 +945,7 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
           <span className="drop-text">{files.length ? t.batchLoaded.replace("{n}", String(files.length)) : t.batchEmpty}</span>
           <span className="drop-meta">{t.batchHint}</span>
           <input
+            ref={batchRef}
             type="file"
             name="tracks"
             accept="audio/*"
@@ -895,7 +1016,18 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
       </button>
       {error && (
         <p className="form-error" role="alert" data-shipsite-error>
-          {error}
+          {error}{" "}
+          <button
+            type="button"
+            className="btn-quiet"
+            data-shipsite-retry={files.length ? "batch" : "file"}
+            onClick={() => {
+              if (files.length) void runBatch();
+              else batchRef.current?.click();
+            }}
+          >
+            {files.length ? t.retryRender : t.rePick}
+          </button>
         </p>
       )}
       {results.length > 0 && (

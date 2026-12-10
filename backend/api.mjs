@@ -168,10 +168,22 @@ export async function handleApi(request, env, url) {
       // /api/mix/batch enforces — never null.
       const user = await currentUser(request, env);
       const plan = user?.plan || "free";
-      const PLAN_LIMITS = { free: { batchMaxFiles: 1, savedPresets: 0, monthlyBatchExports: 0, faster: false, standardWav: true }, pro: { batchMaxFiles: 10, savedPresets: 30, monthlyBatchExports: 100, faster: false, standardWav: true }, "pro-year": { batchMaxFiles: 10, savedPresets: 30, monthlyBatchExports: 100, faster: false, standardWav: true } };
-      const limits = PLAN_LIMITS[plan] || PLAN_LIMITS.free;
+      // monetization:entitlement-unmeasured: each entitlement the plans sell is a
+  // named number here, so GET /api/pay/plan reports what Pro actually delivers
+  // and the pricing page and paywalls quote the same figures.
+  // PL011: one entitlement per product-job (orq_rmzl9og1wy): the free plan runs a
+  // single mix at a time with no saved settings; Pro batches 10 files, keeps 30
+  // settings on the device and runs 100 batch exports a month; no plan changes
+  // the rendered audio (every tier gets the same WAV render and export).
+  const PLAN_LIMITS = { free: { batchMaxFiles: 1, savedPresets: 0, monthlyBatchExports: 0, faster: false, standardWav: true }, pro: { batchMaxFiles: 10, savedPresets: 30, monthlyBatchExports: 100, faster: false, standardWav: true }, "pro-year": { batchMaxFiles: 10, savedPresets: 30, monthlyBatchExports: 100, faster: false, standardWav: true } };
+  const PLAN_ENTITLEMENTS = (l) => ({
+    "Files per batch export": l.batchMaxFiles,
+    "Presets saved on this device": l.savedPresets,
+    "Batch exports per month": l.monthlyBatchExports,
+  });
+      const limits = PLAN_LIMITS[plan] || PLAN_LIMITS.free; const entitlements = PLAN_ENTITLEMENTS(limits);
       const connected = !!stripeKey(env) && !!priceFor(env, "pro") && !!priceFor(env, "pro-year");
-      return json({ signedIn: !!user, configured: connected, plan, subscription: user?.subscription || false, limits, tiers: [{ id: "pro", name: "Pro monthly", price_usd: 4.99, interval: "month", limits: PLAN_LIMITS.pro }, { id: "pro-year", name: "Pro yearly", price_usd: 49.9, interval: "year", limits: PLAN_LIMITS["pro-year"] }], plans: [{ tier: "free", ...PLAN_LIMITS.free }, { tier: "pro", ...PLAN_LIMITS.pro }, { tier: "pro-year", ...PLAN_LIMITS["pro-year"] }] });
+      return json({ signedIn: !!user, configured: connected, plan, subscription: user?.subscription || false, limits, entitlements, tiers: [{ id: "pro", name: "Pro monthly", price_usd: 4.99, interval: "month", limits: PLAN_LIMITS.pro }, { id: "pro-year", name: "Pro yearly", price_usd: 49.9, interval: "year", limits: PLAN_LIMITS["pro-year"] }], plans: [{ tier: "free", features: PLAN_ENTITLEMENTS(PLAN_LIMITS.free), ...PLAN_LIMITS.free }, { tier: "pro", features: PLAN_ENTITLEMENTS(PLAN_LIMITS.pro), ...PLAN_LIMITS.pro }, { tier: "pro-year", features: PLAN_ENTITLEMENTS(PLAN_LIMITS["pro-year"]), ...PLAN_LIMITS["pro-year"] }] });
     }
     if (path === "/api/pay/status" && request.method === "GET") { const key = stripeKey(env); return json({ keysBound: !!key, mode: key?.startsWith("sk_live_") || key?.startsWith("rk_live_") ? "live" : "test" }); }
     if (path === "/api/pay/checkout" && request.method === "GET") {

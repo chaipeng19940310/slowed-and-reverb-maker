@@ -24,12 +24,12 @@
       "steps": [
         {
           "title": "Start with the cut",
-          "body": "Choose a local copy of the track under your video and note where your strongest beat needs to land before you change the speed. Night Drive is a calm starting point.",
+          "body": "Choose a local copy of the track under your video and note where your strongest beat needs to land before you change the speed. Slowed + Reverb (0.85×, 55%) is the calm starting point.",
           "image": { "src": "/images/beat.png", "alt": "Black-and-white close-up of a drummer's hands holding drumsticks on a snare drum." }
         },
         {
           "title": "Check the pitch",
-          "body": "The speed control shifts pitch along with timing — that lower voice is expected. Tape Bedroom sits at 0.85×, Cathedral Hall at 0.72×. See this [playback rate reference](https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/playbackRate)."
+          "body": "With Pitch follows speed on — the default — the speed control shifts pitch along with timing, and that lower voice is expected: 0.85× lands about 2.8 semitones down. Turn the toggle off and the speed change keeps the original pitch. Slowed + Reverb sits at 0.85× with 55% reverb, Sped up at 1.2× with none, Nightcore at 1.3× with 10%. See this [playback rate reference](https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/playbackRate)."
         },
         {
           "title": "Listen between beats",
@@ -44,9 +44,9 @@
         "caption": "What each preset sets",
         "columns": ["Preset", "Speed", "Reverb amount", "Good for"],
         "rows": [
-          { "cells": ["Night Drive", "0.8×", "55%", "A calm starting point"] },
-          { "cells": ["Tape Bedroom", "0.85×", "40%", "Staying nearest the original timing"] },
-          { "cells": ["Cathedral Hall", "0.72×", "85%", "The slowest pace and the longest tail"] }
+          { "cells": ["Sped up", "1.2×", "0%", "Faster than the original, pitch up"] },
+          { "cells": ["Nightcore", "1.3×", "10%", "The bright, high nightcore sound"] },
+          { "cells": ["Slowed + Reverb", "0.85×", "55%", "The classic slowed starting point, applied when your file loads"] }
         ]
       }
     },
@@ -108,7 +108,7 @@
     },
     {
       "question": "What settings does each preset use?",
-      "answer": "Night Drive runs at 0.8× speed with 55% reverb, Tape Bedroom at 0.85× with 40%, and Cathedral Hall at 0.72× with 85%. Pick a preset and then adjust either value: the reverb amount stays independent, and Reset returns both to the preset's numbers."
+      "answer": "Sped up runs at 1.2× speed with 0% reverb, Nightcore at 1.3× with 10%, and Slowed + Reverb at 0.85× with 55%; Slowed + Reverb is the one applied when your file loads. Each chip shows its own values. Pick a preset and then adjust either value while the mix plays: the reverb amount stays independent, and Reset returns both to the preset's numbers."
     },
     {
       "question": "Does editing a track give me permission to post it?",

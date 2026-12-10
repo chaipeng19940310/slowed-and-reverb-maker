@@ -143,15 +143,16 @@ export default function PricingPage({
                 data-shipsite-checkout="pro-year"
                 data-product="pro-year"
               >
-                Get Pro yearly
+                Get Pro yearly for $49.90 ($4.16 a month)
               </a>
             </PlanCard>
           </div>
           <p className="plan-terms">
-            7-day money-back guarantee. Billed monthly, cancel any time — cancellation
-            runs to the end of the current billing period. Both Pro plans renew until
-            you cancel; manage or cancel any time in the{" "}
-            <a href="/api/pay/portal" data-shipsite-billing-portal="true">billing portal</a>.
+            7-day money-back guarantee: if you have not used Pro, request a full refund
+            within 7 days of purchase. Cancel any time in the{" "}
+            <a href="/api/pay/portal" data-shipsite-billing-portal="true">billing portal</a>
+            {" "}— cancellation runs to the end of the current billing period, and your Pro
+            access continues until then. Both Pro plans renew until you cancel.
           </p>
         </section>
 

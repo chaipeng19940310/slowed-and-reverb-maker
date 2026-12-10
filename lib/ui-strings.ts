@@ -11,6 +11,7 @@ export type MixStrings = {
   formatHint: string;
   listenExample: string;
   rePick: string;
+  retryRender: string;
   errorUnreadable: string;
   errorTooLarge: string;
   errorRender: string;
@@ -50,6 +51,18 @@ export type MixStrings = {
   batchWorking: string;
   batchStage: string;
   batchEncoding: string;
+  pitchFollows: string;
+  pitchHint: string;
+  pitchFixed: string;
+  semitonesLabel: string;
+  newLengthLabel: string;
+  summaryTemplate: string;
+  adjustHint: string;
+  moreOptions: string;
+  fewerOptions: string;
+  previewStops: string;
+  presetParamsTemplate: string;
+  noShift: string;
 };
 
 const primary = {
@@ -64,6 +77,7 @@ const primary = {
   formatHint: "WAV or MP3, up to 100 MB",
   listenExample: "Load the example track",
   rePick: "Choose another file",
+  retryRender: "Try the mix again",
   errorUnreadable: "This file could not be read.",
   errorTooLarge: "That file is over 100 MB. Choose a shorter or more compressed copy.",
   errorRender: "Rendering failed on this device. Try a shorter section or reload the page.",
@@ -80,11 +94,23 @@ const primary = {
   reverbLabel: "Reverb amount",
   presetsLabel: "Presets",
   presets: [
-    { id: "night-drive", name: "Night Drive", speed: 0.8, wet: 55 },
-    { id: "tape-bedroom", name: "Tape Bedroom", speed: 0.85, wet: 40 },
-    { id: "cathedral-hall", name: "Cathedral Hall", speed: 0.72, wet: 85 },
+    { id: "slowed-reverb", name: "Slowed + Reverb", speed: 0.85, wet: 55 },
+    { id: "sped-up", name: "Sped up", speed: 1.2, wet: 0 },
+    { id: "nightcore", name: "Nightcore", speed: 1.3, wet: 10 },
   ],
-  paramsTemplate: "{speed}× speed · {wet}% reverb",
+  paramsTemplate: "{speed}× · {wet}% reverb",
+  pitchFollows: "Pitch follows speed",
+  pitchHint: "On: the mix drops in pitch as it slows. Off: the speed changes, the original pitch stays.",
+  pitchFixed: "Pitch held at the original",
+  semitonesLabel: "Pitch shift",
+  newLengthLabel: "New length",
+  summaryTemplate: "{speed}× · {semitones} semitones · new length {length}",
+  adjustHint: "Adjust speed and reverb while the mix plays — you hear the change straight away, no re-render.",
+  moreOptions: "More options",
+  fewerOptions: "Hide options",
+  previewStops: "Speed and reverb apply live while the mix plays, and the download renders with exactly what you hear.",
+  presetParamsTemplate: "{speed}× · {wet}% reverb",
+  noShift: "no shift",
   resetButton: "Reset",
   renderLabel: "Render mix",
   downloadWav: "Download WAV",
@@ -121,6 +147,7 @@ const en: UiStrings = {
   formatHint: primary.formatHint,
   listenExample: primary.listenExample,
   rePick: primary.rePick,
+  retryRender: primary.retryRender,
   errorUnreadable: primary.errorUnreadable,
   errorTooLarge: primary.errorTooLarge,
   errorRender: primary.errorRender,
@@ -159,6 +186,18 @@ const en: UiStrings = {
   batchWorking: primary.batchWorking,
   batchStage: primary.batchStage,
   batchEncoding: primary.batchEncoding,
+  pitchFollows: primary.pitchFollows,
+  pitchHint: primary.pitchHint,
+  pitchFixed: primary.pitchFixed,
+  semitonesLabel: primary.semitonesLabel,
+  newLengthLabel: primary.newLengthLabel,
+  summaryTemplate: primary.summaryTemplate,
+  adjustHint: primary.adjustHint,
+  moreOptions: primary.moreOptions,
+  fewerOptions: primary.fewerOptions,
+  previewStops: primary.previewStops,
+  presetParamsTemplate: primary.presetParamsTemplate,
+  noShift: primary.noShift,
 };
 
 const languages: Record<string, UiStrings> = { en };
