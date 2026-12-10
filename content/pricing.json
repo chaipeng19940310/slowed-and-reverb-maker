@@ -21,7 +21,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "The maker runs free in your browser today: no account, no audio tag. Pro adds batch exports and saved presets; subscribe to monthly or yearly billing below.",
+      "body": "The maker runs free in your browser today: no account, no audio tag. Pro adds batch exports and saved presets; subscribe to monthly or yearly billing below.\n\n7-day money-back guarantee: if you haven't used Pro, request a full refund within 7 days of purchase. Cancel any time in the billing portal; cancellation runs to the end of the current billing period, so you keep access until then.",
       "items": [
         {
           "title": "Free",
@@ -125,7 +125,7 @@
     },
     {
       "question": "Can I request a refund?",
-      "answer": "You can ask for a review of a charge. Read the [Terms of Use](/terms/) for the site rules."
+      "answer": "Yes: there is a 7-day money-back guarantee. If you haven't used Pro, request a full refund within 7 days of purchase — use the [billing contact form](/contact/) and read the [Terms of Use](/terms/). You can also cancel any time in the billing portal; cancellation runs to the end of the current billing period, and you keep access until then."
     }
   ],
   "schema": {
@@ -185,7 +185,7 @@
             "name": "Can I request a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can ask for a review of a charge. Read the Terms of Use for the site rules."
+              "text": "Yes: there is a 7-day money-back guarantee. If you haven't used Pro, request a full refund within 7 days of purchase — use the billing contact form and read the Terms of Use. You can also cancel any time in the billing portal; cancellation runs to the end of the current billing period, and you keep access until then."
             }
           }
         ]

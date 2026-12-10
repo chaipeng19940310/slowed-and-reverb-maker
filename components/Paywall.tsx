@@ -153,6 +153,13 @@ function cardMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Re
   return out;
 }
 
+/** When a card enters the DOM, stamp the moment it was shown (client-side only: SSR stamps nothing, so hydration matches). */
+function stampShown(node: HTMLElement | null): void {
+  if (!node) return;
+  node.setAttribute("data-shipsite-shown-at", new Date().toISOString());
+  node.setAttribute("data-shipsite-shown-elapsed-ms", String(Math.round(performance.now())));
+}
+
 function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Record<string, string> {
   const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-shipsite-checkout": "", "data-product": offer.tierId };
   if (marks.variant && TAG.test(marks.variant)) out["data-shipsite-variant"] = marks.variant;
@@ -224,7 +231,7 @@ export function OfferCard({ moment = "result", offer, title, bullets, workaround
   if (!mine || !offerIsShowable(offer) || !title.trim()) return null;
   const shown = bullets.map((line) => line.trim()).filter(Boolean).slice(0, 3);
   return (
-    <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look.card}>
+    <section ref={stampShown} aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look.card}>
       <Title level={headingLevel} id={titleId}>{title}</Title>
       {shown.length ? <ul style={look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
       <Checkout moment={moment} offer={offer} marks={marks} />
@@ -276,7 +283,7 @@ export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel,
   const paid = paidSeconds as number;
   const say = formatSeconds ?? ((seconds: number) => formatWait(seconds, lang));
   return (
-    <section aria-labelledby={titleId} {...cardMarks("wait", offer, marks)} style={look.card}>
+    <section ref={stampShown} aria-labelledby={titleId} {...cardMarks("wait", offer, marks)} style={look.card}>
       <Title level={headingLevel} id={titleId}>{title}</Title>
       <dl style={look.facts}>
         <div style={look.fact}>
@@ -340,7 +347,7 @@ export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimited
   if (limit.paid === null && !unlimitedLabel?.trim()) return null;
   const say = formatValue ?? ((value: number) => formatAllowance(value, limit.unit, lang));
   return (
-    <div id={id} role="group" aria-labelledby={titleId} {...cardMarks("limit", offer, marks)} style={look.card}>
+    <div ref={stampShown} id={id} role="group" aria-labelledby={titleId} {...cardMarks("limit", offer, marks)} style={look.card}>
       <p id={titleId} role="alert" style={look.title}>{title}</p>
       <dl style={look.facts}>
         <div style={look.fact}>

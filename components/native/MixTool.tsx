@@ -36,7 +36,7 @@ const RESULT_OFFER = {
   id: "pro",
   tierId: "pro",
   button: "Get Pro — $4.99/month",
-  terms: "Then $4.99/month. Cancel any time.",
+  terms: "Billed monthly. Cancel any time.",
   href: "/api/pay/checkout?plan=pro",
 } as const;
 const RESULT_TITLE = "Your mix is ready — keep this sound";
@@ -440,7 +440,7 @@ export function SingleMixTool({ t }: { t: MixStrings }) {
   useEffect(() => {
     if (ready && !paywallShownRef.current) {
       paywallShownRef.current = true;
-      track("paywall_shown", { moment: "export", where: "download", offer_id: "pro" });
+      track("paywall_shown", { moment: "export", where: "download", offer_id: "pro", shown_at: new Date().toISOString(), elapsed_ms: Math.round(performance.now()) });
     }
   }, [ready]);
 
@@ -712,7 +712,7 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
   useEffect(() => {
     if (results.length > 0 && !busy && !batchPaywallRef.current) {
       batchPaywallRef.current = true;
-      track("paywall_shown", { moment: "export", where: "download", offer_id: "pro" });
+      track("paywall_shown", { moment: "export", where: "download", offer_id: "pro", shown_at: new Date().toISOString(), elapsed_ms: Math.round(performance.now()) });
     }
   }, [busy, results.length]);
   const [error, setError] = useState("");

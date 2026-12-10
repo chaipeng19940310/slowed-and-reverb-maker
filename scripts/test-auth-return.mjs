@@ -132,7 +132,7 @@ test("a plain home visit triggers no sign-in redirect", () => {
 });
 
 test("sign-in failures answer with an understandable message and a retry link, not a silent trip home", () => {
-  for (const kind of ["state_failed", "google_failed", "not_configured", "google_not_connected"]) {
+  for (const kind of ["state_failed", "google_failed", "not_configured", "google_not_connected", "rate_limited"]) {
     const action = authReturnAction(`?auth=${kind}`);
     assert.ok(action, `${kind} produces an action`);
     assert.ok(action.message.length > 20, `${kind} message says what happened`);
