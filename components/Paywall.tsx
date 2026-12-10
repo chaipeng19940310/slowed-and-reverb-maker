@@ -61,6 +61,14 @@ type Marks = {
 
 const TAG = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
 
+/**
+ * The terms line a paid offer card shows beside its button. It is the promise the site's own contract makes
+ * (/pricing/ and /terms/): a 7-day money-back guarantee, and a cancellation that runs to the end of the paid period.
+ * Pass it as an offer's `terms` when the offer carries no line of its own.
+ */
+export const DEFAULT_OFFER_TERMS =
+  "7-day money-back guarantee. Billed monthly, cancel any time — cancellation runs to the end of the current billing period.";
+
 /** Whether an offer can be shown: words for its button, a funnel id, and a link straight to checkout. */
 export function offerIsShowable(offer: PaywallOffer | null | undefined): offer is PaywallOffer {
   return Boolean(offer && TAG.test(offer.id) && TAG.test(offer.tierId) && offer.button.trim() && /^\/api\/pay\/checkout(?:[/?#]|$)/.test(offer.href));
@@ -202,10 +210,12 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 }
 
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+  // Every paid card carries the refund and cancel promise; an offer that names no line of its own gets the default one.
+  const terms = (offer.terms ?? "").trim() || DEFAULT_OFFER_TERMS;
   return (
     <>
       <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
-      {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
+      <p style={look.terms}>{terms}</p>
     </>
   );
 }

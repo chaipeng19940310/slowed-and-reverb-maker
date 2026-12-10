@@ -61,6 +61,7 @@ function PlanCard({
       </ul>
       {note ? <p className="plan-note">{note}</p> : null}
       {children}
+      {/* The site's contract (/pricing/ plan terms and /terms/): the refund and cancel promise beside every paid card's button. */}
     </article>
   );
 }
@@ -147,8 +148,10 @@ export default function PricingPage({
             </PlanCard>
           </div>
           <p className="plan-terms">
-            Both Pro plans renew until you cancel. Manage or cancel any time in
-            the <a href="/api/pay/portal" data-shipsite-billing-portal="true">billing portal</a>.
+            7-day money-back guarantee. Billed monthly, cancel any time — cancellation
+            runs to the end of the current billing period. Both Pro plans renew until
+            you cancel; manage or cancel any time in the{" "}
+            <a href="/api/pay/portal" data-shipsite-billing-portal="true">billing portal</a>.
           </p>
         </section>
 

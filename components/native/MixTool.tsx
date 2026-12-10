@@ -36,7 +36,10 @@ const RESULT_OFFER = {
   id: "pro",
   tierId: "pro",
   button: "Get Pro — $4.99/month",
-  terms: "Billed monthly. Cancel any time.",
+  // The refund and cancel promise in the owner's contract (same wording as /pricing/ and /terms/):
+  // 7 days to ask for a full refund, and a cancellation runs to the end of the paid period.
+  terms:
+    "7-day money-back guarantee. Billed monthly, cancel any time — cancellation runs to the end of the current billing period.",
   href: "/api/pay/checkout?plan=pro",
 } as const;
 const RESULT_TITLE = "Your mix is ready — keep this sound";
