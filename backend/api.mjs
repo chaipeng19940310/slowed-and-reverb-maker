@@ -55,7 +55,12 @@ const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS rate_limits (id TEXT PRIMARY KEY, window_started INTEGER NOT NULL, hits INTEGER NOT NULL)",
   "CREATE INDEX IF NOT EXISTS rate_limits_window ON rate_limits(window_started)",
   "CREATE TABLE IF NOT EXISTS order_events (id TEXT PRIMARY KEY, provider_event_id TEXT NOT NULL UNIQUE, event_type TEXT NOT NULL, created_at INTEGER, received_at INTEGER NOT NULL, mode TEXT, account_id TEXT, provider_customer_id TEXT, provider_order_id TEXT, tier TEXT, amount_usd REAL, status TEXT, raw_json TEXT NOT NULL)",
-  "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, email TEXT NOT NULL, message TEXT NOT NULL, created_at TEXT NOT NULL)",
+  // The Studio inbox holds both channels: the contact form's rows (email,
+  // message) and the domain mail the Worker's email() handler keeps (path =
+  // "mail:<address>", payload = the parsed mail), so a database this schema
+  // creates from empty can take either write (migrations/0006 does the same on
+  // the databases created earlier).
+  "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, email TEXT, message TEXT, path TEXT, payload TEXT, created_at TEXT NOT NULL)",
   "CREATE INDEX IF NOT EXISTS contact_messages_created ON shipsite_contact_messages(created_at)",
   "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL, sid TEXT)",
   "CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred_at ON shipsite_events (occurred_at)",
