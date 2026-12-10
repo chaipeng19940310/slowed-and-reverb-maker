@@ -1,0 +1,64 @@
+{
+  "title": "How to Make a Song Slowed and Reverb (Free Guide)",
+  "description": "A four-step guide to make a song slowed and reverb in your browser: set playback speed, dial in reverb amount, preview, and export a free WAV download.",
+  "h1": "How to Make a Song Slowed and Reverb",
+  "heroText": "You need three decisions to make a song slowed and reverb: how much to slow it, how much reverb to add, and where the mix should end. This guide walks through each one, in the order the [Slowed And Reverb Maker](/) asks for them.",
+  "ctas": [
+    {
+      "label": "Open the maker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "four-steps",
+      "title": "The four steps",
+      "body": "The whole edit happens on one page. Here is what you do, top to bottom.",
+      "items": [
+        {
+          "title": "1. Choose your audio file",
+          "body": "Pick the song or audio clip from your own device. Nothing uploads: the file stays with you for the entire edit."
+        },
+        {
+          "title": "2. Set the playback speed",
+          "body": "Drag the speed control down from normal until the pace matches the feel you want. Start shallow, listen, then go lower. The next section covers how to choose a value you won't regret."
+        },
+        {
+          "title": "3. Adjust the reverb amount",
+          "body": "Raise the reverb control until the song sits in the amount of space you want. Slowed tracks usually carry more reverb gracefully than the original, so don't be shy — but let the vocal stay readable."
+        },
+        {
+          "title": "4. Preview, then export",
+          "body": "Play the mix back before committing, and let it run all the way to the end. When it sounds right, export: you get a single WAV file as a free download, with no account needed."
+        }
+      ]
+    },
+    {
+      "id": "speed-and-pitch",
+      "title": "How to pick a speed that fits the song",
+      "body": "Lowering the playback speed also lowers the pitch: the two move together, and that deepened vocal is a big part of the slowed-and-reverb sound. It also means speed is the decision you should make first and carefully — every other setting sits on top of it.\n\nA good habit: pick a song you know well, slow it in small steps, and listen for the moment the vocal stops sounding like the same performance. That moment is usually past the point you want. Commit to a speed only after a verse and a chorus have both played through at that pace; a setting that sounds good on the intro often feels too slow once the full arrangement arrives."
+    },
+    {
+      "id": "reverb-tail",
+      "title": "Why the reverb tail matters",
+      "body": "Reverb keeps ringing after the song stops. That tail is part of your mix — it carries the last chord into silence — and it extends past the moment the music ends.\n\nSo when you preview, don't stop at the final note. Play the full ending and give the tail its room before you export, so the file doesn't cut the reverb off mid-ring. What you hear in the preview is what the export contains, because the preview and the export come from the same source."
+    },
+    {
+      "id": "browser-processing",
+      "title": "Where your audio goes: nowhere",
+      "body": "Everything runs as browser processing on your own device. The file is never uploaded to a server, which is why there is no account and nothing to sign in to.\n\nThe result is a free single-file WAV download. If you find yourself making the same mix for many files a week, the [pricing page](/pricing/) covers Pro's batch exports and saved presets — but for one song, the free tool is the whole job."
+    },
+    {
+      "id": "presets",
+      "title": "Presets: a starting point, not a finish line",
+      "body": "A preset gets you close fast: it loads a speed and reverb amount that works for the classic slowed-and-reverb sound. Treat it as a first draft. Songs differ in tempo and vocal placement, so fine-tune the speed and reverb amount by ear from there — usually one small nudge in each direction is all a preset needs."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I drop the exported file straight into a video editor?",
+      "answer": "Yes. The WAV export is a standard audio file, so it imports into any video editor the same way as any other audio track on your device."
+    }
+  ]
+}

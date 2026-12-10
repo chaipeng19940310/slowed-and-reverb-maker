@@ -427,6 +427,7 @@ img, svg { max-width: 100%; }
 .batch-wrap { margin-top: 30px; }
 .batch-heading { font-size: 22px; margin: 0 0 12px; }
 .hero-guide-link { margin: 0 0 14px; color: var(--muted); max-width: 56ch; }
+.hero-ctas { margin: 22px 0 0; display: flex; gap: 12px; flex-wrap: wrap; }
 .section-table { margin: 24px 0 0; max-width: 760px; }
 .section-table figcaption { font-weight: 600; margin-bottom: 8px; }
 .section-table .table-scroll { max-width: none; }

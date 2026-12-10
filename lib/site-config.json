@@ -156,6 +156,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/make-a-song-slowed-and-reverb/",
+      "contentKey": "make-a-song-slowed-and-reverb",
+      "role": "guide",
+      "title": "How to Make a Song Slowed and Reverb (Free Guide)",
+      "description": "A four-step guide to make a song slowed and reverb in your browser: set playback speed, dial in reverb amount, preview, and export a free WAV download.",
+      "index": true,
+      "navLabel": "How to make slowed and reverb",
+      "lastModified": "2026-12-10",
+      "canonical": "/make-a-song-slowed-and-reverb/"
     }
   ],
   "nav": [
@@ -166,6 +177,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "How to make slowed and reverb",
+      "href": "/make-a-song-slowed-and-reverb/"
     }
   ],
   "navGroups": [],
@@ -762,6 +777,10 @@
         {
           "label": "Make a mix",
           "href": "/"
+        },
+        {
+          "label": "How to make slowed and reverb",
+          "href": "/make-a-song-slowed-and-reverb/"
         },
         {
           "label": "Pricing",

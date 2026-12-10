@@ -206,7 +206,11 @@ export default function PricingPage({
             <a className="body-link" href="/#tool">
               Open the free maker
             </a>{" "}
-            and export a slowed + reverb WAV right now.
+            and export a slowed + reverb WAV right now. New to the effect? The{" "}
+            <a className="body-link" href="/make-a-song-slowed-and-reverb/">
+              slowed and reverb guide
+            </a>{" "}
+            walks the four steps first.
           </p>
         </section>
       </main>
