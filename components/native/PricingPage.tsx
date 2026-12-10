@@ -5,6 +5,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { AccountArea } from "../AccountArea";
 import { Rich } from "./rich";
 import { EventOnMount } from "../site/EventOnMount";
+import { CheckoutLink } from "../CheckoutLink";
 
 const FREE_FEATURES = [
   "Full maker: speed, reverb and presets",
@@ -119,14 +120,16 @@ export default function PricingPage({
               highlighted
               specs
             >
-              <a
+              <CheckoutLink
                 className="btn btn-primary plan-btn"
                 href="/api/pay/checkout?plan=pro"
+                via="pricing"
+                tier="pro"
                 data-shipsite-checkout="pro"
                 data-product="pro"
               >
                 Get Pro for $4.99 a month
-              </a>
+              </CheckoutLink>
             </PlanCard>
             <PlanCard
               name="Pro yearly"
@@ -137,14 +140,16 @@ export default function PricingPage({
               features={YEARLY_FEATURES}
               specs
             >
-              <a
+              <CheckoutLink
                 className="btn plan-btn"
                 href="/api/pay/checkout?plan=pro-year"
+                via="pricing"
+                tier="pro-year"
                 data-shipsite-checkout="pro-year"
                 data-product="pro-year"
               >
                 Get Pro yearly for $49.90 ($4.16 a month)
-              </a>
+              </CheckoutLink>
             </PlanCard>
           </div>
           <p className="plan-terms">
