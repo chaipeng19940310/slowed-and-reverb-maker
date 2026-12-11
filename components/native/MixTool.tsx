@@ -28,10 +28,11 @@ const MIN_SPEED = 0.5;
 const MAX_SPEED = 1.5;
 const TAIL_SECONDS = 2.6;
 
-// The export-moment offer, verbatim from the pricing contract's entry offer
+// The result-moment offer, verbatim from the pricing contract's entry offer
 // (components/Paywall.tsx paints it; the plan comparison lives on /pricing/).
-// The plan puts the paywall at export (conversion_design.paywall.moment), so
-// the card is reported and tracked with moment "export" / where "download".
+// The card sits directly under a finished mix, where the visitor has just heard
+// the value (owner request orq_r1axaxy62p), so it is reported and tracked with
+// moment "result" / where "result" and carries the entry price only.
 const RESULT_OFFER = {
   id: "pro",
   tierId: "pro",
@@ -522,7 +523,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
   useEffect(() => {
     if (ready && !paywallShownRef.current) {
       paywallShownRef.current = true;
-      track("paywall_shown", { moment: "export", where: "download", offer_id: "pro", shown_at: new Date().toISOString(), elapsed_ms: Math.round(performance.now()) });
+      track("paywall_shown", { moment: "result", where: "result", offer_id: "pro", shown_at: new Date().toISOString(), elapsed_ms: Math.round(performance.now()) });
     }
   }, [ready]);
 
@@ -809,11 +810,11 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
             // Funnel: the checkout CTA was pressed; the link still navigates.
             const target = e.target as HTMLElement | null;
             if (target?.closest("[data-shipsite-cta]")) {
-              track("cta_click", { moment: "export", offer_id: "pro" });
+              track("cta_click", { moment: "result", offer_id: "pro" });
             }
           }}
         >
-          <OfferCard moment="export" offer={RESULT_OFFER} title={RESULT_TITLE} bullets={RESULT_BULLETS} />
+          <OfferCard moment="result" offer={RESULT_OFFER} title={RESULT_TITLE} bullets={RESULT_BULLETS} />
         </div>
       )}
     </div>

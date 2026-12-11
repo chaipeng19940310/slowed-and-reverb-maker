@@ -118,8 +118,14 @@ export async function handleApi(request, env, url) {
           if (accept.includes("text/html") && request.headers.get("X-Requested-With") !== "fetch") return redirect(`/?auth=rate_limited${returnTail(url.searchParams.get("returnTo"))}`, new Headers(), 302);
           return error("rate_limited", 429, "Too many sign-in attempts. Try again later.");
         }
-        state = random(); browser = random();
-        const storeState = async () => env.DB.prepare("INSERT INTO oauth_states (state_hash,browser_hash,next_path,expires_at) VALUES (?,?,?,?)").bind(await hash(state), await hash(browser), localNext(url.searchParams.get("returnTo")), now() + 3600).run();
+        // The checkout the buyer pressed (the returnTo) travels inside the state
+        // parameter as well as in the stored row: Google hands the state back even
+        // when it refuses the sign-in, so the failure notice and its retry link can
+        // still return the buyer to the checkout they pressed (orq_r1c19cq23g).
+        // The random prefix stays the unguessable proof.
+        const wantReturn = localNext(url.searchParams.get("returnTo"));
+        state = `${random()}.${encodeURIComponent(wantReturn)}`; browser = random();
+        const storeState = async () => env.DB.prepare("INSERT INTO oauth_states (state_hash,browser_hash,next_path,expires_at) VALUES (?,?,?,?)").bind(await hash(state), await hash(browser), wantReturn, now() + 3600).run();
         try { await storeState(); } catch (retry) { await storeState(); }
       } catch (dbError) {
         console.error("auth_start_db", String(dbError));
@@ -128,16 +134,42 @@ export async function handleApi(request, env, url) {
       // The state and its cookie live an hour: a visitor who sits on Google's
       // account chooser past 15 minutes must not come home to state_failed.
       const headers = new Headers(); headers.append("Set-Cookie", cookie("sarm_browser", browser, 3600, secure(request))); headers.append("Set-Cookie", `${cookie("shipsite_browser_hint", "1", 3600, secure(request))}; HttpOnly=false`.replace("HttpOnly; ", "").replace("; HttpOnly=false", ""));
+      // orq_r1c19cq23g: the sign-in press itself is recorded with the checkout it
+      // carries, so a drop between "Sign in" and the payment page is a number in
+      // the funnel instead of a guess.
+      const signInTarget = localNext(url.searchParams.get("returnTo"));
+      try { await recordEvent(env, "signin_requested", { where: signInTarget.startsWith("/api/pay/checkout") ? "checkout" : signInTarget.startsWith("/api/pay/portal") ? "portal" : "site" }); } catch (signInError) { console.error("signin_requested_event", String(signInError)); }
       const params = new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: `${url.origin}/api/auth/google/callback`, response_type: "code", scope: "openid email profile", state, prompt: "select_account" }); return redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params}`, headers, 302);
     }
     if (path === "/api/auth/google/callback" && request.method === "GET") {
-      if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return redirect("/?auth=google_not_connected");
       const state = url.searchParams.get("state"), code = url.searchParams.get("code"), browser = cookies(request).sarm_browser;
+      // The destination rides inside the state (everything after the first dot,
+      // see the start route): Google returns it even when the sign-in fails, so no
+      // failure branch below drops the buyer's checkout — the page's message and
+      // its retry link lead straight back to it (orq_r1c19cq23g).
+      const carried = (() => {
+        const dot = String(state || "").indexOf(".");
+        if (dot < 1) return null;
+        try {
+          const next = localNext(decodeURIComponent(String(state).slice(dot + 1)));
+          return next === "/" ? null : next;
+        } catch {
+          return null;
+        }
+      })();
+      const failureTail = returnTail(carried);
+      // orq_r1c19cq23g: every failed sign-in is recorded with its own reason, so
+      // Google's refusal (its error page or a redirect_uri_mismatch), a visitor's
+      // cancel and a lost state are told apart in the data instead of all reading
+      // as "no response". The page's message and its retry link still carry the
+      // checkout the buyer pressed.
+      const signInFailed = async (reason) => { try { await recordEvent(env, "signin_failed", { reason }); } catch (signInError) { console.error("signin_failed_event", String(signInError)); } };
+      if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) { await signInFailed("not_connected"); return redirect(`/?auth=google_not_connected${failureTail}`); }
       // Google answers a denied consent screen with an error parameter and no
       // code: that is the visitor's own choice, not a failed verification, so
       // it must not read as "Sign-in could not be verified".
-      if (url.searchParams.get("error")) return redirect("/?auth=cancelled");
-      if (!state || !code) return redirect("/?auth=state_failed");
+      if (url.searchParams.get("error")) { await signInFailed("google_error"); return redirect(`/?auth=cancelled${failureTail}`); }
+      if (!state || !code) { await signInFailed("missing_code"); return redirect(`/?auth=state_failed${failureTail}`); }
       const stateHash = await hash(state);
       // orq_r1vk29zz7h: the random state is the unguessable proof on its own
       // (32 random bytes, single use, short-lived), so the sarm_browser cookie
@@ -153,17 +185,25 @@ export async function handleApi(request, env, url) {
       if (!saved && browser) console.error("auth_state_browser_mismatch");
       const match = saved || await env.DB.prepare("SELECT * FROM oauth_states WHERE state_hash=? AND consumed_at IS NULL AND expires_at>?").bind(stateHash, now()).first();
       const headers = new Headers(); headers.append("Set-Cookie", clearCookie("sarm_browser", secure(request)));
-      if (!match) return redirect(`/?auth=state_failed${returnTail(match?.next_path)}`, headers);
+      // match is null on this branch, so its next_path was always dropped here:
+      // the carried destination is the only copy left.
+      if (!match) { await signInFailed("state_unknown"); return redirect(`/?auth=state_failed${failureTail}`, headers); }
+      // The stored row is the destination the sign-in started with; the state's
+      // own copy covers a row cleaned up mid-flight.
+      const nextTail = returnTail(match.next_path && match.next_path !== "/" ? match.next_path : carried);
       await env.DB.prepare("UPDATE oauth_states SET consumed_at=? WHERE state_hash=? AND consumed_at IS NULL").bind(now(), stateHash).run();
       // Every throw in the exchange below (Google's token endpoint, the id
       // token verification, the user upsert, the session insert) goes home as
       // ?auth=google_failed, where the page shows the message and the retry
       // link — never a raw JSON 500 in the middle of a sign-in navigation.
       try {
-      const body = new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: `${url.origin}/api/auth/google/callback`, grant_type: "authorization_code" }); const tokenResponse = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body }); if (!tokenResponse.ok) return redirect(`/?auth=google_failed${returnTail(match?.next_path)}`, headers);
-      const tokens = await tokenResponse.json(); const claims = await verifyGoogle(tokens.id_token, env); const email = String(claims.email || "").toLowerCase(); if (!email || !claims.sub) return redirect(`/?auth=google_failed${returnTail(match?.next_path)}`, headers);
+      const body = new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: `${url.origin}/api/auth/google/callback`, grant_type: "authorization_code" }); const tokenResponse = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body }); if (!tokenResponse.ok) { await signInFailed("token_exchange"); return redirect(`/?auth=google_failed${nextTail}`, headers); }
+      const tokens = await tokenResponse.json(); const claims = await verifyGoogle(tokens.id_token, env); const email = String(claims.email || "").toLowerCase(); if (!email || !claims.sub) { await signInFailed("no_email"); return redirect(`/?auth=google_failed${nextTail}`, headers); }
       const existing = await env.DB.prepare("SELECT id FROM users WHERE google_sub=?").bind(claims.sub).first(); const userId = existing?.id || crypto.randomUUID(); await env.DB.prepare("INSERT INTO users (id,google_sub,email,name,picture,created_at,updated_at) VALUES (?,?,?,?,?,?,?) ON CONFLICT(google_sub) DO UPDATE SET email=excluded.email,name=excluded.name,picture=excluded.picture,updated_at=excluded.updated_at").bind(userId, claims.sub, email, claims.name || null, claims.picture || null, now(), now()).run();
-      const session = random(); await env.DB.prepare("INSERT INTO login_sessions (id,token_hash,user_id,expires_at,created_at) VALUES (?,?,?,?,?)").bind(crypto.randomUUID(), await hash(session), userId, now() + 2592000, now()).run(); headers.append("Set-Cookie", cookie("sarm_session", session, 2592000, secure(request))); headers.append("Set-Cookie", `shipsite_session_hint=1; Path=/; Max-Age=2592000; SameSite=Lax${secure(request) ? "; Secure" : ""}`); return redirect(localNext(match.next_path), headers); } catch (callbackError) { console.error("auth_callback", String(callbackError)); return redirect(`/?auth=google_failed${returnTail(match?.next_path)}`, headers); }
+      const session = random(); await env.DB.prepare("INSERT INTO login_sessions (id,token_hash,user_id,expires_at,created_at) VALUES (?,?,?,?,?)").bind(crypto.randomUUID(), await hash(session), userId, now() + 2592000, now()).run(); headers.append("Set-Cookie", cookie("sarm_session", session, 2592000, secure(request))); headers.append("Set-Cookie", `shipsite_session_hint=1; Path=/; Max-Age=2592000; SameSite=Lax${secure(request) ? "; Secure" : ""}`); // orq_r1c19cq23g: the signed-in buyer lands on the checkout they pressed
+// (the stored destination, or the one Google carried in the state), never on
+// the home page — one press before the payment page, not a third.
+      return redirect(localNext(match.next_path || carried || "/"), headers); } catch (callbackError) { console.error("auth_callback", String(callbackError)); await signInFailed("callback_error"); return redirect(`/?auth=google_failed${nextTail}`, headers); }
     }
     if (path === "/api/auth/me" && request.method === "GET") { const user = await currentUser(request, env); if (!user) return error("unauthorized", 401, "Sign in to view your account."); return json({ signedIn: true, user: { id: user.id, email: user.email, name: user.name, picture: user.picture }, plan: user.plan, subscription: user.subscription }); }
     if (path === "/api/auth/logout" && request.method === "POST") { if (!sameOrigin(request, url)) return error("forbidden", 403, "Sign out from this site."); const token = cookies(request).sarm_session; if (token) await env.DB.prepare("DELETE FROM login_sessions WHERE token_hash=?").bind(await hash(token)).run(); const headers = new Headers(); headers.append("Set-Cookie", clearCookie("sarm_session", secure(request))); headers.append("Set-Cookie", "shipsite_session_hint=; Path=/; Max-Age=0; SameSite=Lax"); if ((request.headers.get("Accept") || "").includes("text/html") && request.headers.get("X-Requested-With") !== "fetch") return redirect("/", headers); return new Response(JSON.stringify({ ok: true }), { headers }); }
@@ -196,8 +236,11 @@ export async function handleApi(request, env, url) {
       // signed-out buyer is sent to sign in carrying this same checkout as the
       // return address, so the purchase continues without a second press.
       const tier = url.searchParams.get("tier") || url.searchParams.get("plan"); if (!PRICES[tier]) return redirect("/pricing/?checkout=invalid_tier");
-      const user = await currentUser(request, env); if (!user) return redirect(`/?auth=required&returnTo=${encodeURIComponent(`/api/pay/checkout?plan=${tier}`)}`);
-      if (!stripeKey(env) || !env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return redirect("/pricing/?checkout=unavailable");
+      // orq_r1c19cq23g: a checkout that stops before the payment page is recorded
+      // with its reason (signed out, provider not configured), so "opened" and
+      // "blocked" are both visible in the funnel.
+      const user = await currentUser(request, env); if (!user) { try { await recordEvent(env, "checkout_error", { reason: "sign_in_required", tier }); } catch (checkoutError) { console.error("checkout_error_event", String(checkoutError)); } return redirect(`/?auth=required&returnTo=${encodeURIComponent(`/api/pay/checkout?plan=${tier}`)}`); }
+      if (!stripeKey(env) || !env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) { try { await recordEvent(env, "checkout_error", { reason: "not_configured", tier }); } catch (checkoutError) { console.error("checkout_error_event", String(checkoutError)); } return redirect("/pricing/?checkout=unavailable"); }
       if (user.subscription) return redirect(`/api/pay/portal?tier=${tier}`); const price = priceFor(env, tier); if (!price) return error("price_not_configured", 503, "This price is not configured."); if (!sameOrigin(request, url)) return error("forbidden", 403, "Start checkout from this site."); const cycle = tier === "pro-year" ? "yearly" : "monthly"; const via = url.searchParams.get("via") || "pricing"; await recordEvent(env, "upgrade_click", { via }); await recordEvent(env, "checkout_started", { via, cycle });
       const pending = await env.DB.prepare("SELECT * FROM orders WHERE account_id=? AND status='pending' AND created_at>? ORDER BY created_at DESC").bind(user.id, now() - 1800).first(); if (pending) return redirect(pending.checkout_url); const idem = `order-${crypto.randomUUID()}`; const params = new URLSearchParams({ mode: "subscription", "line_items[0][price]": price, "line_items[0][quantity]": "1", success_url: `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${url.origin}/pricing/?checkout=cancelled`, client_reference_id: user.id, customer_email: user.email, "metadata[account_id]": user.id, "metadata[tier]": tier, "subscription_data[metadata][account_id]": user.id, "subscription_data[metadata][tier]": tier }); const session = await stripe(env, "/v1/checkout/sessions", { method: "POST", body: params }, idem); await env.DB.prepare("INSERT INTO orders (id,provider,mode,idempotency_key,account_id,provider_order_id,tier,amount_usd,status,checkout_url,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)").bind(crypto.randomUUID(), "stripe", env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test", idem, user.id, session.id, tier, PRICES[tier].amount / 100, "pending", session.url, now(), now()).run(); return redirect(session.url);
     }
