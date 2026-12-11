@@ -22,7 +22,7 @@
         },
         {
           "title": "2. Set the speed",
-          "body": "Lower the speed until the pace feels right. Start with a small change, then use the pitch options explained below to decide how you want the vocal to sound."
+          "body": "Adjust Speed, then choose whether to turn on Pitch follows speed. On gives you a lower vocal as you slow down; off keeps the original pitch."
         },
         {
           "title": "3. Add the reverb",
@@ -74,7 +74,7 @@
         },
         {
           "title": "3. Set the speed, then the reverb",
-          "body": "The same two controls as on desktop: speed first, because it sets the pitch, then the reverb amount. Listen with headphones past the last note before you decide."
+          "body": "Set the speed, then the reverb amount. Turn on Pitch follows speed if you want a lower vocal, or leave it off to keep the original pitch. Listen with headphones past the last note before you decide."
         },
         {
           "title": "4. Export and find it in Files",
@@ -93,7 +93,7 @@
         },
         {
           "title": "2. Slow it with Change Speed and Pitch",
-          "body": "Effect › Pitch and Tempo › Change Speed and Pitch. Use this rather than Change Tempo — Change Tempo holds the pitch where it was, and you want the vocal to drop with the speed. The [Change Speed and Pitch page](https://manual.audacityteam.org/man/change_speed.html) in the manual sets the multiplier against the percent change."
+          "body": "Effect › Pitch and Tempo › Change Speed and Pitch. Choose this for a vocal that drops with the speed, or choose Change Tempo to slow the track while keeping the original pitch. The [Change Speed and Pitch page](https://manual.audacityteam.org/man/change_speed.html) in the manual sets the multiplier against the percent change."
         },
         {
           "title": "3. Add the reverb",
@@ -116,7 +116,7 @@
         },
         {
           "title": "2. Set the stretch mode to Resample",
-          "body": "The Time stretching section of the audio clip's Channel Settings holds a mode list beside Time and Pitch knobs. Resample ties pitch to speed, which is the slowed-and-reverb relationship you want; the modes that hold the pitch leave the vocal untouched."
+          "body": "The Time stretching section of the audio clip's Channel Settings holds a mode list beside Time and Pitch knobs. Choose Resample for a vocal that drops with the speed, or use a pitch-preserving stretch mode to keep the original vocal pitch."
         },
         {
           "title": "3. Send it to a reverb on the mixer",
@@ -183,5 +183,6 @@
       "question": "Can I drop the exported file straight into a video editor?",
       "answer": "Yes. The WAV export is a standard audio file, so it imports into CapCut or any other video editor the same way as any other audio track on your device."
     }
-  ]
+  ],
+  "updated": "2026-12-12"
 }
