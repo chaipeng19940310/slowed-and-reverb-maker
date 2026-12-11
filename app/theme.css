@@ -9,6 +9,7 @@
   --muted: #5f5559;
   --accent: #c22945;
   --accent-strong: #a81f3a;
+  --accent-tint: #fbedf0;
   --line: rgba(31, 20, 24, 0.14);
   --line-strong: rgba(31, 20, 24, 0.34);
   --radius: 14px;
@@ -273,8 +274,9 @@ img, svg { max-width: 100%; }
   padding: 10px 14px;
   border-bottom: 1px solid var(--line);
 }
-.data-table th { color: var(--muted); font-size: 14.5px; }
+.data-table th { color: var(--muted); font-size: 14.5px; white-space: nowrap; }
 .table-note { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.page-updated { color: var(--muted); font-size: 14px; margin-top: 10px; }
 
 .faq-list { max-width: 760px; display: grid; gap: 10px; margin-top: 18px; }
 .faq-item { border-radius: var(--radius-sm); background: var(--bg-step); }
@@ -495,7 +497,7 @@ img, svg { max-width: 100%; }
 .preset-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip-name { display: block; }
 .preset-params { display: block; font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.chip-on .preset-params { color: #fff6f7; }
+.chip-on .preset-params { color: var(--accent); }
 .pitch-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; }
 .pitch-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; cursor: pointer; }
 .pitch-toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
@@ -522,9 +524,9 @@ img, svg { max-width: 100%; }
 }
 .chip:hover { border-color: var(--accent); }
 .chip-on {
-  background: var(--accent);
+  background: var(--accent-tint);
   border-color: var(--accent);
-  color: #fff6f7;
+  color: var(--accent);
   font-weight: 600;
 }
 

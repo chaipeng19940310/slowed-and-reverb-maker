@@ -15,6 +15,7 @@ _(none yet)_
 - 2026-12-10 · Never leave a render failure with no inline reason and no retry: MixTool keeps data-shipsite-retry on both the single-mix and batch error blocks (retry render when a buffer/files exist, else reopen the picker). — why: orq_r1b7ajn51p: 47.6% of runs ended with no result; a visitor with no result never pays. (from run_68ba6dfb-13d)
 
 ## Product decisions
+- 2026-12-11 · On /, the tool sits directly under the h1 and the hero lede + guide link follow it; the selected preset chip is a tinted outline (--accent-tint #fbedf0 with accent text), never an accent fill, so the only solid action in — why: P2/P4 and the owner's interaction ask (orq_rmzl9og1wy): the tool must dominate the first screen, and two accent-filled buttons at 390px read as two primaries. (from run_6e935c0f-79b)
 - 2026-12-10 · Refund and cancellation are stated in exactly two places: content/pricing.json plans body ("7-day money-back guarantee: if you have not used Pro, request a full refund within 7 days of purchase… cancellation runs to the  — why: Owner requests orq_rrwkmet3ql and orq_r1br9r131u: no refund promise beyond the owner's conditional, and every paid control leads with the entry price — repeating these facts elsewhere triggers the repetition findings. (from run_68ba6dfb-13d)
 - 2026-12-06 · 最终试听和 WAV 编码使用同一个含完整卷积尾音的缓冲，波形分别标记干声和尾音终点。 — why: 剪辑者需要知道镜头应留到哪里，仅核对文件比干声长不能证明尾段有声。 (from run_15bfa6b1-621-design)
 
