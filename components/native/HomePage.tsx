@@ -102,31 +102,15 @@ export default function HomePage({
           <div className="hero-inner">
             <h1>{content.h1}</h1>
             <SingleMixTool t={t} onFileLoaded={() => setFileLoaded(true)} />
-            <Rich text={content.heroText} className="lede" />
-            <p className="format-hint" data-shipsite-live-hint>{t.adjustHint}</p>
-            <p className="format-hint">{t.pitchHint}</p>
-            <p className="hero-guide-link">
-              Making your first mix? Follow the{" "}
-              <a href="#how-it-works" className="body-link">
-                four-step guide
-              </a>{" "}
-              below — or drop a file straight in.
-            </p>
             {fileLoaded ? (
               <div className="batch-wrap" data-batch-section>
                 <h2 className="batch-heading">{t.batchChoose}</h2>
                 <BatchMixTool t={t} />
               </div>
             ) : null}
+            <Rich text={content.heroText} className="lede" />
           </div>
         </section>
-        <div id="examples-credit" className="example-credit">
-          Example track: &ldquo;Come Up For Air&rdquo; by SackJo22,{" "}
-          <a href="https://ccmixter.org/files/SackJo22/30285" target="_blank" rel="noreferrer">
-            ccMixter
-          </a>
-          , CC BY 3.0.
-        </div>
         {content.sections.map((section) =>
           section.id === "faq" ? (
             <section key={section.id} id={faqSection?.id} className="section">
@@ -143,6 +127,17 @@ export default function HomePage({
                 </div>
               </div>
             </section>
+          ) : section.id === "examples" ? (
+            <div key={section.id}>
+              <Section section={section} />
+              <div id="examples-credit" className="example-credit">
+                Example track: &ldquo;Come Up For Air&rdquo; by SackJo22,{" "}
+                <a href="https://ccmixter.org/files/SackJo22/30285" target="_blank" rel="noreferrer">
+                  ccMixter
+                </a>
+                , CC BY 3.0.
+              </div>
+            </div>
           ) : (
             <Section key={section.id} section={section} />
           ),

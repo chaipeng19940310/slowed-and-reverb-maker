@@ -24,6 +24,7 @@ export default function GuidePage({
         <header className="doc-hero">
           <h1>{content.h1}</h1>
           <Rich text={content.heroText} className="lede" />
+          {content.updated ? <p className="format-hint">Last updated <time dateTime={content.updated}>{content.updated}</time></p> : null}
           <p className="hero-ctas">
             {content.ctas.map((cta) => (
               <a
