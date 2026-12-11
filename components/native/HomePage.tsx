@@ -8,6 +8,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { SingleMixTool, BatchMixTool } from "./MixTool";
 import { Rich } from "./rich";
 import AuthReturnHandler from "../AuthReturnHandler";
+import CheckoutRecovery from "../CheckoutRecovery";
 
 /** Render one approved copy section, in the array's order. */
 function Section({ section }: { section: PageContent["sections"][number] }) {
@@ -96,6 +97,7 @@ export default function HomePage({
       <SiteHeader config={config} />
       <main id="main">
         <AuthReturnHandler />
+        <CheckoutRecovery />
         <section className="hero" id="tool">
           <div className="hero-inner">
             <h1>{content.h1}</h1>
