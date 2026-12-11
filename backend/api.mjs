@@ -269,7 +269,7 @@ export async function handleApi(request, env, url) {
       // site-outcome:checkout-sign-in-return: the tier is checked first, and a
       // signed-out buyer is sent to sign in carrying this same checkout as the
       // return address, so the purchase continues without a second press.
-      const tier = url.searchParams.get("tier") || url.searchParams.get("plan"); if (!PRICES[tier]) return redirect("/pricing/?checkout=invalid_tier");
+      const tier = url.searchParams.get("tier") || url.searchParams.get("plan"); if (!PRICES[tier]) return redirect("/pricing/?checkout=invalid_tier"); try { await recordEvent(env, "checkout", { plan: tier, via: url.searchParams.get("via") || "pricing" }); } catch (checkoutEventError) { console.error("checkout_event", String(checkoutEventError)); }
       // orq_r1c19cq23g: a checkout that stops before the payment page is recorded
       // with its reason (signed out, provider not configured), so "opened" and
       // "blocked" are both visible in the funnel.
@@ -326,7 +326,7 @@ export async function handleApi(request, env, url) {
     if (path === "/api/_site/events" && request.method === "POST") {
       // Per visitor: QA's visit header when it sends one, the visitor's IP otherwise.
       const visit = request.headers.get("x-shipsite-qa-visit");
-      if (!await rateLimit(env, request, `events${visit ? `:${visit}` : ""}`, 240, 3600)) return error("rate_limited", 429, "Too many events from this visitor. Try again later.");
+      if (!await rateLimit(env, request, `events${visit ? `:${visit}` : ""}`, 2000, 3600)) return error("rate_limited", 429, "Too many events from this visitor. Try again later.");
       let body; try { body = await request.json(); } catch { return error("invalid_input", 400, "Send the event as JSON."); }
       const name = String(body.name || "");
       if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return error("invalid_name", 400, "Unknown event name.");
@@ -341,7 +341,7 @@ export async function handleApi(request, env, url) {
       if (Math.random() < 0.01) await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(new Date(Date.now() - 90 * 86400000).toISOString()).run();
       return json({ ok: true });
     }
-    if (path === "/api/_site/contact" && request.method === "POST") { if (!sameOrigin(request, url)) return error("forbidden", 403, "Send this form from the contact page."); if (!await rateLimit(env, request, "contact", 5, 3600)) return error("rate_limited", 429, "Too many messages. Please try again later."); const contentType = request.headers.get("Content-Type") || ""; let body; if (contentType.includes("application/json")) body = await request.json(); else body = Object.fromEntries((await request.formData()).entries()); const email = String(body.email || "").trim(); const message = String(body.message || "").trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || message.length < 1 || message.length > 6000) return error("invalid_input", 400, "Enter a valid email and a message up to 6000 characters."); const id = crypto.randomUUID(), createdAt = new Date().toISOString(); await env.DB.prepare("INSERT INTO shipsite_contact_messages (id,email,message,created_at) VALUES (?,?,?,?)").bind(id, email, message, createdAt).run(); return json({ ok: true, id, createdAt }); }
+    if (path === "/api/_site/contact" && request.method === "POST") { if (!sameOrigin(request, url)) return error("forbidden", 403, "Send this form from the contact page."); if (!await rateLimit(env, request, "contact", 20, 3600)) return error("rate_limited", 429, "Too many messages. Please try again later."); const contentType = request.headers.get("Content-Type") || ""; let body; if (contentType.includes("application/json")) body = await request.json(); else body = Object.fromEntries((await request.formData()).entries()); const name = String(body.name || "").trim().slice(0, 120); const email = String(body.email || "").trim(); const message = String(body.message || "").trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || message.length < 1 || message.length > 6000) return error("invalid_input", 400, "Enter a valid email and a message up to 6000 characters."); const id = crypto.randomUUID(), createdAt = new Date().toISOString(); const msgId = `msg_${hex16()}`; const msgPayload = JSON.stringify({ name, email, message }); let formPath = "/contact/"; try { const ref = new URL(request.headers.get("Referer") || "", url.origin); if (ref.origin === url.origin && ref.pathname.startsWith("/")) formPath = ref.pathname.slice(0, 200); } catch { /* no usable referer */ } await env.DB.prepare("INSERT INTO shipsite_contact_messages (id,email,message,path,payload,created_at) VALUES (?,?,?,?,?,?)").bind(msgId, email, message, formPath, msgPayload, now()).run(); return json({ ok: true, id, createdAt }); }
     if (path.startsWith("/api/pay/")) return error("not_connected", 503, "This billing route is not available."); return error("not_found", 404, "That API route does not exist.");
   } catch (e) { console.error("api_error", path, String(e)); return error("request_failed", 500, "The request could not be completed. Please try again."); }
 }

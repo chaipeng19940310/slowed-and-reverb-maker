@@ -53,7 +53,7 @@ export function ProseSections({ sections }: { sections: readonly CopySection[] }
           {section.items?.length ? (
             <ul className="doc-points">
               {section.items.map((item) => (
-                <li key={item.title}>
+                <li key={item.title} id={item.id}>
                   <h3>{item.title}</h3>
                   <Rich text={item.body} />
                 </li>

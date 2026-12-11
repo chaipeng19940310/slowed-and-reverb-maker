@@ -80,6 +80,16 @@ export default function PricingPage({
   const faqSection = content.sections.find((s) => s.id === "faq");
   const trust = content.sections.find((s) => s.id === "trust");
   const table = comparison?.table;
+  // strategy commits show_last_updated: the date the copy was last revised is
+  // shown to the visitor, matching the page's dateModified.
+  const updatedLabel = content.updated
+    ? new Intl.DateTimeFormat("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      }).format(new Date(`${content.updated}T00:00:00Z`))
+    : null;
   // The pricing moment (owner-accounts.md "Events"): the visitor sees the
   // plans with their prices, so price_view fires when this page mounts.
   return (
@@ -94,6 +104,12 @@ export default function PricingPage({
         <header className="doc-hero">
           <h1>{content.h1}</h1>
           <Rich text={content.heroText} className="lede section-body" />
+          {updatedLabel ? (
+            <p className="doc-updated">
+              Last updated{" "}
+              <time dateTime={content.updated}>{updatedLabel}</time>
+            </p>
+          ) : null}
         </header>
 
         <section id="plans" className="section" aria-labelledby="plans-title">

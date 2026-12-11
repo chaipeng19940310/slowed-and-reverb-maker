@@ -49,7 +49,7 @@
           "body": "An intro can take far more reverb than a verse can. If a full line of the vocal blurs into the space behind it, the amount is past the point you want — take it down a step."
         },
         {
-          "title": "Play past the last note",
+          "id": "reverb-tail", "title": "Play past the last note",
           "body": "The reverb tail is rendered into the file rather than faded off at the final note, so the preview and the export hold the same ring. Audition the whole ending before you commit: an early stop hides exactly the part that gets cut off."
         },
         {
