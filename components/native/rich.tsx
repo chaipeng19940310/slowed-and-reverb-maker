@@ -3,30 +3,42 @@ import type { PageContent } from "../../lib/content";
 
 export type CopySection = PageContent["sections"][number];
 
-/** Links inside approved body copy render as real anchors. */
+/**
+ * Links inside approved body copy render as real anchors, and a blank line in
+ * the copy is a paragraph break: the copy writes "\n\n" between paragraphs, so
+ * those chunks render as separate <p> elements instead of collapsing into one
+ * wall of text.
+ */
 export function Rich({ text, className }: { text: string; className?: string }) {
-  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  const cls = className ?? "section-body";
   return (
-    <p className={className ?? "section-body"}>
-      {parts.map((part, i) => {
-        const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        if (match) {
-          const href = match[2];
-          const external = /^https?:/.test(href);
-          return (
-            <a
-              key={i}
-              href={href}
-              className="body-link"
-              {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-            >
-              {match[1]}
-            </a>
-          );
-        }
-        return <span key={i}>{part}</span>;
+    <>
+      {text.split(/\n{2,}/).map((paragraph, p) => {
+        const parts = paragraph.split(/(\[[^\]]+\]\([^)]+\))/g);
+        return (
+          <p key={p} className={cls}>
+            {parts.map((part, i) => {
+              const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+              if (match) {
+                const href = match[2];
+                const external = /^https?:/.test(href);
+                return (
+                  <a
+                    key={i}
+                    href={href}
+                    className="body-link"
+                    {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+                  >
+                    {match[1]}
+                  </a>
+                );
+              }
+              return <span key={i}>{part}</span>;
+            })}
+          </p>
+        );
       })}
-    </p>
+    </>
   );
 }
 

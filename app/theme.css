@@ -213,6 +213,7 @@ img, svg { max-width: 100%; }
 .doc-body ul, .doc-body ol { max-width: 56ch; padding-left: 22px; }
 .doc-points li + li { margin-top: 0.45em; }
 .doc-body li { margin: 8px 0; }
+.doc-body .section-body + .section-body { margin-top: 1em; }
 
 .plan-grid {
   display: grid;
