@@ -22,7 +22,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "The maker runs free in your browser today: no account, no audio tag. Pro adds batch exports and saved presets; subscribe to monthly or yearly billing below.\n\n7-day money-back guarantee: if you have not used Pro, request a full refund within 7 days of purchase. Cancel any time via the billing portal; cancellation runs to the end of the current billing period.",
+      "body": "The maker runs free in your browser today: no account, no audio tag. Pro adds batch exports and saved presets; subscribe to monthly or yearly billing below.",
       "items": [
         {
           "title": "Free",
@@ -122,7 +122,7 @@
     },
     {
       "question": "How do I stop future charges?",
-      "answer": "Cancel yourself any time in the [billing portal](/api/pay/portal). If you need more help, use the [billing contact form](/contact/)."
+      "answer": "See the [plan terms](#plan-terms) above for how to cancel. If you need more help, use the [billing contact form](/contact/)."
     },
     {
       "question": "Can I request a refund?",
@@ -179,7 +179,7 @@
             "name": "How do I stop future charges?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel yourself any time in the billing portal. If you need more help, use the billing contact form."
+              "text": "See the plan terms above for how to cancel. If you need more help, use the billing contact form."
             }
           },
           {

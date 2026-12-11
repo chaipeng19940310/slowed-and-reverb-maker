@@ -103,6 +103,8 @@ export default function HomePage({
             <h1>{content.h1}</h1>
             <SingleMixTool t={t} onFileLoaded={() => setFileLoaded(true)} />
             <Rich text={content.heroText} className="lede" />
+            <p className="format-hint" data-shipsite-live-hint>{t.adjustHint}</p>
+            <p className="format-hint">{t.pitchHint}</p>
             <p className="hero-guide-link">
               Making your first mix? Follow the{" "}
               <a href="#how-it-works" className="body-link">

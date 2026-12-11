@@ -22,7 +22,7 @@
         },
         {
           "title": "2. Set the speed",
-          "body": "Drag the speed control down from normal until the pace matches the feel you want. Start shallow, listen, then go lower — the next section is about choosing a value you won't regret."
+          "body": "Lower the speed until the pace feels right. Start with a small change, then use the pitch options explained below to decide how you want the vocal to sound."
         },
         {
           "title": "3. Add the reverb",
@@ -36,8 +36,8 @@
     },
     {
       "id": "speed-and-pitch",
-      "title": "Speed and pitch move together (0.85× is about 2.8 semitones down)",
-      "body": "Lowering playback speed lowers pitch at the same time, and that deepened vocal is a large part of the slowed-and-reverb sound. The relationship is fixed: 0.85× speed lands roughly 2.8 semitones below the original, 0.8× about 3.9 semitones. That is why speed is the first decision and the one worth being careful with — every other setting sits on top of it.\n\nA good habit: pick a song you know well, slow it in small steps, and listen for the moment the vocal stops sounding like the same performance. That moment is usually past the point you want. Commit only after a verse and a chorus have both played at that pace; a setting that flatters the intro often feels sluggish once the full arrangement arrives."
+      "title": "When slowing down also lowers pitch",
+      "body": "The maker links speed and pitch by default: at 0.85× speed, the pitch drops by about 2.8 semitones. Turn off the link to keep the original pitch while slowing the track down.\n\nUse the maker above to open a local recording and play the same vocal line twice at 0.85× with the same reverb amount: once with speed and pitch linked, then once with the link off. Listen for the deeper vocal in the first pass and the original pitch in the second. Once you prefer one version, play past the last note to hear the reverb tail, then export a WAV."
     },
     {
       "id": "reverb-amount",
@@ -49,7 +49,8 @@
           "body": "An intro can take far more reverb than a verse can. If a full line of the vocal blurs into the space behind it, the amount is past the point you want — take it down a step."
         },
         {
-          "id": "reverb-tail", "title": "Play past the last note",
+          "id": "reverb-tail",
+          "title": "Play past the last note",
           "body": "The reverb tail is rendered into the file rather than faded off at the final note, so the preview and the export hold the same ring. Audition the whole ending before you commit: an early stop hides exactly the part that gets cut off."
         },
         {

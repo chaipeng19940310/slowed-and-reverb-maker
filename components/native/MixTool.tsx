@@ -659,7 +659,6 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
               {t.resetButton}
             </button>
           </div>
-          <p className="format-hint" data-shipsite-live-hint>{t.adjustHint}</p>
         </div>
       </div>
 
@@ -675,7 +674,6 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
           />
           <span>{t.pitchFollows}</span>
         </label>
-        <span className="format-hint">{t.pitchHint}</span>
       </div>
 
       {/* one-line result summary: visible from file load, before the render lands */}

@@ -20,27 +20,7 @@
     {
       "id": "how-it-works",
       "title": "Guide: how to make a slowed and reverb mix",
-      "body": "Turn any local track into a slowed and reverb mix in four steps, using the tool at the top of the page. Make the timing decision before you pick a reverb amount. That way you can judge the space between beats at the tempo you intend to use.",
-      "image": { "src": "/images/cut.png", "alt": "A desk in warm red lighting with a monitor showing a video editing timeline.", "caption": "Cut a beat or two later than feels natural so the fade has room to play out." },
-      "steps": [
-        {
-          "title": "Start with the cut",
-          "body": "Choose a local copy of the track under your video and note where your strongest beat needs to land before you change the speed. Slowed + Reverb (0.85×, 55%) is the calm starting point.",
-          "image": { "src": "/images/beat.png", "alt": "Black-and-white close-up of a drummer's hands holding drumsticks on a snare drum." }
-        },
-        {
-          "title": "Check the pitch",
-          "body": "With Pitch follows speed on — the default — the speed control shifts pitch along with timing, and that lower voice is expected: 0.85× lands about 2.8 semitones down. Turn the toggle off and the speed change keeps the original pitch. Slowed + Reverb sits at 0.85× with 55% reverb, Sped up at 1.2× with none, Nightcore at 1.3× with 10%. See this [playback rate reference](https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/playbackRate)."
-        },
-        {
-          "title": "Listen between beats",
-          "body": "Add reverb gradually with the Reverb amount control; it stays adjustable after a preset. If one drum hit covers the next, back off. Reset restores the preset's values."
-        },
-        {
-          "title": "Leave room in the cut",
-          "body": "The waveform marks the dry end and the tail end, where the reverb finishes. Keep your video running to the tail end: a cut on the beat itself can remove the fade you just made."
-        }
-      ],
+      "body": "Turn any local track into a slowed and reverb mix in four steps, using the tool at the top of the page. See the [four-step browser guide](/make-a-song-slowed-and-reverb/#four-steps) for timing, pitch and reverb.",
       "table": {
         "caption": "What each preset sets",
         "columns": ["Preset", "Speed", "Reverb amount", "Good for"],
@@ -54,42 +34,12 @@
     {
       "id": "examples",
       "title": "Hear the last hit",
-      "body": "Load the example track with one click — the same local processing chain runs on it as on your own file, so what you hear is what you get. Compare the original with the rendered mix using the Original/Mix switch.",
-      "image": { "src": "/images/listening.png", "alt": "Black over-ear headphones hanging on a dark music stand.", "caption": "Use headphones to hear how far the tail actually extends." },
-      "items": [
-        {
-          "title": "Original",
-          "body": "A short percussion phrase under a CC licence, credited beside the tool. Count the taps before the final hit for a reference of the original beat spacing."
-        },
-        {
-          "title": "Rendered mix",
-          "body": "After rendering, the waveform shows the last hit and the point where the sound ends. Play it and listen for the sound that remains after the last tap."
-        },
-        {
-          "title": "Watch the ending",
-          "body": "Seek along the waveform to the dry end mark and follow the playhead through the fade, hearing exactly how long the tail lasts before the file goes silent."
-        }
-      ]
+      "body": "Load the example track with one click — the same local processing chain runs on it as on your own file, so what you hear is what you get. Compare the original with the rendered mix using the Original/Mix switch. Seek along the waveform to the dry end mark and follow the playhead through the fade, hearing exactly how long the tail lasts before the file goes silent."
     },
     {
       "id": "compatibility",
       "title": "Choose a readable file",
-      "body": "All processing runs in your browser: the file never leaves your device. A file must be readable by your browser before it can be edited; the picker beside the tool names the formats and size limit it accepts.",
-      "image": { "src": "/images/check.png", "alt": "A smartphone playing music beside coiled white wired earbuds.", "caption": "Check the mix on the speaker your audience uses." },
-      "items": [
-        {
-          "title": "Check the complete file",
-          "body": "If a file is still syncing, wait until the local copy is complete: browser decoding needs [the whole file](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData), not a fragment."
-        },
-        {
-          "title": "Check the encoding",
-          "body": "If the browser cannot read the file, the tool says so beside the picker and keeps your current edit. Try another local copy — renaming the extension doesn't change the encoding inside."
-        },
-        {
-          "title": "Check device memory",
-          "body": "A small compressed file can take more memory once decoded. If rendering stalls, try a shorter section or a device with more available memory."
-        }
-      ]
+      "body": "All processing runs in your browser: the file never leaves your device. A file must be readable by your browser before it can be edited; the picker beside the tool names the formats and size limit it accepts. [Check the local copy and troubleshoot decoding](#faq)."
     },
     {
       "id": "faq",
@@ -99,17 +49,21 @@
     {
       "id": "try-your-track",
       "title": "Make your own mix",
-      "body": "[Make a mix](#tool) — choose a file, pick a preset and hear the tail before you download."
+      "body": "[Add an audio file](#tool) — choose a file, pick a preset and hear the tail before you download."
     }
   ],
   "faq": [
+    {
+      "question": "What if my file will not open or render?",
+      "answer": "If a file is still syncing, wait until the local copy is complete: browser decoding needs [the whole file](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData), not a fragment.\n\nIf the browser cannot read the file, the tool says so beside the picker and keeps your current edit. Try another local copy — renaming the extension doesn't change the encoding inside.\n\nA small compressed file can take more memory once decoded. If rendering stalls, try a shorter section or a device with more available memory."
+    },
     {
       "question": "Why does a mix sound different on my phone speaker?",
       "answer": "A small speaker can make quiet details in the fade harder to hear. Check the ending on the speaker your audience is likely to use, and use headphones to hear how far the fade actually extends."
     },
     {
       "question": "What settings does each preset use?",
-      "answer": "Sped up runs at 1.2× speed with 0% reverb, Nightcore at 1.3× with 10%, and Slowed + Reverb at 0.85× with 55%; Slowed + Reverb is the one applied when your file loads. Each chip shows its own values. Pick a preset and then adjust either value while the mix plays: the reverb amount stays independent, and Reset returns both to the preset's numbers."
+      "answer": "See [what each preset sets](#how-it-works). Each chip shows its own values. Pick a preset and then adjust either value while the mix plays: the reverb amount stays independent, and Reset returns both to the preset's numbers."
     },
     {
       "question": "Does editing a track give me permission to post it?",
