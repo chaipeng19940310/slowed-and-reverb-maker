@@ -58,7 +58,8 @@ export type PageSection = {
   id: string;
   title: string;
   body: string;
-  items?: { title: string; body: string }[];
+  /** An item id renders as an in-page anchor target (e.g. reverb-tail). */
+  items?: { id?: string; title: string; body: string }[];
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;

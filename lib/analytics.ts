@@ -47,8 +47,10 @@ export function track(name: string, props: EventProps = {}) {
   const body = JSON.stringify({ name, path, props });
   try {
     if (typeof navigator.sendBeacon === "function") {
-      navigator.sendBeacon("/api/_site/events", new Blob([body], { type: "application/json" }));
-      return;
+      // Only a beacon the browser actually queued counts. A refused one (queue
+      // full, payload type not accepted) used to be dropped silently; it now
+      // falls through to the keepalive fetch below.
+      if (navigator.sendBeacon("/api/_site/events", new Blob([body], { type: "application/json" }))) return;
     }
   } catch {
     /* fall through to fetch */

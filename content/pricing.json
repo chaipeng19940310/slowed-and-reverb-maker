@@ -2,6 +2,7 @@
   "title": "Slowed and Reverb Maker Pricing",
   "description": "Compare Slowed and Reverb Maker pricing for monthly and yearly Pro billing, with batch WAV exports and saved custom presets.",
   "h1": "Slowed and Reverb Maker Pricing",
+  "updated": "2026-12-11",
   "heroText": "Choose Pro if you regularly apply the same effect to several tracks: subscribe below. For a single edit, [the free WAV export](/) is live today.",
   "ctas": [
     {
@@ -21,7 +22,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "The maker runs free in your browser today: no account, no audio tag. Pro adds batch exports and saved presets; subscribe to monthly or yearly billing below.\n\nIf you haven't used Pro, request a full refund within 7 days of purchase. You can cancel any time in the [billing portal](/api/pay/portal); cancellation runs to the end of the current billing period, so you keep access until then.",
+      "body": "The maker runs free in your browser today: no account, no audio tag. Pro adds batch exports and saved presets; subscribe to monthly or yearly billing below.\n\n7-day money-back guarantee: if you have not used Pro, request a full refund within 7 days of purchase. Cancel any time via the billing portal; cancellation runs to the end of the current billing period.",
       "items": [
         {
           "title": "Free",
@@ -121,11 +122,11 @@
     },
     {
       "question": "How do I stop future charges?",
-      "answer": "Request cancellation before your next renewal. You can cancel yourself any time in the [billing portal](/api/pay/portal); if you need more help, use the [billing contact form](/contact/)."
+      "answer": "Cancel yourself any time in the [billing portal](/api/pay/portal). If you need more help, use the [billing contact form](/contact/)."
     },
     {
       "question": "Can I request a refund?",
-      "answer": "If you haven't used Pro, request a full refund within 7 days of purchase — use the [billing contact form](/contact/) and read the [Terms of Use](/terms/). You can also cancel any time in the billing portal; cancellation runs to the end of the current billing period, and you keep access until then."
+      "answer": "Yes. The refund and cancellation terms are stated beside the plan buttons above; to request a refund, use the [billing contact form](/contact/), and the [Terms of Use](/terms/) cover the rest."
     }
   ],
   "schema": {
@@ -134,7 +135,8 @@
       {
         "@type": "SoftwareApplication",
         "name": "Slowed and Reverb Maker",
-        "url": "https://site.example/"
+        "url": "https://site.example/",
+        "dateModified": "2026-12-11"
       },
       {
         "@type": "BreadcrumbList",
@@ -177,7 +179,7 @@
             "name": "How do I stop future charges?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Request cancellation before your next renewal. You can cancel yourself any time in the billing portal; if you need more help, use the billing contact form."
+              "text": "Cancel yourself any time in the billing portal. If you need more help, use the billing contact form."
             }
           },
           {
@@ -185,7 +187,7 @@
             "name": "Can I request a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes: there is a 7-day money-back guarantee. If you haven't used Pro, request a full refund within 7 days of purchase — use the billing contact form and read the Terms of Use. You can also cancel any time in the billing portal; cancellation runs to the end of the current billing period, and you keep access until then."
+              "text": "Yes. The refund and cancellation terms are stated beside the plan buttons above; to request a refund, use the billing contact form, and the Terms of Use cover the rest."
             }
           }
         ]
