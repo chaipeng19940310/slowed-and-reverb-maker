@@ -669,3 +669,57 @@ input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-of
 @media (max-width: 1128px) {
   .auth-notice { margin-left: 24px; margin-right: 24px; }
 }
+
+/* --- abandoned-checkout recovery (conversion check step 8, owner request orq_r18feipf1l):
+   the buyer who comes back sees the plan they left, with the checkout link's real time
+   left, one way to finish it and one honest way to say no. --- */
+.recovery-banner {
+  box-sizing: border-box;
+  max-width: var(--content-width);
+  margin: 16px auto 0;
+  padding: 16px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  background: var(--accent-tint);
+  border-radius: var(--radius-sm);
+}
+.recovery-text { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.recovery-eyebrow {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.recovery-title { margin: 0; font-size: 17.5px; font-weight: 700; }
+.recovery-timer { margin: 0; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.recovery-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.recovery-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.recovery-cta:hover { background: var(--accent-strong); color: #ffffff; }
+.recovery-dismiss {
+  min-height: 44px;
+  padding: 10px 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (max-width: 1128px) {
+  .recovery-banner { margin-left: 24px; margin-right: 24px; }
+}

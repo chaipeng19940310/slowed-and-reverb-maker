@@ -3,6 +3,7 @@ import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { AccountArea } from "../AccountArea";
+import CheckoutRecovery from "../CheckoutRecovery";
 import { Rich } from "./rich";
 import { EventOnMount } from "../site/EventOnMount";
 import { CheckoutLink } from "../CheckoutLink";
@@ -89,6 +90,7 @@ export default function PricingPage({
       </a>
       <SiteHeader config={config} />
       <main id="main" className="page-shell">
+        <CheckoutRecovery />
         <header className="doc-hero">
           <h1>{content.h1}</h1>
           <Rich text={content.heroText} className="lede section-body" />
