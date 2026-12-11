@@ -99,6 +99,8 @@ export default function HomePage({
         <section className="hero" id="tool">
           <div className="hero-inner">
             <h1>{content.h1}</h1>
+            <SingleMixTool t={t} onFileLoaded={() => setFileLoaded(true)} />
+            <Rich text={content.heroText} className="lede" />
             <p className="hero-guide-link">
               Making your first mix? Follow the{" "}
               <a href="#how-it-works" className="body-link">
@@ -106,14 +108,12 @@ export default function HomePage({
               </a>{" "}
               below — or drop a file straight in.
             </p>
-            <SingleMixTool t={t} onFileLoaded={() => setFileLoaded(true)} />
             {fileLoaded ? (
               <div className="batch-wrap" data-batch-section>
                 <h2 className="batch-heading">{t.batchChoose}</h2>
                 <BatchMixTool t={t} />
               </div>
             ) : null}
-            <Rich text={content.heroText} className="lede" />
           </div>
         </section>
         <div id="examples-credit" className="example-credit">
@@ -143,6 +143,13 @@ export default function HomePage({
             <Section key={section.id} section={section} />
           ),
         )}
+        {content.updated ? (
+          <div className="page-shell">
+            <p className="page-updated">
+              Last updated <time dateTime={content.updated}>{content.updated}</time>
+            </p>
+          </div>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </div>

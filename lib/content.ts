@@ -70,6 +70,8 @@ export type PageContent = {
   description?: string;
   eyebrow?: string;
   h1: string;
+  /** ISO date the page copy was last revised; shown as “Last updated”. */
+  updated?: string;
   heroText: string;
   ctas: PageCta[];
   sections: PageSection[];
