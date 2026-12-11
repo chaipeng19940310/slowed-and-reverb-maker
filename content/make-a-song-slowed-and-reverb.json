@@ -1,8 +1,8 @@
 {
-  "title": "How to Make a Song Slowed and Reverb (Free Guide)",
-  "description": "A four-step guide to make a song slowed and reverb in your browser: set playback speed, dial in reverb amount, preview, and export a free WAV download.",
-  "h1": "How to Make a Song Slowed and Reverb",
-  "heroText": "You need three decisions to make a song slowed and reverb: how much to slow it, how much reverb to add, and where the mix should end. This guide walks through each one, in the order the [Slowed And Reverb Maker](/) asks for them.",
+  "title": "How to Make Slowed and Reverb Songs (Free Maker)",
+  "description": "Step-by-step on iPhone, Audacity, FL Studio and CapCut, then make your own slowed and reverb song in the browser and export a WAV — free for single files.",
+  "h1": "How to Make Slowed and Reverb Songs",
+  "heroText": "You need three decisions to make a song slowed and reverb: how much to slow it, how much reverb to add, and where the mix should end. This guide makes each one concrete — in the browser, on an iPhone, in Audacity, in FL Studio and in CapCut — then walks the same steps the [Slowed And Reverb Maker](/) runs.",
   "ctas": [
     {
       "label": "Open the maker",
@@ -13,36 +13,142 @@
   "sections": [
     {
       "id": "four-steps",
-      "title": "The four steps",
-      "body": "The whole edit happens on one page. Here is what you do, top to bottom.",
+      "title": "In the browser: the four steps",
+      "body": "The whole edit happens on one page, and nothing uploads: the file stays on your device from start to finish.",
       "items": [
         {
-          "title": "1. Choose your audio file",
-          "body": "Pick the song or audio clip from your own device. Nothing uploads: the file stays with you for the entire edit."
+          "title": "1. Pick the file",
+          "body": "Choose the song or clip from your device. Nothing is sent to a server, so there is no account and no upload wait."
         },
         {
-          "title": "2. Set the playback speed",
-          "body": "Drag the speed control down from normal until the pace matches the feel you want. Start shallow, listen, then go lower. The next section covers how to choose a value you won't regret."
+          "title": "2. Set the speed",
+          "body": "Drag the speed control down from normal until the pace matches the feel you want. Start shallow, listen, then go lower — the next section is about choosing a value you won't regret."
         },
         {
-          "title": "3. Adjust the reverb amount",
-          "body": "Raise the reverb control until the song sits in the amount of space you want. Slowed tracks usually carry more reverb gracefully than the original, so don't be shy — but let the vocal stay readable."
+          "title": "3. Add the reverb",
+          "body": "Raise the reverb amount until the song sits in the space you want. Slowed tracks carry more reverb gracefully than the original, but the vocal still has to stay readable."
         },
         {
-          "title": "4. Preview, then export",
-          "body": "Play the mix back before committing, and let it run all the way to the end. When it sounds right, export: you get a single WAV file as a free download, with no account needed."
+          "title": "4. Audition the tail, then export",
+          "body": "Play the mix before committing and let it run past the final note so the tail is included. Then export: one WAV file, free, no sign-in."
         }
       ]
     },
     {
       "id": "speed-and-pitch",
-      "title": "How to pick a speed that fits the song",
-      "body": "Lowering the playback speed also lowers the pitch: the two move together, and that deepened vocal is a big part of the slowed-and-reverb sound. It also means speed is the decision you should make first and carefully — every other setting sits on top of it.\n\nA good habit: pick a song you know well, slow it in small steps, and listen for the moment the vocal stops sounding like the same performance. That moment is usually past the point you want. Commit to a speed only after a verse and a chorus have both played through at that pace; a setting that sounds good on the intro often feels too slow once the full arrangement arrives."
+      "title": "Speed and pitch move together (0.85× is about 2.8 semitones down)",
+      "body": "Lowering playback speed lowers pitch at the same time, and that deepened vocal is a large part of the slowed-and-reverb sound. The relationship is fixed: 0.85× speed lands roughly 2.8 semitones below the original, 0.8× about 3.9 semitones. That is why speed is the first decision and the one worth being careful with — every other setting sits on top of it.\n\nA good habit: pick a song you know well, slow it in small steps, and listen for the moment the vocal stops sounding like the same performance. That moment is usually past the point you want. Commit only after a verse and a chorus have both played at that pace; a setting that flatters the intro often feels sluggish once the full arrangement arrives."
     },
     {
-      "id": "reverb-tail",
-      "title": "Why the reverb tail matters",
-      "body": "Reverb keeps ringing after the song stops. That tail is part of your mix — it carries the last chord into silence — and it extends past the moment the music ends.\n\nSo when you preview, don't stop at the final note. Play the full ending and give the tail its room before you export, so the file doesn't cut the reverb off mid-ring. What you hear in the preview is what the export contains, because the preview and the export come from the same source."
+      "id": "reverb-amount",
+      "title": "How much reverb is enough",
+      "body": "Reverb is the space the song sits in, and its tail is part of the mix: it keeps ringing after the last note and carries the final chord into silence. Two things decide how it lands — the amount you add, and whether the file runs long enough to hold the tail.\n\nSlowed audio carries reverb more gracefully than the same song at normal speed, so the amount that sounds right after slowing is usually higher than the one you would have set before. Raise it in small steps and listen for two things: whether the vocal still reads, and whether the low end survives.",
+      "items": [
+        {
+          "title": "Listen to a vocal line, not the intro",
+          "body": "An intro can take far more reverb than a verse can. If a full line of the vocal blurs into the space behind it, the amount is past the point you want — take it down a step."
+        },
+        {
+          "title": "Play past the last note",
+          "body": "The reverb tail is rendered into the file rather than faded off at the final note, so the preview and the export hold the same ring. Audition the whole ending before you commit: an early stop hides exactly the part that gets cut off."
+        },
+        {
+          "title": "Watch the low end",
+          "body": "A slow song with a long reverb can turn the kick and bass to mush. If they stop reading, lower the reverb amount rather than the speed — the speed is the decision you already made."
+        }
+      ]
+    },
+    {
+      "id": "iphone",
+      "title": "On an iPhone: the maker in Safari, the WAV into Files",
+      "body": "iOS has no built-in speed control for a song — the Music app plays at normal speed and offers no slow-down or reverb setting — so the phone route is the browser tool, running the same four steps on Safari as on a desktop.",
+      "steps": [
+        {
+          "title": "1. Open the maker in Safari",
+          "body": "The edit runs on the phone itself. There is nothing to install and no account to sign in to."
+        },
+        {
+          "title": "2. Pick the file from Files or iCloud Drive",
+          "body": "Tap Add an audio file and choose the track you have saved to the device. A song you only stream is not a file you can add — save it to Files first."
+        },
+        {
+          "title": "3. Set the speed, then the reverb",
+          "body": "The same two controls as on desktop: speed first, because it sets the pitch, then the reverb amount. Listen with headphones past the last note before you decide."
+        },
+        {
+          "title": "4. Export and find it in Files",
+          "body": "The WAV lands in the Downloads folder in the Files app, ready to share or to drop into CapCut on the same phone."
+        }
+      ]
+    },
+    {
+      "id": "audacity",
+      "title": "In Audacity: change speed and pitch, then add reverb",
+      "body": "Audacity is free and gives you every parameter at once, which makes it the most controllable of the desktop routes and the slowest to set up. Two effects do the work, in this order.",
+      "steps": [
+        {
+          "title": "1. Import the song",
+          "body": "File › Import › Audio, or drag the file into the window. Work on a copy: the effect is applied to the track in the project, not to the file on disk."
+        },
+        {
+          "title": "2. Slow it with Change Speed and Pitch",
+          "body": "Effect › Pitch and Tempo › Change Speed and Pitch. Use this rather than Change Tempo — Change Tempo holds the pitch where it was, and you want the vocal to drop with the speed. The [Change Speed and Pitch page](https://manual.audacityteam.org/man/change_speed.html) in the manual sets the multiplier against the percent change."
+        },
+        {
+          "title": "3. Add the reverb",
+          "body": "Effect › Delay and Reverb › Reverb. It is one effect with room-size and wet-level controls, so audition a verse before committing: the [Reverb page](https://manual.audacityteam.org/man/reverb.html) explains which control does what."
+        },
+        {
+          "title": "4. Export a WAV",
+          "body": "File › Export Audio, format WAV. Select the whole track first so the tail is inside the selection — a selection that ends on the final note exports the ending clipped."
+        }
+      ]
+    },
+    {
+      "id": "fl-studio",
+      "title": "In FL Studio: Resample the clip, then a reverb send",
+      "body": "FL Studio is the route for someone already working in a DAW: the clip goes onto the Playlist, the stretch mode decides whether the pitch follows the speed, and the reverb is a mixer effect rather than a channel setting.",
+      "steps": [
+        {
+          "title": "1. Drop the clip on the Playlist",
+          "body": "Drag the song into the Playlist window. It lands as an audio clip in a channel you can open in the Channel Settings."
+        },
+        {
+          "title": "2. Set the stretch mode to Resample",
+          "body": "The Time stretching section of the audio clip's Channel Settings holds a mode list beside Time and Pitch knobs. Resample ties pitch to speed, which is the slowed-and-reverb relationship you want; the modes that hold the pitch leave the vocal untouched."
+        },
+        {
+          "title": "3. Send it to a reverb on the mixer",
+          "body": "Route the clip to a mixer insert and load Fruity Reeverb 2 there. Reverb on a send keeps the dry song intact while you dial the wet amount against it — the [Fruity Reeverb 2 page](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Reeverb%202.htm) covers size and decay."
+        },
+        {
+          "title": "4. Export the WAV",
+          "body": "File › Export › WAV. Play past the last note first: the export stops where the timeline stops, so the tail needs its room on the Playlist."
+        }
+      ]
+    },
+    {
+      "id": "capcut",
+      "title": "In CapCut: slow the picture, mix the audio first",
+      "body": "CapCut is a video editor, so it is the last step rather than the first: its Speed tool changes a clip's pace but gives you no reverb for audio, and anything added there is baked into a video export.",
+      "steps": [
+        {
+          "title": "1. Make the audio in the maker",
+          "body": "Export the slowed-and-reverb WAV before you open CapCut. Do the sound design where speed and reverb are separate controls, then bring the finished file in."
+        },
+        {
+          "title": "2. Drop the WAV on the timeline",
+          "body": "Import it as audio and place it under the footage. The mix is already done, so CapCut only has to place it."
+        },
+        {
+          "title": "3. Match the picture with Speed",
+          "body": "Select the video clip and open Speed to slow or ramp the footage to the new pace. Mute the video's own audio track and let the exported WAV carry the sound."
+        },
+        {
+          "title": "4. Export the video",
+          "body": "Export as MP4. Nothing about the mix changes in this step — the audio is already the slowed and reverb version."
+        }
+      ]
     },
     {
       "id": "browser-processing",
@@ -57,8 +163,24 @@
   ],
   "faq": [
     {
+      "question": "Does the maker upload my song?",
+      "answer": "No. The speed change and the reverb both run as browser processing on your own device, so the file never leaves the phone or computer you opened it on, and there is no account to create."
+    },
+    {
+      "question": "What files can I add?",
+      "answer": "WAV or MP3, up to 100 MB — long enough for a full song as well as a clip."
+    },
+    {
+      "question": "Can I slow a song on my iPhone without an app?",
+      "answer": "Yes. The maker runs in Safari and the exported WAV saves to the Downloads folder in the Files app. iOS itself has no speed control for songs in the Music app."
+    },
+    {
+      "question": "Does it cost anything?",
+      "answer": "One file is free, with no sign-in. Batch exports and saved presets are part of Pro; the [pricing page](/pricing/) has the numbers."
+    },
+    {
       "question": "Can I drop the exported file straight into a video editor?",
-      "answer": "Yes. The WAV export is a standard audio file, so it imports into any video editor the same way as any other audio track on your device."
+      "answer": "Yes. The WAV export is a standard audio file, so it imports into CapCut or any other video editor the same way as any other audio track on your device."
     }
   ]
 }

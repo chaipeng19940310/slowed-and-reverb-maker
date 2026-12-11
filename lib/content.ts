@@ -160,12 +160,22 @@ function stripEvidenceMarkers(value: string): string {
 function sanitizeProse(value: string): string {
   const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
   if (!normalized) return "";
-  return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
-    .map((sentence) => sentence.trim())
+  // A blank line in approved copy is a paragraph break, not whitespace to
+  // collapse: each paragraph is cleaned on its own and the break survives, so
+  // the renderer emits one <p> per paragraph (Rich splits on "\n\n"). The
+  // guide's second paragraph otherwise renders as a 116-word wall.
+  return normalized
+    .split(/\n\s*\n/)
+    .map((paragraph) =>
+      (paragraph.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+        .map((sentence) => sentence.trim())
+        .filter(Boolean)
+        .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
+        .join(" ")
+        .trim(),
+    )
     .filter(Boolean)
-    .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
-    .join(" ")
-    .trim();
+    .join("\n\n");
 }
 
 export function sanitizePageContent(page: PageContent): PageContent {
