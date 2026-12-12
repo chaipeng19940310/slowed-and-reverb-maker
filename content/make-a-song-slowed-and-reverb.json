@@ -29,8 +29,8 @@
           "body": "Raise the reverb amount until the song sits in the space you want. Slowed tracks carry more reverb gracefully than the original, but the vocal still has to stay readable."
         },
         {
-          "title": "4. Audition the tail, then export",
-          "body": "Play the mix before committing and let it run past the final note so the tail is included. Then export: one WAV file, free, no sign-in."
+          "title": "4. Check the reverb tail on the waveform, then export",
+          "body": "In the maker, switch between the original and the mix to compare their endings. In the mix, start playback near the dry audio end marker and listen through to the reverb end marker. This is a listening check: stopping early does not trim the tail or change what the maker exports. Then export a WAV."
         }
       ]
     },

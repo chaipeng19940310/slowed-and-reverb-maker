@@ -750,9 +750,8 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
                 else play("original");
               }}
             >
-              {playing && audition === "original"
-                ? `❚❚ ${t.pauseLabel.split(" ")[0]} ${t.originalAudition}`
-                : `▶ ${t.playLabel.split(" ")[0]} ${t.originalAudition}`}
+              <span aria-hidden="true">{playing && audition === "original" ? "❚❚" : "▶"}</span>{" "}
+              {playing && audition === "original" ? "Pause original" : "Play original"}
             </button>
             <span className="result-time">{formatTime(position)} / {formatTime(total)}</span>
           </div>
