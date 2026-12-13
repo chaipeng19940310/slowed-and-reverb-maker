@@ -38,8 +38,8 @@
     },
     {
       "id": "compatibility",
-      "title": "File limits",
-      "body": "The picker shows which files you can open: WAV or MP3 up to 100 MB. The mix exports as WAV. Processing happens in your browser, so your file stays on your device. If your editor asks for a WAV encoding, Slowed and Reverb Maker exports 16-bit PCM."
+      "title": "Files and export",
+      "body": "Choose an audio file from your device. The file picker shows the supported formats and size limit. You can’t import video files or music links directly. Your browser processes the audio on your device, and the mix exports as a 16-bit PCM WAV file."
     },
     {
       "id": "how-it-works",
