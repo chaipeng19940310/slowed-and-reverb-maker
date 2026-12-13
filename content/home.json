@@ -15,7 +15,7 @@
     {
       "id": "make-your-mix",
       "title": "Make your mix",
-      "body": "Use a preset as a starting point, or adjust the controls yourself. To apply the same settings to several files, see [batch export plans](/pricing/)."
+      "body": "Use a preset as a starting point, or adjust the controls yourself. To apply the same settings to several files, see [batch export plans](/pricing/). To slow a track without adding room sound, set reverb to 0% in Slowed and Reverb Maker."
     },
     {
       "id": "examples",
@@ -25,7 +25,7 @@
     {
       "id": "compatibility",
       "title": "File limits",
-      "body": "The picker shows which files you can open: WAV or MP3 up to 100 MB. The mix exports as WAV. Processing happens in your browser, so your file stays on your device."
+      "body": "The picker shows which files you can open: WAV or MP3 up to 100 MB. The mix exports as WAV. Processing happens in your browser, so your file stays on your device. If your editor asks for a WAV encoding, Slowed and Reverb Maker exports 16-bit PCM."
     },
     {
       "id": "how-it-works",
