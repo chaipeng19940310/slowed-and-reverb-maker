@@ -20,7 +20,21 @@
     {
       "id": "examples",
       "title": "Hear the last hit",
-      "body": "Load the example in the tool and switch between Original and Mix. In the mix waveform, Dry end marks where the source audio stops; Reverb end marks the end of the fade. Play from just before the last beat to hear the difference."
+      "body": "Load the example in the tool and switch between Original and Mix. In the mix waveform, Dry end marks where the source audio stops; Reverb end marks the end of the fade. Play from just before the last beat to hear the difference.",
+      "items": [
+        {
+          "title": "Original",
+          "body": "Count the taps before the final hit. They give you a reference for how far apart the beats sound before the edit."
+        },
+        {
+          "title": "Rendered mix",
+          "body": "Listen for the sound that remains after the last tap. The waveform marks the last hit and the point where the sound ends."
+        },
+        {
+          "title": "Watch the ending",
+          "body": "Follow the playhead in the video to hear the fade while you see how long it lasts."
+        }
+      ]
     },
     {
       "id": "compatibility",
@@ -30,7 +44,25 @@
     {
       "id": "how-it-works",
       "title": "Make a slowed and reverb mix",
-      "body": "Read the [slowed and reverb guide](/make-a-song-slowed-and-reverb/) for help choosing speed, pitch and reverb."
+      "body": "Read the [slowed and reverb guide](/make-a-song-slowed-and-reverb/) for help choosing speed, pitch and reverb.\n\nMake the timing decision before you pick a reverb amount. That way you can judge the space between beats at the tempo you intend to use.",
+      "steps": [
+        {
+          "title": "Start with the cut",
+          "body": "Choose a local copy of the track you want under your video. If you already have a timed cut, note where your strongest beat needs to land before you change the playback speed."
+        },
+        {
+          "title": "Check the pitch",
+          "body": "Listen for a lower voice or bass note as you slow the track. Changing the playback rate this way shifts pitch as well as timing; see this [playback rate reference](https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/playbackRate)."
+        },
+        {
+          "title": "Listen between beats",
+          "body": "Add reverb gradually. If the sound from one drum hit seems to cover the next, back off the effect until the rhythm is clear again."
+        },
+        {
+          "title": "Leave room in the cut",
+          "body": "When you bring the mix into your video, place the last beat where you want it and leave time after it. A cut on the beat itself can remove the fade you just made."
+        }
+      ]
     },
     {
       "id": "presets",
@@ -90,6 +122,10 @@
     {
       "question": "Why does a mix sound different on my phone speaker?",
       "answer": "A small speaker can make quiet details in the fade harder to hear. Check the ending on the speaker your audience is likely to use, and use headphones to hear how far the fade actually extends."
+    },
+    {
+      "question": "What should I note if I want to match this sound next time?",
+      "answer": "Write down the speed and reverb settings. Treat those settings as a starting preset for your next track: a recording with more room sound may need less added reverb."
     },
     {
       "question": "What settings does each preset use?",

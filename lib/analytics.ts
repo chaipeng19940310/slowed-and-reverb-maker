@@ -24,38 +24,47 @@ export function track(name: string, props: EventProps = {}) {
   if (typeof window === "undefined") return;
   const path = window.location.pathname;
   const at = Date.now();
-  window.__shipsiteEvents = window.__shipsiteEvents ?? [];
-  window.__shipsiteEvents.push({ name, path, at });
+  bestEffort(() => {
+    window.__shipsiteEvents = window.__shipsiteEvents ?? [];
+    window.__shipsiteEvents.push({ name, path, at });
+  });
 
-  // Platforms the page loads, read from the site config's analyticsTags.
-  // None is connected on this site today; the owner's tags go live here.
+  // A failed analytics integration must not stop the tool or other sinks.
   if (process.env.NEXT_PUBLIC_BUILD_ENV === "production") {
     const tags = (siteConfig as { analyticsTags?: Record<string, string> }).analyticsTags ?? {};
-    const dataLayer = (window as { dataLayer?: Record<string, unknown>[] }).dataLayer;
-    if (tags.gtm && Array.isArray(dataLayer)) {
-      dataLayer.push({ event: "shipsite_event", shipsite_name: name, ...props });
-    }
-    const plausible = (window as { plausible?: (event: string, options?: { props?: EventProps }) => void }).plausible;
-    if (tags.plausible && plausible) plausible(name, { props });
-    const clarity = (window as { clarity?: (action: string, event: string) => void }).clarity;
-    if (tags.clarity && clarity) clarity("event", name);
+    if (tags.gtm) bestEffort(() => {
+      const dataLayer = (window as { dataLayer?: Record<string, unknown>[] }).dataLayer;
+      if (Array.isArray(dataLayer)) dataLayer.push({ event: "shipsite_event", shipsite_name: name, ...props });
+    });
+    if (tags.plausible) bestEffort(() => {
+      const plausible = (window as { plausible?: (event: string, options?: { props?: EventProps }) => void }).plausible;
+      plausible?.(name, { props });
+    });
+    if (tags.clarity) bestEffort(() => {
+      const clarity = (window as { clarity?: (action: string, event: string) => void }).clarity;
+      clarity?.("event", name);
+    });
   }
 
-  // First-party record. sendBeacon first, so a click that navigates (the
-  // download anchor) still reports before the page unloads.
-  // Aggregate mode keeps no session id, so the body carries none.
-  const body = JSON.stringify({ name, path, props });
-  try {
-    if (typeof navigator.sendBeacon === "function") {
-      // Only a beacon the browser actually queued counts. A refused one (queue
-      // full, payload type not accepted) used to be dropped silently; it now
-      // falls through to the keepalive fetch below.
-      if (navigator.sendBeacon("/api/_site/events", new Blob([body], { type: "application/json" }))) return;
+  bestEffort(() => {
+    // Aggregate mode keeps no session id. Prefer a beacon so an export click
+    // can still be reported before navigation; fall back if it isn't queued.
+    const body = JSON.stringify({ name, path, props });
+    try {
+      if (navigator.sendBeacon?.("/api/_site/events", new Blob([body], { type: "application/json" }))) return;
+    } catch {
+      /* fall through to fetch */
     }
-  } catch {
-    /* fall through to fetch */
-  }
-  void fetch("/api/_site/events", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {
-    /* measurement must never break the tool */
+    // The shared measurement watcher wraps fetch; a wrapper can throw before
+    // returning a promise, so handle synchronous failures as well as rejections.
+    void fetch("/api/_site/events", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
   });
+}
+
+function bestEffort(report: () => void): void {
+  try {
+    report();
+  } catch {
+    /* Measurement is optional; audio loading, rendering, and export are not. */
+  }
 }
