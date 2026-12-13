@@ -316,6 +316,8 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
       if (offsetRef.current >= total) offsetRef.current = 0;
       const src = ctx.createBufferSource();
       src.buffer = active;
+      // Keep short originals audible during A/B comparison, without looping exports or full tracks.
+      src.loop = who === "original" && total <= 10;
       // Finding 3: the mix plays through a slow-down node so moving Speed while
       // it plays is heard at once; a fresh render then lands at the same place.
       src.playbackRate.value = who === "mix" ? liveSpeedRef.current : 1;
@@ -342,7 +344,9 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
       }
       tickRef.current = window.setInterval(() => {
         const now = offsetRef.current + (ctx.currentTime - startedAtRef.current);
-        if (now >= total) {
+        if (src.loop) {
+          setPosition(now % total);
+        } else if (now >= total) {
           stopPlayback();
           offsetRef.current = 0;
           setPosition(0);
@@ -357,6 +361,10 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
   const pause = useCallback(() => {
     if (sourceRef.current && ctxRef.current) {
       offsetRef.current += ctxRef.current.currentTime - startedAtRef.current;
+      if (sourceRef.current.loop && sourceRef.current.buffer) {
+        offsetRef.current %= sourceRef.current.buffer.duration;
+        setPosition(offsetRef.current);
+      }
     }
     stopPlayback();
   }, [stopPlayback]);
