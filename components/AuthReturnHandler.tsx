@@ -65,7 +65,7 @@ export default function AuthReturnHandler() {
   return (
     <div className="auth-notice" role="status">
       <p className="auth-notice-text">{notice.message}</p>
-      <a className="auth-notice-link" href={notice.startUrl} data-shipsite-google-login="true">
+      <a target="_top" className="auth-notice-link" href={notice.startUrl} data-shipsite-google-login="true">
         Sign in with Google
       </a>
     </div>
