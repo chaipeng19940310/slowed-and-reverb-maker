@@ -2,7 +2,7 @@
   "title": "How to Make Slowed and Reverb Songs (Free Maker)",
   "description": "Step-by-step on iPhone, Audacity, FL Studio and CapCut, then make your own slowed and reverb song in the browser and export a WAV — free for single files.",
   "h1": "How to Make Slowed and Reverb Songs",
-  "heroText": "You need three decisions to make a song slowed and reverb: how much to slow it, how much reverb to add, and where the mix should end. This guide makes each one concrete — in the browser, on an iPhone, in Audacity, in FL Studio and in CapCut — then walks the same steps the [Slowed And Reverb Maker](/) runs.",
+  "heroText": "To slow and reverb a song, start with a 17-second local recording and try the Slowed + Reverb preset (0.85×, 55%) as a starting point, not a fixed recipe. Since 17 ÷ 0.85 = 20, the dry recording ends at about 20 seconds; the reverb may still be audible after that, so listen past the dry ending rather than treating 20 seconds as the total export length. To make a song slow and reverb with your own audio, open the [Slowed And Reverb Maker](/), try the same starting settings, and compare the original with the mix.",
   "ctas": [
     {
       "label": "Open the maker",
