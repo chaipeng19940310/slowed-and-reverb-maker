@@ -6,6 +6,7 @@
  * same buffer for the download.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { readTrack, softwareMix, type PCM } from "@/lib/local-audio";
 import type { MixStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/analytics";
 import { OfferCard } from "@/components/Paywall";
@@ -13,7 +14,7 @@ import { OfferCard } from "@/components/Paywall";
 type Phase = "idle" | "decoding" | "rendering" | "encoding" | "ready" | "error";
 
 export interface Rendered {
-  buffer: AudioBuffer;
+  buffer: PCM;
   dryEnd: number;
   tailEnd: number;
   speed: number;
@@ -61,7 +62,7 @@ function stemOf(name: string): string {
   return name.replace(/\.[a-z0-9]+$/i, "");
 }
 
-export function encodeWav(buffer: AudioBuffer): Blob {
+export function encodeWav(buffer: PCM): Blob {
   const channels = buffer.numberOfChannels;
   const frames = buffer.length;
   const bytesPerSample = 2;
@@ -121,16 +122,19 @@ function impulse(ctx: BaseAudioContext, seconds: number, decay: number): AudioBu
  * time-stretch, done locally on the same buffer the download encodes.
  */
 export async function renderMix(
-  input: AudioBuffer,
+  input: PCM,
   speed: number,
   wetPct: number,
   pitchFollows = true,
-): Promise<AudioBuffer> {
+): Promise<PCM> {
   const wet = wetPct / 100;
   const sr = input.sampleRate;
   const keepPitch = !pitchFollows && Math.abs(speed - 1) >= 0.001;
   const dryLength = Math.ceil(input.length / speed);
   const length = dryLength + Math.ceil(sr * TAIL_SECONDS);
+  if (typeof OfflineAudioContext === "undefined" || typeof AudioBuffer === "undefined" || !(input instanceof AudioBuffer)) {
+    return softwareMix(input, speed, wet, keepPitch, length, TAIL_SECONDS);
+  }
   const offline = new OfflineAudioContext(
     Math.min(2, input.numberOfChannels),
     length,
@@ -160,7 +164,7 @@ export async function renderMix(
   return offline.startRendering();
 }
 
-function peaksOf(buffer: AudioBuffer, buckets: number): number[] {
+function peaksOf(buffer: PCM, buckets: number): number[] {
   const data = buffer.getChannelData(0);
   const step = Math.max(1, Math.floor(data.length / buckets));
   const peaks: number[] = [];
@@ -242,19 +246,10 @@ interface FileMeta {
   size: number;
 }
 
-async function decodeFile(file: Blob): Promise<AudioBuffer> {
-  const bytes = await file.arrayBuffer();
-  const ctx = new AudioContext();
-  try {
-    return await ctx.decodeAudioData(bytes);
-  } finally {
-    void ctx.close();
-  }
-}
 
 export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded?: () => void }) {
   const [file, setFile] = useState<FileMeta | null>(null);
-  const [buffer, setBuffer] = useState<AudioBuffer | null>(null);
+  const [buffer, setBuffer] = useState<PCM | null>(null);
   const [speed, setSpeed] = useState(0.85);
   const [wet, setWet] = useState(55);
   const [phase, setPhase] = useState<Phase>("idle");
@@ -286,11 +281,18 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
   const auditionFlag = useRef(false);
   const previewExportFlag = useRef(false);
 
+  const mediaRef = useRef<HTMLAudioElement | null>(null);
   const busy = phase === "decoding" || phase === "rendering" || phase === "encoding";
 
   const stopPlayback = useCallback(() => {
     if (tickRef.current !== null) window.clearInterval(tickRef.current);
     tickRef.current = null;
+    const media = mediaRef.current;
+    if (media) {
+      mediaRef.current = null;
+      media.pause();
+      URL.revokeObjectURL(media.src);
+    }
     if (sourceRef.current) {
       try {
         sourceRef.current.onended = null;
@@ -311,6 +313,24 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
       const active = who === "mix" ? rendered?.buffer : buffer;
       const total = who === "mix" ? rendered?.tailEnd : (buffer?.duration ?? 0);
       if (!active || !total) return;
+      if (typeof AudioContext === "undefined" || typeof AudioBuffer === "undefined" || !(active instanceof AudioBuffer)) {
+        if (offsetRef.current >= total) offsetRef.current = 0;
+        const media = new Audio(URL.createObjectURL(encodeWav(active)));
+        mediaRef.current = media;
+        media.currentTime = offsetRef.current;
+        media.onended = () => {
+          if (mediaRef.current !== media) return;
+          stopPlayback();
+          offsetRef.current = 0;
+          setPosition(0);
+        };
+        void media.play().catch(() => {
+          if (mediaRef.current === media) {
+            stopPlayback();
+            setError("Playback unavailable. Allow audio and try again, or download the WAV.");
+          }
+        });
+      } else {
       if (!ctxRef.current) ctxRef.current = new AudioContext();
       const ctx = ctxRef.current;
       if (offsetRef.current >= total) offsetRef.current = 0;
@@ -327,10 +347,16 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
           setPosition(0);
         }
       };
-      void ctx.resume();
+      void ctx.resume().catch(() => {
+        if (sourceRef.current === src) {
+          stopPlayback();
+          setError("Allow audio and try playback again.");
+        }
+      });
       src.start(0, offsetRef.current);
       sourceRef.current = src;
       startedAtRef.current = ctx.currentTime;
+      }
       setPlaying(true);
       setAudition(who);
       if (who === "mix") {
@@ -341,7 +367,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
         auditionFlag.current = true;
       }
       tickRef.current = window.setInterval(() => {
-        const now = offsetRef.current + (ctx.currentTime - startedAtRef.current);
+        const now = mediaRef.current?.currentTime ?? offsetRef.current + ((ctxRef.current?.currentTime ?? 0) - startedAtRef.current);
         if (now >= total) {
           stopPlayback();
           offsetRef.current = 0;
@@ -355,6 +381,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
   );
 
   const pause = useCallback(() => {
+    if (mediaRef.current) offsetRef.current = mediaRef.current.currentTime;
     if (sourceRef.current && ctxRef.current) {
       offsetRef.current += ctxRef.current.currentTime - startedAtRef.current;
     }
@@ -386,7 +413,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
         return;
       }
       try {
-        const decoded = await decodeFile(chosen);
+        const decoded = await readTrack(chosen);
         setBuffer(decoded);
         setFile({ name: chosen.name, seconds: decoded.duration, size: chosen.size });
         setPhase("idle");
@@ -417,7 +444,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
     const drift = window.setInterval(() => {
       setProgress((p) => (p < 78 ? p + 3 : p));
     }, 120);
-    let out: AudioBuffer;
+    let out: PCM;
     try {
       out = await renderMix(buffer, speed, wet, pitchFollows);
     } catch {
@@ -838,8 +865,7 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
   }, [busy, results.length]);
   const [error, setError] = useState("");
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
-  const ctxRef = useRef<AudioContext | null>(null);
-  const sourceRef = useRef<AudioBufferSourceNode | null>(null);
+  const sourceRef = useRef<HTMLAudioElement | null>(null);
   // The batch task's own measurement flags: first adjusted audition, whether a
   // result was auditioned before its export, and that export once counted.
   const batchPreviewFlag = useRef(false);
@@ -850,7 +876,7 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
   const stopPlayback = useCallback(() => {
     if (sourceRef.current) {
       try {
-        sourceRef.current.stop();
+        sourceRef.current.pause();
       } catch {
         /* already stopped */
       }
@@ -866,18 +892,17 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
       stopPlayback();
       const row = results[index];
       if (!row) return;
-      if (!ctxRef.current) ctxRef.current = new AudioContext();
-      const ctx = ctxRef.current;
-      const bytes = await (await fetch(row.url)).arrayBuffer();
-      const decoded = await ctx.decodeAudioData(bytes);
-      const src = ctx.createBufferSource();
-      src.buffer = decoded;
-      src.connect(ctx.destination);
-      src.onended = () => setPlayingIndex(null);
-      void ctx.resume();
-      src.start();
+      const src = new Audio(row.url);
+      src.onended = () => { if (sourceRef.current === src) stopPlayback(); };
       sourceRef.current = src;
       setPlayingIndex(index);
+      try { await src.play(); } catch {
+        if (sourceRef.current === src) {
+          stopPlayback();
+          setError("Allow audio and try playback again, or download the WAV.");
+        }
+        return;
+      }
       if (!batchPreviewFlag.current) {
         batchPreviewFlag.current = true;
         track("adjusted_preview");
@@ -903,7 +928,7 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
     let failed = false;
     try {
       for (const file of files) {
-        const decoded = await decodeFile(file);
+        const decoded = await readTrack(file);
         if (!batchDecodeFlag.current) {
           batchDecodeFlag.current = true;
           track("decode_success");

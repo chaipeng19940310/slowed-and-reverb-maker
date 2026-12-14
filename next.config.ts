@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   turbopack: {
     root: process.cwd(),
+    // The lazy MP3 codec runs exclusively in-browser, even in a static build.
+    resolveAlias: { "@eshaz/web-worker": "@eshaz/web-worker/browser.js" },
   },
   experimental: {
     cpus: 2,

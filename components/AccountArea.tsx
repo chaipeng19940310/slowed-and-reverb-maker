@@ -1,4 +1,5 @@
 "use client";
+import { safeReturnTo } from "../lib/auth-return.mjs";
 
 // The header's account area (Shipsite's starter; the site's engineer owns the file once it is in the tree).
 // Owner, 2026-12-04 (bpmfinderonline.com): "Sign-in usually sits at the top right, isn't it? I signed in successfully
@@ -182,7 +183,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     // A checkout or portal link for a signed-out visitor redirects here with
     // returnTo=<the api path>; after sign-in the browser continues to it.
     const carry = new URLSearchParams(window.location.search).get("returnTo");
-    const target = carry && carry.startsWith("/") && !carry.startsWith("//") ? carry : `${window.location.pathname}${window.location.search}`;
+    const target = safeReturnTo(carry) ?? (carry ? "/" : safeReturnTo(window.location.pathname + window.location.search) ?? "/");
     setHere(target);
   }, []);
   useEffect(() => {
@@ -200,7 +201,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
-          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
+          ? <a target="_top" href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
       </div>
     );
