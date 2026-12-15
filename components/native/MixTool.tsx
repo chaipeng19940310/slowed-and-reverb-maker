@@ -661,6 +661,8 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
           />
           <output htmlFor="wet-range" className="setting-value">{wet}%</output>
         </div>
+        <details className="tool-more">
+          <summary>{t.moreOptions}</summary>
         <div className="setting presets">
           <span className="presets-label">{t.presetsLabel}</span>
           <div className="preset-row">
@@ -687,20 +689,19 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
             </button>
           </div>
         </div>
-      </div>
-
-      {/* pitch: follows the speed by default; off keeps the original pitch */}
-      <div className="pitch-row">
-        <label className="pitch-toggle">
-          <input
-            type="checkbox"
-            checked={pitchFollows}
-            data-tool-input="pitch-follows"
-            data-shipsite-param="pitch-follows"
-            onChange={(e) => setPitchFollows(e.target.checked)}
-          />
-          <span>{t.pitchFollows}</span>
-        </label>
+        <div className="pitch-row">
+          <label className="pitch-toggle">
+            <input
+              type="checkbox"
+              checked={pitchFollows}
+              data-tool-input="pitch-follows"
+              data-shipsite-param="pitch-follows"
+              onChange={(e) => setPitchFollows(e.target.checked)}
+            />
+            <span>{t.pitchFollows}</span>
+          </label>
+        </div>
+        </details>
       </div>
 
       {/* one-line result summary: visible from file load, before the render lands */}

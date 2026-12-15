@@ -159,6 +159,11 @@
     {
       "id": "presets",
       "title": "Presets: a starting point, not a finish line",
+      "image": {
+        "src": "/images/beat.png",
+        "alt": "Drum beat spacing in a slowed mix, with room left for the reverb tail",
+        "caption": "Judge a preset by the space between beats, then nudge speed and reverb by ear."
+      },
       "body": "A preset gets you close fast: it loads a speed and reverb amount that works for the classic slowed-and-reverb sound. Treat it as a first draft. Songs differ in tempo and vocal placement, so fine-tune the speed and reverb amount by ear from there — usually one small nudge in each direction is all a preset needs."
     }
   ],
