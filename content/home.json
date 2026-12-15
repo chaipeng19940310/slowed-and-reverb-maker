@@ -15,11 +15,26 @@
     {
       "id": "make-your-mix",
       "title": "Make your mix",
-      "body": "Use a preset as a starting point, or adjust the controls yourself. To apply the same settings to several files, see [batch export plans](/pricing/). To slow a track without adding room sound, set reverb to 0% in Slowed and Reverb Maker."
+      "body": "Use a preset as a starting point, or adjust the controls yourself. To apply the same settings to several files, see [batch export plans](/pricing/). To slow a track without adding room sound, set reverb to 0% in Slowed and Reverb Maker.",
+      "table": {
+        "caption": "The controls that shape the mix",
+        "columns": ["Control", "Range", "What it does"],
+        "rows": [
+          { "cells": ["Speed", "0.50×–1.50×", "Sets the pace; pitch follows unless you turn it off"] },
+          { "cells": ["Reverb amount", "0–100%", "Room sound over the dry audio — 0% is the pure slowed take"] },
+          { "cells": ["Original / Mix", "A/B toggle", "Compare the source with the rendered mix before you export"] },
+          { "cells": ["Export", "WAV, 16-bit PCM", "Processing stays in your browser; nothing uploads"] }
+        ]
+      }
     },
     {
       "id": "examples",
       "title": "Hear the last hit",
+      "image": {
+        "src": "/images/listening.png",
+        "alt": "Headphones on a stand, ready for checking a mix",
+        "caption": "Listen on headphones to hear how far the tail extends past the last hit."
+      },
       "body": "Load the example in the tool and switch between Original and Mix. In the mix waveform, Dry end marks where the source audio stops; Reverb end marks the end of the fade. Play from just before the last beat to hear the difference.",
       "items": [
         {
@@ -39,6 +54,11 @@
     {
       "id": "compatibility",
       "title": "File limits",
+      "image": {
+        "src": "/images/check.png",
+        "alt": "A phone playing the mix with earbuds beside it",
+        "caption": "Check the ending on the speaker your audience uses — a small phone speaker hides the end of the fade."
+      },
       "body": "The picker shows which files you can open: WAV or MP3 up to 100 MB. The mix exports as WAV. Processing happens in your browser, so your file stays on your device. If your editor asks for a WAV encoding, Slowed and Reverb Maker exports 16-bit PCM."
     },
     {

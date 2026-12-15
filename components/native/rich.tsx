@@ -50,6 +50,12 @@ export function ProseSections({ sections }: { sections: readonly CopySection[] }
         <section key={section.id} id={section.id} className="doc-section">
           <h2>{section.title}</h2>
           {section.body ? <Rich text={section.body} /> : null}
+          {section.image ? (
+            <figure className="section-figure">
+              <img src={section.image.src} alt={section.image.alt} loading="lazy" />
+              {section.image.caption ? <figcaption>{section.image.caption}</figcaption> : null}
+            </figure>
+          ) : null}
           {section.items?.length ? (
             <ul className="doc-points">
               {section.items.map((item) => (
