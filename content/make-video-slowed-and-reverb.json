@@ -33,7 +33,7 @@
         },
         {
           "title": "2. Lower the speed",
-          "body": "Adjust Speed and decide whether to turn on Pitch follows speed. On gives you the familiar deeper vocal as the track slows; off keeps the original pitch under the slower tempo."
+          "body": "Adjust Speed and decide whether to turn on Pitch follows speed. On gives you the familiar deeper vocal as the track slows; off keeps the original pitch under the slower tempo — the maker is setting the same switch the Web Audio platform documents as [preservesPitch](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/preservesPitch), so the two modes behave exactly as described there."
         },
         {
           "title": "3. Set the reverb amount",
