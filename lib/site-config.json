@@ -167,6 +167,17 @@
       "navLabel": "How to make slowed and reverb",
       "lastModified": "2026-12-14",
       "canonical": "/make-a-song-slowed-and-reverb/"
+    },
+    {
+      "path": "/make-video-slowed-and-reverb/",
+      "contentKey": "make-video-slowed-and-reverb",
+      "role": "guide",
+      "title": "Make Video Slowed and Reverb (Free, WAV Export)",
+      "description": "Slow a video's audio and add reverb in your browser, keep it in sync with your clips, and export a WAV you can drop straight back onto the video.",
+      "index": true,
+      "navLabel": "Video slowed and reverb",
+      "lastModified": "2026-12-15",
+      "canonical": "/make-video-slowed-and-reverb/"
     }
   ],
   "nav": [
@@ -181,6 +192,10 @@
     {
       "label": "How to make slowed and reverb",
       "href": "/make-a-song-slowed-and-reverb/"
+    },
+    {
+      "label": "Video slowed and reverb",
+      "href": "/make-video-slowed-and-reverb/"
     }
   ],
   "navGroups": [],
@@ -781,6 +796,10 @@
         {
           "label": "How to make slowed and reverb",
           "href": "/make-a-song-slowed-and-reverb/"
+        },
+        {
+          "label": "Video slowed and reverb",
+          "href": "/make-video-slowed-and-reverb/"
         },
         {
           "label": "Pricing",
