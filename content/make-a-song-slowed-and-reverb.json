@@ -131,7 +131,7 @@
     {
       "id": "capcut",
       "title": "In CapCut: slow the picture, mix the audio first",
-      "body": "CapCut is a video editor, so it is the last step rather than the first: its Speed tool changes a clip's pace but gives you no reverb for audio, and anything added there is baked into a video export.",
+      "body": "CapCut is a video editor, so it is the last step rather than the first: its Speed tool changes a clip's pace but gives you no reverb for audio, and anything added there is baked into a video export. If the job is slowing a video's own audio — keeping it in sync with the picture and putting the WAV back on the clip — the walkthrough at [make a video slowed and reverb](/make-video-slowed-and-reverb/) covers that side of it.",
       "steps": [
         {
           "title": "1. Make the audio in the maker",
