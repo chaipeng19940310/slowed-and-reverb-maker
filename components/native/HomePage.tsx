@@ -7,6 +7,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SingleMixTool, BatchMixTool } from "./MixTool";
 import { Rich } from "./rich";
+import { HeroTool } from "../Layout";
 import AuthReturnHandler from "../AuthReturnHandler";
 import CheckoutRecovery from "../CheckoutRecovery";
 
@@ -98,19 +99,19 @@ export default function HomePage({
       <main id="main">
         <AuthReturnHandler />
         <CheckoutRecovery />
-        <section className="hero" id="tool">
-          <div className="hero-inner">
-            <h1>{content.h1}</h1>
-            <SingleMixTool t={t} onFileLoaded={() => setFileLoaded(true)} />
-            {fileLoaded ? (
-              <div className="batch-wrap" data-batch-section>
-                <h2 className="batch-heading">{t.batchChoose}</h2>
-                <BatchMixTool t={t} />
-              </div>
-            ) : null}
-            <Rich text={content.heroText} className="lede" />
-          </div>
-        </section>
+        <HeroTool
+          id="tool"
+          title={content.h1}
+          intro={<Rich text={content.heroText} className="lede" />}
+        >
+          <SingleMixTool t={t} onFileLoaded={() => setFileLoaded(true)} />
+          {fileLoaded ? (
+            <div className="batch-wrap" data-batch-section>
+              <h2 className="batch-heading">{t.batchChoose}</h2>
+              <BatchMixTool t={t} />
+            </div>
+          ) : null}
+        </HeroTool>
         {content.sections.map((section) =>
           section.id === "faq" ? (
             <section key={section.id} id={faqSection?.id} className="section">
