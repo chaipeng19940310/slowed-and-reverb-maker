@@ -88,6 +88,73 @@ export function httpsRedirectFor(requestUrl) {
   return url.toString();
 }
 
+// - The www twin of the configured site host (www.example.com <->
+//   example.com), or null when the request host is not the twin. The alias is
+//   owned by publicHostRedirect after the custom routes, so the broad
+//   canonical rule must not move it first: that rule would redirect an API,
+//   payment or auth path and a POST on the alias before they can be declined.
+export function twinHostnameFor(requestUrl, siteUrl) {
+  let url, site;
+  try { url = new URL(requestUrl); site = new URL(siteUrl); } catch { return null; }
+  const host = url.hostname.toLowerCase();
+  const siteHost = site.hostname.toLowerCase();
+  const twin = siteHost.startsWith("www.") ? siteHost.slice(4) : "www." + siteHost;
+  return host === twin ? twin : null;
+}
+
+// - The alias host (www <-> apex of NEXT_PUBLIC_SITE_URL) is moved to the
+//   canonical one, but only for a clean GET or HEAD of a static public page:
+//   never an API, payment, auth, webhook or admin path, never a non-GET
+//   method, and never a URL carrying an OAuth or checkout parameter (code,
+//   token, state, session_id), which may be mid-flow. Anything uncertain — a
+//   non-https or port-bearing site URL, a bare single-label or hosting
+//   hostname (workers.dev, pages.dev, localhost), or a request on plain http
+//   or with a port — is skipped, and the preview never redirects at all.
+export function publicHostRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
+      !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
+  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+      /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
+      /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
+  url.hostname = site.hostname;
+  return url.href;
+}
+
+// - A public hashed stylesheet (/–next/static/css/…, /__shipsite/static/…)
+//   that a stale cached HTML still names is recovered from the edge cache
+//   when the current build no longer ships it (production 404 only), and a
+//   freshly served one is kept there for that recovery. Every guard fails
+//   open: preview, non-GET, query strings, Authorization or Range requests
+//   and anything but a text/css 200 are passed through untouched, and a
+//   missing or failing cache never blocks asset delivery.
+export async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 // - A page or crawler request is moved with 301. Any other method (a
 //   webhook or form POST sent to http) gets 308, because a 301 lets the
 //   client resend it as a GET without its body.
@@ -113,6 +180,9 @@ export function canonicalHostRedirectFor(requestUrl, environment, siteUrl) {
   const host = url.hostname.toLowerCase();
   const targetHost = target.hostname.toLowerCase();
   if (host === targetHost || host === "localhost" || host.endsWith(".localhost") || /^[\d.]+$/.test(host) || host.startsWith("[")) return null;
+  // The twin alias is left to publicHostRedirect after the custom routes
+  // (see twinHostnameFor): only a clean GET of a static public page moves.
+  if (host === twinHostnameFor(requestUrl, siteUrl)) return null;
   target.pathname = url.pathname;
   target.search = url.search;
   target.hash = url.hash;
@@ -137,7 +207,7 @@ export function cacheControlFor(pathname, status) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonicalUrl = canonicalHostRedirectFor(request.url, env.SHIPSITE_ENVIRONMENT, env.NEXT_PUBLIC_SITE_URL);
@@ -155,9 +225,20 @@ export default {
       if (env.SHIPSITE_ENVIRONMENT === "preview") apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
       return new Response(apiResponse.body, { status: apiResponse.status, headers: apiHeaders });
     }
+    // The alias host moves only static public pages, after the custom routes
+    // above: API, payment, sign-in and webhook paths keep answering on the
+    // host they were called on, and the preview never redirects.
+    const aliasUrl = publicHostRedirect(request, env);
+    if (aliasUrl) return new Response(null, { status: httpsRedirectStatus(request.method),
+      headers: { Location: aliasUrl, "Cache-Control": "public, max-age=3600" } });
     const response = await env.ASSETS.fetch(request);
-    const headers = new Headers(response.headers);
-    const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
+    // Recover a hashed stylesheet the current build no longer ships from the
+    // edge cache, and keep a fresh one there for that recovery (production
+    // GETs of public hashed css only). Awaited before the headers below are
+    // built, so a restored response is the one they are applied to.
+    const retained = await retainedStyle(request, response, env, ctx);
+    const headers = new Headers(retained.headers);
+    const cacheControl = cacheControlFor(new URL(request.url).pathname, retained.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox
@@ -191,8 +272,8 @@ export default {
         console.warn(`csp-route-unmapped:${routeKey} — withholding script-src (fail-open)`);
       }
     }
-    const status = permanentRedirectStatus(response.status);
-    return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+    const status = permanentRedirectStatus(retained.status);
+    return new Response(retained.body, { status, statusText: status === retained.status ? retained.statusText : "Permanent Redirect", headers });
   },
   // Domain mail: forward to the owner first, then keep a copy for the Studio inbox.
   async email(message, env, ctx) {
