@@ -217,15 +217,25 @@ img, svg { max-width: 100%; }
 
 .plan-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* 45–75 characters per line (design-floor:prose-measure): a 3-column grid
+     leaves each card ~266px of text, about 27 characters a line; two wide
+     cards per row keep the card body near 52 characters a line. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
   margin-top: 24px;
-  max-width: 1020px;
+  max-width: var(--content-width);
+}
+@media (min-width: 981px) {
+  .plan-card:last-child {
+    grid-column: 1 / -1;
+    max-width: calc(50% - 10px);
+    justify-self: center;
+  }
 }
 .plan-card {
   background: var(--bg-step);
   border-radius: var(--radius);
-  padding: 24px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 12px;
