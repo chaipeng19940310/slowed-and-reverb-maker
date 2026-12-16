@@ -33,7 +33,7 @@ export function Rich({ text, className }: { text: string; className?: string }) 
                   </a>
                 );
               }
-              return <span key={i}>{part}</span>;
+              return part;
             })}
           </p>
         );
