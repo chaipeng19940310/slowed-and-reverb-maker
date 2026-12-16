@@ -35,19 +35,23 @@
         "alt": "Headphones on a stand, ready for checking a mix",
         "caption": "Listen on headphones to hear how far the tail extends past the last hit."
       },
-      "body": "Load the example in the tool and switch between Original and Mix. In the mix waveform, Dry end marks where the source audio stops; Reverb end marks the end of the fade. Play from just before the last beat to hear the difference.",
+      "body": "Compare the same short excerpt every time and change one setting at a time — then the difference you hear is the setting you moved. Play from just before the last beat each time; in the mix waveform, Dry end marks where the source audio stops and Reverb end where the fade ends.",
       "items": [
         {
-          "title": "Original",
-          "body": "Count the taps before the final hit. They give you a reference for how far apart the beats sound before the edit."
+          "title": "First, reverb off",
+          "body": "Set reverb to 0% so the mix is only slowed audio. This is your baseline: any change you hear next is a setting you made, not the effect."
         },
         {
-          "title": "Rendered mix",
-          "body": "Listen for the sound that remains after the last tap. The waveform marks the last hit and the point where the sound ends."
+          "title": "Then slow down",
+          "body": "Keep reverb at 0% and lower the speed. Switch between Original and Mix on the same excerpt until the pacing sounds right."
         },
         {
-          "title": "Watch the ending",
-          "body": "Follow the playhead in the video to hear the fade while you see how long it lasts."
+          "title": "Then pitch follow, at that speed",
+          "body": "With the speed fixed, toggle pitch follow off and on. The voice drops only while it is off; keep whichever sounds right and note it."
+        },
+        {
+          "title": "Last, add reverb and hear the tail",
+          "body": "Raise the reverb amount, play from just before the last hit, and listen for how far the tail extends past it before you export."
         }
       ]
     },
