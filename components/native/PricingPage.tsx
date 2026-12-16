@@ -1,3 +1,4 @@
+import "../../app/frame.css";
 import type { ReactNode } from "react";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
@@ -115,60 +116,62 @@ export default function PricingPage({
         <section id="plans" className="section" aria-labelledby="plans-title">
           <h2 id="plans-title">{plans?.title ?? "Pro plans"}</h2>
           {plans?.body ? <Rich text={plans.body} /> : null}
-          <div className="plan-grid">
-            <PlanCard
-              name="Free"
-              price="$0"
-              per="today"
-              benefit="Hear the full mix, reverb tail included, and export a WAV now."
-              note="No account, nothing to install."
-              features={FREE_FEATURES}
-            >
-              <a className="btn plan-btn" href="/#tool">
-                Open the free maker
-              </a>
-            </PlanCard>
-            <PlanCard
-              name="Pro monthly"
-              price="$4.99"
-              per="/ month"
-              benefit="The most popular choice — finish a set of clips without dialing in the same sound again."
-              note="For regular batch edits."
-              features={PRO_ENTITLEMENTS}
-              highlighted
-              specs
-            >
-              <CheckoutLink
-                className="btn btn-primary plan-btn"
-                href="/api/pay/checkout?plan=pro"
-                via="pricing"
-                tier="pro"
-                data-shipsite-checkout="pro"
-                data-product="pro"
+          <div className="ss-set">
+            <div className="plan-grid ss-cards" data-columns="2">
+              <PlanCard
+                name="Free"
+                price="$0"
+                per="today"
+                benefit="Hear the full mix, reverb tail included, and export a WAV now."
+                note="No account, nothing to install."
+                features={FREE_FEATURES}
               >
-                Get Pro for $4.99 a month
-              </CheckoutLink>
-            </PlanCard>
-            <PlanCard
-              name="Pro yearly"
-              price="$4.16"
-              per="/ month"
-              benefit="The same Pro on one payment that covers 12 months."
-              note="Save 17% compared with monthly. Billed as $49.90 today, renews at $49.90 a year."
-              features={YEARLY_FEATURES}
-              specs
-            >
-              <CheckoutLink
-                className="btn plan-btn"
-                href="/api/pay/checkout?plan=pro-year"
-                via="pricing"
-                tier="pro-year"
-                data-shipsite-checkout="pro-year"
-                data-product="pro-year"
+                <a className="btn plan-btn" href="/#tool">
+                  Open the free maker
+                </a>
+              </PlanCard>
+              <PlanCard
+                name="Pro monthly"
+                price="$4.99"
+                per="/ month"
+                benefit="The most popular choice — finish a set of clips without dialing in the same sound again."
+                note="For regular batch edits."
+                features={PRO_ENTITLEMENTS}
+                highlighted
+                specs
               >
-                Get Pro yearly for $49.90 ($4.16 a month)
-              </CheckoutLink>
-            </PlanCard>
+                <CheckoutLink
+                  className="btn btn-primary plan-btn"
+                  href="/api/pay/checkout?plan=pro"
+                  via="pricing"
+                  tier="pro"
+                  data-shipsite-checkout="pro"
+                  data-product="pro"
+                >
+                  Get Pro for $4.99 a month
+                </CheckoutLink>
+              </PlanCard>
+              <PlanCard
+                name="Pro yearly"
+                price="$4.16"
+                per="/ month"
+                benefit="The same Pro on one payment that covers 12 months."
+                note="Save 17% compared with monthly. Billed as $49.90 today, renews at $49.90 a year."
+                features={YEARLY_FEATURES}
+                specs
+              >
+                <CheckoutLink
+                  className="btn plan-btn"
+                  href="/api/pay/checkout?plan=pro-year"
+                  via="pricing"
+                  tier="pro-year"
+                  data-shipsite-checkout="pro-year"
+                  data-product="pro-year"
+                >
+                  Get Pro yearly for $49.90 ($4.16 a month)
+                </CheckoutLink>
+              </PlanCard>
+            </div>
           </div>
           <p id="plan-terms" className="plan-terms">
             7-day money-back guarantee: if you have not used Pro, request a full refund
