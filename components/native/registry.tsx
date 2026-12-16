@@ -29,5 +29,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/make-a-song-slowed-and-reverb/": GuidePage,
   "/make-video-slowed-and-reverb/": GuidePage,
+  "/slow-and-reverb-generator/": GuidePage,
 };
 

@@ -1,0 +1,64 @@
+{
+  "title": "Slow and Reverb Generator – Free Online, No Upload",
+  "description": "Turn any MP3 or WAV into a slowed + reverb mix right in your browser. Presets, pitch-follow speed and free WAV export — nothing is uploaded.",
+  "h1": "Slow and Reverb Generator",
+  "heroText": "Pick an MP3 or WAV from your device, set the speed and reverb amount, and hear the mix in a preview before you export. The generator below runs entirely in your browser — your audio never leaves it, so there is no upload and no account. Start from the Slowed + Reverb preset (0.85×, 55%) and adjust from what you hear.",
+  "ctas": [
+    {
+      "label": "Generate your mix",
+      "href": "/slow-and-reverb-generator/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "What a slow and reverb generator does",
+      "body": "It does two things to one file. It slows the playback speed down to somewhere between 0.5× and 1×, and it adds a reverb — the sense of the song playing in a larger space. The reverb tail keeps ringing after the last note, and the generator renders that tail into the file in full rather than cutting the export off at the final note, so the ending you preview is the ending you take away."
+    },
+    {
+      "id": "presets",
+      "title": "Four presets, one starting point each",
+      "body": "The generator ships with a preset for each common style. Every one is adjustable after you pick it — treat the values as a first guess, then listen.",
+      "items": [
+        {
+          "title": "Slowed + Reverb",
+          "body": "The classic: slower playback with a reverb tail behind it. 0.85× at 55% reverb is the starting point, with the pitch dropping along with the speed."
+        },
+        {
+          "title": "Nightcore",
+          "body": "The opposite direction — the track plays faster and brighter, with the pitch rising as the speed climbs."
+        },
+        {
+          "title": "Sped Up",
+          "body": "Faster playback without the pitch jump: the same speed push, but the vocal stays where it was."
+        },
+        {
+          "title": "Slowed only",
+          "body": "Just the speed, no reverb. Useful when you want to judge the slowdown on its own before committing to a space."
+        }
+      ]
+    },
+    {
+      "id": "pitch-follow",
+      "title": "Pitch follows speed: on or off",
+      "body": "The pitch-follow toggle decides what slowing down does to the vocal. With it on, the generator behaves like a turntable: slow the track and the pitch drops with it, which is the sound the slowed and reverb style is known for. With it off, the track slows while the pitch stays at its original level — the vocal keeps its key and only the timing changes. Both versions come from the same file, so try the toggle both ways on one verse before you settle."
+    },
+    {
+      "id": "in-your-browser",
+      "title": "Processed where the file already is",
+      "body": "All of this happens on your device: the generator reads your file, applies the speed and reverb, and encodes the result locally. It runs the same way on a phone browser as on a desktop one, and the export is a free WAV download — no sign-in between you and the file."
+    },
+    {
+      "id": "next-steps",
+      "title": "Generate your first mix",
+      "body": "Scroll back to the generator, add a file, and let a preset get you most of the way — then adjust by ear and play past the last note before exporting. If this is a full song and you want the slower, step-by-step route through it, the [song walkthrough](/make-a-song-slowed-and-reverb/) covers choosing speed and reverb amounts in more detail; if your audio lives inside a video, the [video-audio guide](/make-video-slowed-and-reverb/) starts from the clip instead.",
+      "items": [
+        {
+          "title": "Generate, listen, export",
+          "body": "One file, one pass: pick the audio, choose a preset, fine-tune the speed and reverb by ear, then generate the WAV and keep it."
+        }
+      ]
+    }
+  ]
+}

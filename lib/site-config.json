@@ -178,12 +178,27 @@
       "navLabel": "Video slowed and reverb",
       "lastModified": "2026-12-15",
       "canonical": "/make-video-slowed-and-reverb/"
+    },
+    {
+      "path": "/slow-and-reverb-generator/",
+      "contentKey": "slow-and-reverb-generator",
+      "role": "tool_variant",
+      "title": "Slow and Reverb Generator – Free Online, No Upload",
+      "description": "Turn any MP3 or WAV into a slowed + reverb mix right in your browser. Presets, pitch-follow speed and free WAV export — nothing is uploaded.",
+      "index": true,
+      "navLabel": "Generator",
+      "lastModified": "2026-12-16",
+      "canonical": "/slow-and-reverb-generator/"
     }
   ],
   "nav": [
     {
       "label": "Maker",
       "href": "/"
+    },
+    {
+      "label": "Generator",
+      "href": "/slow-and-reverb-generator/"
     },
     {
       "label": "Pricing",

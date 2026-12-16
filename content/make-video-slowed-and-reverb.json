@@ -37,7 +37,7 @@
         },
         {
           "title": "3. Set the reverb amount",
-          "body": "Raise the reverb until the mix sits in the space you want. Slowed audio carries reverb more gracefully than the original, so the amount that sounds right is often a little higher than you would have set at full speed."
+          "body": "Raise the reverb until the mix sits in the space you want. Slowed audio carries reverb more gracefully than the original, so the amount that sounds right is often a little higher than you would have set at full speed. If you would rather not dial the speed and reverb in by hand, the [slow and reverb generator](/slow-and-reverb-generator/) is the preset-first version of the same tool: pick a style, then export the WAV."
         },
         {
           "title": "4. Preview, then export",
