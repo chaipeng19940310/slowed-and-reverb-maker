@@ -15,7 +15,7 @@
     {
       "id": "make-your-mix",
       "title": "Make your mix",
-      "body": "Use a preset as a starting point, or adjust the controls yourself. To apply the same settings to several files, see [batch export plans](/pricing/). To slow a track without adding room sound, set reverb to 0% in Slowed and Reverb Maker.",
+      "body": "Use a preset as a starting point, or adjust the controls yourself. To apply the same settings to several files, see [batch export plans](/pricing/). To slow a track without adding room sound, start from the reverb-off baseline in the listening steps below.",
       "table": {
         "caption": "The controls that shape the mix",
         "columns": ["Control", "Range", "What it does"],
@@ -43,7 +43,7 @@
         },
         {
           "title": "Then slow down",
-          "body": "Keep reverb at 0% and lower the speed. Switch between Original and Mix on the same excerpt until the pacing sounds right."
+          "body": "Leave the reverb where it is and lower the speed. Switch between Original and Mix on the same excerpt until the pacing sounds right."
         },
         {
           "title": "Then pitch follow, at that speed",
