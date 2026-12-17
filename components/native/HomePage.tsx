@@ -38,14 +38,14 @@ function Section({ section }: { section: PageContent["sections"][number] }) {
           </ol>
         ) : null}
         {section.items?.length ? (
-          <ul className="point-list">
+          <ol className="step-list">
             {section.items.map((item) => (
               <li key={item.title}>
                 <h3>{item.title}</h3>
                 <Rich text={item.body} />
               </li>
             ))}
-          </ul>
+          </ol>
         ) : null}
         {section.table ? (
           <figure className="section-table">
