@@ -255,6 +255,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
   const [phase, setPhase] = useState<Phase>("idle");
   const [progress, setProgress] = useState(0);
   const [stage, setStage] = useState("");
+  const [downloadRequest, setDownloadRequest] = useState({ url: "", count: 0 });
   const [rendered, setRendered] = useState<Rendered | null>(null);
   const [error, setError] = useState("");
   const [dragOver, setDragOver] = useState(false);
@@ -809,6 +810,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
               href={rendered.url}
               download={rendered.name}
               onClick={() => {
+                setDownloadRequest(previous => ({ url: rendered.url, count: previous.count + 1 }));
                 track("export", { mode: "single" });
                 if (auditionFlag.current && !previewExportFlag.current) {
                   previewExportFlag.current = true;
@@ -818,6 +820,11 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
             >
               ⬇ {t.downloadWav} · {(rendered.bytes / 1048576).toFixed(1)} MB
             </a>
+            <p role="status">
+              {downloadRequest.url === rendered.url
+                ? <span key={downloadRequest.count}>WAV download requested. Check your browser’s downloads or click again to retry.</span>
+                : "This WAV is free. No Pro plan needed."}
+            </p>
             <button
               type="button"
               className="btn"

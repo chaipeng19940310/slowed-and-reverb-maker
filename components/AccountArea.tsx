@@ -1,4 +1,5 @@
 "use client";
+import { usePathname } from "next/navigation";
 import { safeReturnTo } from "../lib/auth-return.mjs";
 
 // The header's account area (Shipsite's starter; the site's engineer owns the file once it is in the tree).
@@ -33,7 +34,8 @@ export type Account =
 
 const HINT_COOKIE = "shipsite_session_hint";
 
-let current: Account = { status: "loading" };
+const initial: Account = { status: "loading" };
+let current: Account = initial;
 let pending: Promise<void> | null = null;
 const listeners = new Set<() => void>();
 const publish = (next: Account) => { current = next; listeners.forEach((listener) => listener()); };
@@ -99,7 +101,7 @@ export function useAccount(): Account {
   const account = useSyncExternalStore(
     (listener) => { listeners.add(listener); return () => { listeners.delete(listener); }; },
     () => current,
-    () => ({ status: "loading" }) as Account,
+    () => initial,
   );
   useEffect(() => {
     if (current.status === "loading") void refreshAccount();
@@ -176,7 +178,8 @@ export function AccountArea(props: AccountAreaProps) {
 export function AccountAreaView({ account, layout = "menu", labels, planName, pricingHref = "/pricing/", portalHref = "/api/pay/portal", className }: AccountAreaProps & { account: Account }) {
   const words = { ...ENGLISH, ...labels };
   const [open, setOpen] = useState(false);
-  const [here, setHere] = useState("/");
+  const pathname = usePathname();
+  const [here, setHere] = useState(() => safeReturnTo(pathname) ?? "/");
   const menuId = useId();
   const root = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
@@ -185,7 +188,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     const carry = new URLSearchParams(window.location.search).get("returnTo");
     const target = safeReturnTo(carry) ?? (carry ? "/" : safeReturnTo(window.location.pathname + window.location.search) ?? "/");
     setHere(target);
-  }, []);
+  }, [pathname]);
   useEffect(() => {
     if (!open) return;
     const away = (event: MouseEvent) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };
@@ -197,12 +200,12 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
 
   if (account.status !== "signed-in") {
-    const ready = account.status === "signed-out" && account.signInReady;
+    const ready = account.status === "loading" || account.signInReady;
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
-          ? <a target="_top" href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
-          : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
+          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
+          : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{words.comingSoon}</button>}
       </div>
     );
   }
