@@ -355,7 +355,7 @@ img, svg { max-width: 100%; }
   background: var(--accent);
   color: #fff6f7;
 }
-.btn-primary:hover { background: var(--accent-strong); }
+.btn-primary:hover { background: var(--accent-strong); color: #fff6f7; }
 .btn-primary:active { background: #9a1b32; }
 .btn-primary[aria-disabled="true"] {
   /* not-ready keeps the accent fill and shape; only the contrast drops */
