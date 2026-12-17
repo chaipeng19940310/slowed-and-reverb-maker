@@ -392,10 +392,10 @@ img, svg { max-width: 100%; }
   list-style: none;
   margin: 18px 0 0;
   padding: 0;
-  max-width: 48ch;
   display: grid;
   gap: 14px;
 }
+.step-list:not(.ss-cards), .point-list { max-width: 48ch; }
 .step-list { counter-reset: step; }
 .step-list li {
   counter-increment: step;

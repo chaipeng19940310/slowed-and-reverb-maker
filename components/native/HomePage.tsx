@@ -25,17 +25,19 @@ function Section({ section }: { section: PageContent["sections"][number] }) {
           </figure>
         ) : null}
         {section.steps?.length ? (
-          <ol className="step-list">
-            {section.steps.map((step) => (
-              <li key={step.title}>
-                <h3>{step.title}</h3>
-                <Rich text={step.body} />
-                {step.image ? (
-                  <img src={step.image.src} alt={step.image.alt} loading="lazy" className="step-figure" />
-                ) : null}
-              </li>
-            ))}
-          </ol>
+          <div className="ss-set">
+            <ol className="step-list ss-cards" data-columns="2">
+              {section.steps.map((step) => (
+                <li key={step.title}>
+                  <h3>{step.title}</h3>
+                  <Rich text={step.body} />
+                  {step.image ? (
+                    <img src={step.image.src} alt={step.image.alt} loading="lazy" className="step-figure" />
+                  ) : null}
+                </li>
+              ))}
+            </ol>
+          </div>
         ) : null}
         {section.items?.length ? (
           <ol className="step-list">
