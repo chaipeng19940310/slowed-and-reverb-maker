@@ -140,6 +140,26 @@
   ],
   "faq": [
     {
+      "question": "Is this reverb and slowed generator free to use?",
+      "answer": "Yes for single-file edits: pick a WAV or MP3 up to 100 MB, set the speed and reverb, and export the mix as a WAV — no account needed. Processing runs in your browser, so nothing uploads. Applying the same settings to a whole folder of files at once is the paid part; see the [batch export plans](/pricing/)."
+    },
+    {
+      "question": "What does the reverb and slowed maker actually change?",
+      "answer": "Two things: the playback speed (0.50×–1.50×, with pitch that follows the slowdown unless you switch pitch follow off) and the reverb amount (0–100% room sound over the dry audio). You hear each change immediately through the Original / Mix toggle, so you can judge the pacing before you commit to an export."
+    },
+    {
+      "question": "Is this slowed and reverb maker online free to use?",
+      "answer": "Yes. The tool runs entirely in your browser tab — there is nothing to install and no account to create for a single file. Load a track, adjust speed and reverb while it plays, and export the finished mix as a 16-bit PCM WAV that any editor accepts. Your file stays on your device the whole time; batch export of many files at once is what the paid plans add."
+    },
+    {
+      "question": "How does this slowed reverb maker keep my audio private?",
+      "answer": "The decoding, the slowdown and the reverb all happen locally in your browser with the Web Audio API; the file never leaves your device. That is why the picker has a 100 MB limit — the browser decodes the whole file into memory rather than sending it anywhere."
+    },
+    {
+      "question": "Does the slowed and reverb online tool export a real WAV file?",
+      "answer": "Yes. Export writes a 16-bit PCM WAV of the rendered mix, including the full reverb tail, as a new download. Your original file is never modified, so you can go back, move the speed or reverb, and export a different take."
+    },
+    {
       "question": "What if my file will not open or render?",
       "answer": "If a file is still syncing, wait until the local copy is complete: browser decoding needs [the whole file](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData), not a fragment.\n\nIf the browser cannot read the file, the tool says so beside the picker and keeps your current edit. Try another local copy — renaming the extension doesn't change the encoding inside.\n\nA small compressed file can take more memory once decoded. If rendering stalls, try a shorter section or a device with more available memory."
     },
