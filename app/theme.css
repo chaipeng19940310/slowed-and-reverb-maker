@@ -355,7 +355,7 @@ img, svg { max-width: 100%; }
   background: var(--accent);
   color: #fff6f7;
 }
-.btn-primary:hover { background: var(--accent-strong); }
+.btn-primary:hover { background: var(--accent-strong); color: #fff6f7; }
 .btn-primary:active { background: #9a1b32; }
 .btn-primary[aria-disabled="true"] {
   /* not-ready keeps the accent fill and shape; only the contrast drops */
@@ -392,10 +392,10 @@ img, svg { max-width: 100%; }
   list-style: none;
   margin: 18px 0 0;
   padding: 0;
-  max-width: 48ch;
   display: grid;
   gap: 14px;
 }
+.step-list:not(.ss-cards), .point-list { max-width: 48ch; }
 .step-list { counter-reset: step; }
 .step-list li {
   counter-increment: step;

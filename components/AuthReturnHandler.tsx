@@ -14,6 +14,7 @@
 // never sent into a redirect loop.
 
 import { useEffect, useRef, useState } from "react";
+import { refreshAccount, accountNow } from "./AccountArea";
 import { authReturnAction, withoutAuthParams, AUTH_RETURN_STORE_KEY, failureActionWithStoredReturnTo } from "../lib/auth-return.mjs";
 
 type Notice = { message: string; startUrl: string };
@@ -21,6 +22,7 @@ type Notice = { message: string; startUrl: string };
 export default function AuthReturnHandler() {
   const [notice, setNotice] = useState<Notice | null>(null);
   const ran = useRef(false);
+  const loginStarted = useRef(false);
 
   useEffect(() => {
     if (ran.current) return;
@@ -46,26 +48,22 @@ export default function AuthReturnHandler() {
       setNotice({ message: action.message, startUrl: action.startUrl });
       return;
     }
-    // The prompt shows before anything else: it is what the visitor reads
-    // while the redirect runs, and the link is the fallback if it cannot run.
     setNotice({ message: action.message, startUrl: action.startUrl });
-    // The sign-in control stays on the page and waits for a click: auto-navigating
-    // a signed-out visitor to Google strips the control before it can be pressed
-    // (commerce:google-sign-in). Only a visitor already signed in (a stale link,
-    // another tab) continues automatically — never a loop.
-    fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((body) => {
-        if (body?.signedIn) window.location.replace(action.returnTo ?? "/");
-      })
-      .catch(() => {});
+    // Reuse the header check. A late session response must never replace
+    // a native navigation that the visitor has already started.
+    const destination = action.returnTo ?? "/";
+    void refreshAccount().then(() => {
+      if (!loginStarted.current && accountNow().status === "signed-in") {
+        window.location.replace(destination);
+      }
+    });
   }, []);
 
   if (!notice) return null;
   return (
     <div className="auth-notice" role="status">
       <p className="auth-notice-text">{notice.message}</p>
-      <a target="_top" className="auth-notice-link" href={notice.startUrl} data-shipsite-google-login="true">
+      <a onClick={() => { loginStarted.current = true; }} className="auth-notice-link" href={notice.startUrl} data-shipsite-google-login="true">
         Sign in with Google
       </a>
     </div>
