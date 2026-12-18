@@ -594,7 +594,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
           <span className="btn choose-btn">{t.chooseFile}</span>
         </label>
         <div className="input-side">
-          <p className="format-hint">{t.formatHint}</p>
+          {file && <p className="format-hint">{t.formatHint}</p>}
           {error && (
             <p className="form-error" role="alert" data-shipsite-error>
               {error}{" "}

@@ -63,7 +63,7 @@
         "alt": "A phone playing the mix with earbuds beside it",
         "caption": "Check the ending on the speaker your audience uses — a small phone speaker hides the end of the fade."
       },
-      "body": "The picker shows which files you can open: WAV or MP3 up to 100 MB. The mix exports as WAV. Processing happens in your browser, so your file stays on your device. If your editor asks for a WAV encoding, Slowed and Reverb Maker exports 16-bit PCM."
+      "body": "The picker shows which files you can open: WAV or MP3. The mix exports as WAV. Processing happens in your browser, so your file stays on your device. If your editor asks for a WAV encoding, Slowed and Reverb Maker exports 16-bit PCM."
     },
     {
       "id": "how-it-works",
@@ -141,7 +141,7 @@
   "faq": [
     {
       "question": "Is this reverb and slowed generator free to use?",
-      "answer": "Yes for single-file edits: pick a WAV or MP3 up to 100 MB, set the speed and reverb, and export the mix as a WAV — no account needed. Processing runs in your browser, so nothing uploads. Applying the same settings to a whole folder of files at once is the paid part; see the [batch export plans](/pricing/)."
+      "answer": "Yes for single-file edits: pick a WAV or MP3, set the speed and reverb, and export the mix as a WAV — no account needed. Processing runs in your browser, so nothing uploads. Applying the same settings to a whole folder of files at once is the paid part; see the [batch export plans](/pricing/)."
     },
     {
       "question": "What does the reverb and slowed maker actually change?",
@@ -153,7 +153,7 @@
     },
     {
       "question": "How does this slowed reverb maker keep my audio private?",
-      "answer": "The decoding, the slowdown and the reverb all happen locally in your browser with the Web Audio API; the file never leaves your device. That is why the picker has a 100 MB limit — the browser decodes the whole file into memory rather than sending it anywhere."
+      "answer": "The decoding, the slowdown and the reverb all happen locally in your browser with the Web Audio API; the file never leaves your device. That is why the picker has a file size limit — the browser decodes the whole file into memory rather than sending it anywhere."
     },
     {
       "question": "Does the slowed and reverb online tool export a real WAV file?",
