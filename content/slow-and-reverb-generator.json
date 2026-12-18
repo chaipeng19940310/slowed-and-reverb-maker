@@ -1,13 +1,13 @@
 {
-  "title": "Slow and Reverb Generator – Free Online, No Upload",
-  "description": "Turn any MP3 or WAV into a slowed + reverb mix right in your browser. Presets, pitch-follow speed and free WAV export — nothing is uploaded.",
+  "title": "Slow and Reverb Generator – Preview Speed & Pitch",
+  "description": "How long will your song be at 0.85×? See a 3-minute example, choose whether pitch drops, then preview your MP3 or WAV in the browser.",
   "h1": "Slow and Reverb Generator",
   "updated": "2026-12-12",
-  "heroText": "Pick an MP3 or WAV from your device, set the speed and reverb amount, and hear the mix in a preview before you export. The generator below runs entirely in your browser — your audio never leaves it, so there is no upload and no account. Start from the Slowed + Reverb preset (0.85×, 55%) and adjust from what you hear.",
+  "heroText": "At 0.85×, a 3-minute song lasts about 3:32 before the reverb tail. To estimate yours, divide the original length in seconds by the speed multiplier. Start with 55% reverb and listen to the chorus. If words blur together, lower the reverb without changing the speed.",
   "ctas": [
     {
-      "label": "Generate your mix",
-      "href": "/slow-and-reverb-generator/",
+      "label": "Open the mixer",
+      "href": "/",
       "primary": true
     }
   ],
