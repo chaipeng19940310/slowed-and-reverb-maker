@@ -47,13 +47,39 @@
         },
         {
           "title": "Then pitch follow, at that speed",
-          "body": "With the speed fixed, toggle pitch follow off and on. The voice drops only while it is off; keep whichever sounds right and note it."
+          "body": "With the speed fixed, toggle pitch follow off and on. With pitch follow on, the voice drops as you slow down; turn it off to keep the original key. Keep whichever sounds right and note it."
         },
         {
           "title": "Last, add reverb and hear the tail",
           "body": "Raise the reverb amount, play from just before the last hit, and listen for how far the tail extends past it before you export."
         }
       ]
+    },
+    {
+      "id": "pitch-or-key",
+      "title": "Keep the original key or let the voice drop?",
+      "body": "Hear the difference on the [example track](#tool) without uploading anything: load it, take the Slowed + Reverb preset (0.85× speed, 55% reverb), and play one vocal sentence through the Original / Mix toggle. With Pitch follows speed on, the same sentence comes back in the Mix lower than in the Original — slowing the take drops the voice with the speed. Switch Pitch follows speed off and press Mix again: the pacing stays slowed, but the sentence sits at the original key. Reverb never changes the key, so leave the amount wherever it sounds right and judge the pitch on the two takes.\n\nOnce you have heard both, keep the setting your audience expects: the classic slowed and reverb sound drops the voice with the speed, while a slowed cover that stays in its original key is easier to sing or remix over.",
+      "table": {
+        "caption": "The same sentence, one toggle apart",
+        "columns": [
+          "Pitch follows speed",
+          "What you hear at 0.85×"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "On (the default)",
+              "The voice drops with the slowdown — the classic slowed and reverb sound"
+            ]
+          },
+          {
+            "cells": [
+              "Off",
+              "The same slowed pacing, sung at the original key"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "compatibility",
