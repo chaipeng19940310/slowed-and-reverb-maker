@@ -14,40 +14,54 @@
   "sections": [
     {
       "id": "video-vs-song",
-      "title": "Why a video's audio is not the same job as a song file",
+      "title": "Slow the soundtrack, not the video file",
       "body": "When you slow a standalone song file, the only thing that changes is the file's length — you get a longer track and you play it. When you slow the audio inside a video edit, the picture is still running at its original speed, so the slowed mix has to be placed, trimmed and lined up against the frames rather than just played. That means three questions a song file never asks: where the slowdown starts, how much longer the audio runs than the picture, and whether the picture itself should be slowed to match.\n\nIf the file you want to slow is a song rather than a clip's audio, that task has its own walkthrough at [make a song slowed and reverb](/make-a-song-slowed-and-reverb/) — the effect is identical, the sync work is what this page adds."
     },
     {
-      "id": "four-steps",
-      "title": "The four steps in the maker",
-      "image": {
-        "src": "/images/cut.png",
-        "alt": "A desk with a video-editing timeline open on the screen",
-        "caption": "The slowed WAV goes back onto this timeline — keep room after the last beat for the tail."
-      },
-      "body": "The whole edit happens on one page in your browser, and nothing uploads: the file stays on your device from start to finish.",
+      "id": "beat-lands",
+      "title": "See where the beat lands at 0.85×",
+      "body": "Slowing shifts everything inside the file: a drop that sat at 12 seconds in the original sits later in the mix, because everything before it now takes longer to play through. At 0.85× the shift is predictable — every moment lands at its original time divided by 0.85 — so placement is a check, not an assumption.",
       "items": [
         {
-          "title": "1. Bring in the video's audio",
+          "title": "First beat: 0:00 is the one point that never moves",
+          "body": "Everything after the start shifts: a drop that sat at 12 seconds lands at about 14.1 seconds in the mix, and a 20-second track becomes about 23.5 seconds."
+        },
+        {
+          "title": "Keep the chosen drum hit on the cut point",
+          "body": "Pick the drum hit you want on the cut, note its time in the original, divide it by 0.85, and trim or slide the slowed mix in your editor so the hit sits on that cut frame. If the hit has to land on an exact frame, trim the slowed mix so it starts just before the hit rather than slowing the whole track from zero — starting the slowdown close to the beat keeps the offset small and easy to nudge."
+        },
+        {
+          "title": "One aligned beat is a placement, not a sync",
+          "body": "Aligning only one beat does not sync the whole clip: every moment before the hit shifted by its own 1 ÷ 0.85, and everything after it keeps drifting further from the picture as the mix plays on. Check later beats against the picture the same way before you commit."
+        }
+      ]
+    },
+    {
+      "id": "export-and-open",
+      "title": "Export the audio and open the maker",
+      "body": "The soundtrack you slow is the one your editing software already holds: export or extract it as a WAV or MP3, then hand that file to the maker on the homepage. The whole edit happens on one page in your browser, and nothing uploads: the file stays on your device from start to finish.",
+      "items": [
+        {
+          "title": "Export the soundtrack as a file",
           "body": "Export or extract the audio from your clip the way your editor does it, or pick the audio file directly if you already have one. The maker works on a local file, so the clip's sound needs to exist as a file on your device before it can be slowed."
         },
         {
-          "title": "2. Lower the speed",
-          "body": "Adjust Speed and decide whether to turn on Pitch follows speed. On gives you the familiar deeper vocal as the track slows; off keeps the original pitch under the slower tempo — the maker is setting the same switch the Web Audio platform documents as [preservesPitch](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/preservesPitch), so the two modes behave exactly as described there."
+          "title": "Load the slowed-and-reverb preset",
+          "body": "Add the file in the maker and load the Slowed + Reverb preset — 0.85× speed with the reverb around 55% is a working starting point, not a recipe. If you would rather pick a style first, the [slow and reverb generator](/slow-and-reverb-generator/) is the preset-first version of the same tool."
         },
         {
-          "title": "3. Set the reverb amount",
-          "body": "Raise the reverb until the mix sits in the space you want. Slowed audio carries reverb more gracefully than the original, so the amount that sounds right is often a little higher than you would have set at full speed. If you would rather not dial the speed and reverb in by hand, the [slow and reverb generator](/slow-and-reverb-generator/) is the preset-first version of the same tool: pick a style, then export the WAV."
+          "title": "Set the reverb amount",
+          "body": "Raise the reverb until the mix sits in the space you want. Slowed audio carries reverb more gracefully than the original, so the amount that sounds right is often a little higher than you would have set at full speed."
         },
         {
-          "title": "4. Preview, then export",
-          "body": "Use the preview to hear the change before committing — switch between the original and the mix to compare them directly. When the mix sounds right, export a WAV."
+          "title": "Compare against the original, then export the WAV",
+          "body": "Choose whether Pitch follows speed is on: on gives you the familiar deeper vocal as the track slows; off keeps the original pitch under the slower tempo — the maker is setting the same switch the Web Audio platform documents as [preservesPitch](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/preservesPitch), so the two modes behave exactly as described there. Switch between the original and the mix to hear the change before committing, then export a WAV."
         }
       ]
     },
     {
       "id": "keep-in-sync",
-      "title": "Keeping the video in sync",
+      "title": "Keep the cut fixed or slow the picture too",
       "body": "Slowed audio runs longer than the original, and that extra length has to go somewhere. At 0.85×, a 20-second stretch of audio becomes about 23.5 seconds, so the mix drifts roughly three and a half seconds past where the picture expects the sound to end. Before you commit, work out where that drift matters for your edit.",
       "items": [
         {
@@ -65,19 +79,28 @@
       ]
     },
     {
-      "id": "placement",
-      "title": "Putting the slowed beat on the right frame",
-      "body": "Slowing shifts everything inside the file: a drop that sat at 12 seconds in the original sits later in the mix, because everything before it now takes longer to play through. So placement is a check, not an assumption — find where the moment you want actually lands in the slowed mix, then trim or slide the mix in your editor so that moment sits on the frame you want.\n\nIf the moment has to hit an exact frame, trim the slowed mix so it starts just before that moment rather than slowing the whole track from zero. Starting the slowdown close to the beat keeps the offset small and easy to nudge."
-    },
-    {
-      "id": "reverb-tail",
-      "title": "Hear the whole tail before you export",
-      "body": "The reverb keeps ringing after the last note: that wash of late reflections is what audio engineers call the [reverb tail](https://www.soundonsound.com/techniques/using-reverb-delay), and how long it lasts is set by the reverb's decay, not by when the song stops.\n\nThe tail is rendered into the exported file rather than faded off — so if you drop the audio into your edit before you have heard where it actually ends, the ending gets cut at your editor's clip boundary exactly where you happened to stop listening.\n\nIn the preview, start playback near the end of the dry audio and listen through to where the reverb dies out completely. Then give your clip in the editor enough room after the last note to hold that tail. This is a listening check: stopping early in the maker does not trim anything, but stopping early in your edit does."
-    },
-    {
-      "id": "export-and-replace",
-      "title": "Export the WAV and drop it back on the video",
-      "body": "Export the WAV and bring it into your editor alongside the original clip. From there you have two arrangements: replace the original audio track with the slowed mix, when the whole edit runs slowed; or mute the original and lay the slowed mix under the picture as a new layer, when only part of the video is slowed or you want the original available for comparison.\n\nPlay the sequence end to end once before you publish — the same tail you checked in the maker now needs to survive inside your edit's clip length."
+      "id": "check-beats-and-tail",
+      "title": "Check the first beat, the last beat and the reverb tail",
+      "image": {
+        "src": "/images/cut.png",
+        "alt": "A desk with a video-editing timeline open on the screen",
+        "caption": "The slowed WAV goes back onto this timeline — keep room after the last beat for the tail."
+      },
+      "body": "Before the WAV goes back into the edit, three listening checks decide whether it survives there: where the first beat lands, where the last note ends, and how much room the reverb tail needs after it.",
+      "items": [
+        {
+          "title": "First beat: 0:00 never moves, the beats after it do",
+          "body": "The mix starts at the same instant as the original, so the first beat stays on the first frame. Every beat after it lands at its original time ÷ 0.85, so trim or slide the slowed mix in your editor until the drum hit you chose sits on its cut frame — and then check the beats after that one too, because aligning only one beat does not sync the whole clip."
+        },
+        {
+          "title": "Last note and the reverb tail",
+          "body": "The reverb keeps ringing after the last note: that wash of late reflections is what audio engineers call the [reverb tail](https://www.soundonsound.com/techniques/using-reverb-delay), and how long it lasts is set by the reverb's decay, not by when the song stops. In the maker's preview, start playback near the end of the dry audio and listen through to where the reverb dies out completely, then give the clip in your editor enough room after the last note to hold that tail — stopping early in the maker trims nothing, but stopping early in your edit cuts the ending exactly where you happened to stop listening."
+        },
+        {
+          "title": "Export the WAV and drop it back on the video",
+          "body": "Export the WAV and bring it into your editor alongside the original clip: replace the original audio track with the slowed mix when the whole edit runs slowed, or mute the original and lay the slowed mix under the picture as a new layer when only part of the video is slowed or you want the original available for comparison. Then play the sequence end to end once before you publish — the same tail you checked in the maker now needs to survive inside your edit's clip length."
+        }
+      ]
     }
   ],
   "faq": [
