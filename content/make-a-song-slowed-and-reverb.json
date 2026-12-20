@@ -2,7 +2,7 @@
   "title": "How to Make Slowed and Reverb Songs (Free Maker)",
   "description": "Step-by-step on iPhone, Audacity, FL Studio and CapCut, then make your own slowed and reverb song in the browser and export a WAV — free for single files.",
   "h1": "How to Make Slowed and Reverb Songs",
-  "heroText": "To slow and reverb a song, start with a 17-second local recording and try the Slowed + Reverb preset (0.85×, 55%) as a starting point, not a fixed recipe. Since 17 ÷ 0.85 = 20, the dry recording ends at about 20 seconds; the reverb may still be audible after that, so listen past the dry ending rather than treating 20 seconds as the total export length. To make a song slow and reverb with your own audio, open the [Slowed And Reverb Maker](/), try the same starting settings, and compare the original with the mix.",
+  "heroText": "To slow and reverb a song, start with a 17-second local recording and try the Slowed + Reverb preset (0.85×) as a starting point, not a fixed recipe. Since 17 ÷ 0.85 = 20, the dry recording ends at about 20 seconds; the reverb may still be audible after that, so listen past the dry ending rather than treating 20 seconds as the total export length. To make a song slow and reverb with your own audio, open the [Slowed And Reverb Maker](/), try the same starting settings, and compare the original with the mix.",
   "ctas": [
     {
       "label": "Open the maker",
@@ -14,7 +14,7 @@
     {
       "id": "four-steps",
       "title": "In the browser: the four steps",
-      "body": "The whole edit happens on one page, and nothing uploads: the file stays on your device from start to finish.",
+      "body": "Learning how to make songs slowed and reverb comes down to these four moves, and the whole edit happens on one page — nothing uploads: the file stays on your device from start to finish.",
       "items": [
         {
           "title": "1. Pick the file",
@@ -49,16 +49,16 @@
           "body": "Use the homepage entry link above to open the maker and load the example track, “Come Up For Air”. Choose two neighbouring lines of the vocal, and keep the speed at 0.85× and the Pitch follows speed switch exactly as they are."
         },
         {
-          "title": "Play the same spot twice: 0%, then the preset's 55%",
+          "title": "Play the same spot twice: 0%, then the preset amount",
           "body": "In the same place in the mix, set the reverb to 0% and play the two lines, then set it to the preset's 55% and play the same spot again. Each time, listen to the first syllable of the next line."
         },
         {
           "title": "If the first syllable blurs, step the amount back down",
-          "body": "When the syllable turns muddy at 55%, walk the reverb down a step at a time — 45%, then 35% — until the start of the line reads clearly. Only the reverb moves; the speed stays where you set it."
+          "body": "When the syllable turns muddy at the preset amount, walk the reverb down a step at a time — 45%, then 35% — until the start of the line reads clearly. Only the reverb moves; the speed stays where you set it."
         },
         {
           "title": "If both passes are unclear, go back to the original recording",
-          "body": "If the first syllable is unclear at 0% and at 55% alike, the problem is not the reverb amount: listen to the same two lines in the original recording first, and sort out the vocal reading there before adjusting the mix again."
+          "body": "If the first syllable is unclear at 0% and at the preset amount alike, the problem is not the reverb amount: listen to the same two lines in the original recording first, and sort out the vocal reading there before adjusting the mix again."
         }
       ]
     },
