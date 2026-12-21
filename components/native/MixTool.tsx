@@ -321,7 +321,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
     const failed = () => {
       if (current.current !== next) return;
       ended();
-      setPlayError("Playback unavailable. Allow audio in your browser and try again.");
+      setPlayError("Playback was blocked — this site needs permission to play audio. Allow it, then try again.");
     };
     const started = () => {
       if (current.current !== next) return;
@@ -475,7 +475,16 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
     setProgress(88);
     await new Promise((resolve) => window.setTimeout(resolve, 60));
     if (token !== renderAbort.current) return;
-    const blob = encodeWav(out);
+    let blob: Blob;
+    try {
+      blob = encodeWav(out);
+    } catch {
+      if (token !== renderAbort.current) return;
+      setPhase("error");
+      setError(t.errorEncode);
+      track("task_failure", { stage: "encode", reason: "error" });
+      return;
+    }
     if (token !== renderAbort.current) return;
     const url = URL.createObjectURL(blob);
     setProgress(100);
@@ -495,7 +504,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
     previewExportFlag.current = false;
     track("task_complete", { mode: "single" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [buffer, file, pitchFollows, selected, speed, stopPlayback, t.errorRender, t.stageEncode, t.stageRender, wet]);
+  }, [buffer, file, pitchFollows, selected, speed, stopPlayback, t.errorEncode, t.errorRender, t.stageEncode, t.stageRender, wet]);
 
   // Finder 5: a loaded file gets the default Slowed + Reverb mix immediately, so
   // the visitor hears a slowed version without pressing anything (competitors'
@@ -616,7 +625,14 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
               <span aria-hidden="true">{session?.who === "original" ? "❚❚" : "▶"}</span>{" "}
               {session?.who === "original" ? "Pause original" : "Play original"}
             </button>)}
-          {playError && <p className="form-error" role="alert">{playError}</p>}
+          {playError && (
+            <p className="form-error" role="alert" data-shipsite-error>
+              {playError}{" "}
+              <button type="button" className="btn-quiet" onClick={() => play(audition)}>
+                {t.tryAgain}
+              </button>
+            </p>
+          )}
           {file && <p className="format-hint">{t.formatHint}</p>}
           {error && (
             <p className="form-error" role="alert" data-shipsite-error>
@@ -626,6 +642,10 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
                 className="btn-quiet"
                 data-shipsite-retry={buffer ? "render" : "file"}
                 onClick={() => {
+                  setError("");
+                  setPhase("idle");
+                  setProgress(0);
+                  setStage("");
                   if (buffer) void runRender();
                   else inputRef.current?.click();
                 }}
@@ -943,10 +963,12 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
     batchAuditionFlag.current = false;
     batchPreviewExportFlag.current = false;
     batchDecodeFlag.current = false;
-    let stage: "decode" | "render" = "decode";
+    let stage: "decode" | "render" | "encode" = "decode";
+    let currentFile = "";
     let failed = false;
     try {
       for (const file of files) {
+        currentFile = file.name;
         const decoded = await readTrack(file);
         if (!batchDecodeFlag.current) {
           batchDecodeFlag.current = true;
@@ -954,8 +976,9 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
         }
         stage = "render";
         const rendered = await renderMix(decoded, speed, wet);
-        stage = "decode";
+        stage = "encode";
         const blob = encodeWav(rendered);
+        stage = "decode";
         out.push({
           name: `${stemOf(file.name)}-slowed-reverb.wav`,
           url: URL.createObjectURL(blob),
@@ -969,12 +992,18 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
       }
     } catch {
       failed = true;
-      setError(t.errorRender);
+      setError(
+        stage === "decode"
+          ? t.errorBatchDecode.replace("{file}", currentFile)
+          : stage === "encode"
+            ? t.errorBatchEncode.replace("{file}", currentFile)
+            : t.errorBatchRender.replace("{file}", currentFile),
+      );
       track("task_failure", { stage, reason: "error" });
     }
     setBusy(false);
     if (!failed) track("task_complete", { mode: "batch" });
-  }, [files, speed, stopPlayback, t.errorRender, wet]);
+  }, [files, speed, stopPlayback, t.errorBatchDecode, t.errorBatchEncode, t.errorBatchRender, wet]);
 
   return (
     <div className="tool-card batch-card" data-tool="batch-mix" data-capability="batch-mix" data-operation="batch-mix" data-state={busy ? "rendering" : results.length ? "ready" : "idle"}>
