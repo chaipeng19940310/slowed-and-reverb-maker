@@ -259,21 +259,21 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
   const [rendered, setRendered] = useState<Rendered | null>(null);
   const [error, setError] = useState("");
   const [dragOver, setDragOver] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  // What the playback node is currently slowed by, and where the mix is.
-  const liveSpeedRef = useRef(1);
-  const resumeAtRef = useRef(0);
-  const [audition, setAudition] = useState<"mix" | "original">("mix");
+  type Track = "mix" | "original";
+  type Session = { who: Track; time: () => number; dispose: () => void; timer?: number };
+  const current = useRef<Session | null>(null);
+  const [session, setSession] = useState<Session | null>(null);
+  const [selected, setSelected] = useState<Track>("mix");
+  const audition = session?.who ?? selected;
   // Pitch follows the speed by default (the classic slowed sound); off keeps
   // the source pitch and only stretches the length.
   const [pitchFollows, setPitchFollows] = useState(true);
   const [position, setPosition] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const originalFile = useRef<File | null>(null);
+  const [playError, setPlayError] = useState("");
   const ctxRef = useRef<AudioContext | null>(null);
-  const sourceRef = useRef<AudioBufferSourceNode | null>(null);
-  const startedAtRef = useRef(0);
   const offsetRef = useRef(0);
-  const tickRef = useRef<number | null>(null);
   const renderAbort = useRef(0);
   // One measurement flag per moment (owner-accounts.md "Events"): the task's
   // first adjusted audition, whether this edit was actually auditioned before
@@ -282,84 +282,52 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
   const auditionFlag = useRef(false);
   const previewExportFlag = useRef(false);
 
-  const mediaRef = useRef<HTMLAudioElement | null>(null);
   const busy = phase === "decoding" || phase === "rendering" || phase === "encoding";
 
   const stopPlayback = useCallback(() => {
-    if (tickRef.current !== null) window.clearInterval(tickRef.current);
-    tickRef.current = null;
-    const media = mediaRef.current;
-    if (media) {
-      mediaRef.current = null;
-      media.pause();
-      URL.revokeObjectURL(media.src);
-    }
-    if (sourceRef.current) {
-      try {
-        sourceRef.current.onended = null;
-        sourceRef.current.stop();
-      } catch {
-        /* already stopped */
-      }
-      sourceRef.current = null;
-    }
-    setPlaying(false);
+    const old = current.current;
+    current.current = null;
+    setSession(null);
+    if (!old) return;
+    window.clearInterval(old.timer);
+    old.dispose();
   }, []);
 
-  useEffect(() => stopPlayback, [stopPlayback]);
+  useEffect(() => () => {
+    stopPlayback();
+    void ctxRef.current?.close().catch(() => {});
+    ctxRef.current = null;
+  }, [stopPlayback]);
 
-  const play = useCallback(
-    (who: "mix" | "original") => {
+  const play = useCallback((who: Track) => {
+    const active = who === "mix" ? rendered?.buffer : buffer;
+    if (!active) return;
+    stopPlayback();
+    resumeMix.current = false;
+    setPlayError("");
+    const start = who === selected && offsetRef.current < active.duration ? offsetRef.current : 0;
+    offsetRef.current = start;
+    setPosition(start);
+    setSelected(who);
+    const next: Session = { who, time: () => start, dispose: () => {} };
+    current.current = next;
+    setSession(next);
+    const ended = () => {
+      if (current.current !== next) return;
       stopPlayback();
-      const active = who === "mix" ? rendered?.buffer : buffer;
-      const total = who === "mix" ? rendered?.tailEnd : (buffer?.duration ?? 0);
-      if (!active || !total) return;
-      if (typeof AudioContext === "undefined" || typeof AudioBuffer === "undefined" || !(active instanceof AudioBuffer)) {
-        if (offsetRef.current >= total) offsetRef.current = 0;
-        const media = new Audio(URL.createObjectURL(encodeWav(active)));
-        mediaRef.current = media;
-        media.currentTime = offsetRef.current;
-        media.onended = () => {
-          if (mediaRef.current !== media) return;
-          stopPlayback();
-          offsetRef.current = 0;
-          setPosition(0);
-        };
-        void media.play().catch(() => {
-          if (mediaRef.current === media) {
-            stopPlayback();
-            setError("Playback unavailable. Allow audio and try again, or download the WAV.");
-          }
-        });
-      } else {
-      if (!ctxRef.current) ctxRef.current = new AudioContext();
-      const ctx = ctxRef.current;
-      if (offsetRef.current >= total) offsetRef.current = 0;
-      const src = ctx.createBufferSource();
-      src.buffer = active;
-      // Finding 3: the mix plays through a slow-down node so moving Speed while
-      // it plays is heard at once; a fresh render then lands at the same place.
-      src.playbackRate.value = who === "mix" ? liveSpeedRef.current : 1;
-      src.connect(ctx.destination);
-      src.onended = () => {
-        if (sourceRef.current === src) {
-          stopPlayback();
-          offsetRef.current = 0;
-          setPosition(0);
-        }
-      };
-      void ctx.resume().catch(() => {
-        if (sourceRef.current === src) {
-          stopPlayback();
-          setError("Allow audio and try playback again.");
-        }
-      });
-      src.start(0, offsetRef.current);
-      sourceRef.current = src;
-      startedAtRef.current = ctx.currentTime;
-      }
-      setPlaying(true);
-      setAudition(who);
+      offsetRef.current = 0;
+      setPosition(0);
+    };
+    const failed = () => {
+      if (current.current !== next) return;
+      ended();
+      setPlayError("Playback unavailable. Allow audio in your browser and try again.");
+    };
+    const started = () => {
+      if (current.current !== next) return;
+      next.timer = window.setInterval(() => {
+        if (current.current === next) setPosition(next.time());
+      }, 80);
       if (who === "mix") {
         if (!previewFlag.current) {
           previewFlag.current = true;
@@ -367,41 +335,78 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
         }
         auditionFlag.current = true;
       }
-      tickRef.current = window.setInterval(() => {
-        const now = mediaRef.current?.currentTime ?? offsetRef.current + ((ctxRef.current?.currentTime ?? 0) - startedAtRef.current);
-        if (now >= total) {
-          stopPlayback();
-          offsetRef.current = 0;
-          setPosition(0);
-        } else {
-          setPosition(now);
-        }
-      }, 100);
-    },
-    [buffer, rendered, stopPlayback],
-  );
+    };
+    let native = false;
+    const fallback = () => {
+      if (native || current.current !== next) return;
+      native = true;
+      next.dispose();
+      next.dispose = () => {};
+      next.time = () => start;
+      try {
+        const media = new Audio();
+        const file = who === "original" ? originalFile.current : null;
+        const url = URL.createObjectURL(file ?? encodeWav(active));
+        next.dispose = () => {
+          media.onended = media.onerror = null;
+          media.pause();
+          media.removeAttribute("src");
+          media.load();
+          URL.revokeObjectURL(url);
+        };
+        media.onended = ended;
+        media.onerror = failed;
+        media.src = url;
+        if (start) media.currentTime = start;
+        next.time = () => media.currentTime;
+        void media.play().then(started, failed);
+      } catch { failed(); }
+    };
+    try {
+      if (typeof AudioBuffer === "undefined" || !(active instanceof AudioBuffer)) return fallback();
+      const ctx = ctxRef.current ??= new AudioContext();
+      const src = ctx.createBufferSource();
+      next.dispose = () => {
+        src.onended = null;
+        try { src.stop(); } catch { /* never started */ }
+        src.disconnect();
+      };
+      src.buffer = active;
+      src.connect(ctx.destination);
+      src.onended = () => { if (!native) ended(); };
+      const at = ctx.currentTime;
+      src.start(0, start);
+      next.time = () => start + ctx.currentTime - at;
+      void ctx.resume().then(started, fallback);
+    } catch { fallback(); }
+  }, [buffer, rendered, selected, stopPlayback]);
 
   const pause = useCallback(() => {
-    if (mediaRef.current) offsetRef.current = mediaRef.current.currentTime;
-    if (sourceRef.current && ctxRef.current) {
-      offsetRef.current += ctxRef.current.currentTime - startedAtRef.current;
-    }
+    const active = current.current;
+    if (!active) return;
+    offsetRef.current = active.time();
+    setPosition(offsetRef.current);
     stopPlayback();
   }, [stopPlayback]);
 
-  const seek = useCallback(
-    (seconds: number) => {
-      offsetRef.current = seconds;
-      setPosition(seconds);
-      if (playing) play(audition);
-    },
-    [audition, play, playing],
-  );
+  const seek = useCallback((seconds: number) => {
+    offsetRef.current = seconds;
+    setPosition(seconds);
+    if (current.current) play(current.current.who);
+  }, [play]);
 
   const loadFile = useCallback(
     async (chosen: File, via: "pick" | "drop" | "example" = "pick") => {
       setError("");
+      const generation = ++renderAbort.current;
       stopPlayback();
+      resumeMix.current = false;
+      setBuffer(null);
+      setFile(null);
+      originalFile.current = null;
+      setPlayError("");
+      setSelected("mix");
+      autoRenderDone.current = false;
       setRendered(null);
       setPhase("decoding");
       setProgress(8);
@@ -415,6 +420,8 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
       }
       try {
         const decoded = await readTrack(chosen);
+        if (generation !== renderAbort.current) return;
+        originalFile.current = chosen;
         setBuffer(decoded);
         setFile({ name: chosen.name, seconds: decoded.duration, size: chosen.size });
         setPhase("idle");
@@ -427,6 +434,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
         previewExportFlag.current = false;
         track("decode_success");
       } catch {
+        if (generation !== renderAbort.current) return;
         setPhase("error");
         setError(t.errorUnreadable);
         track("task_failure", { stage: "decode", reason: "unreadable" });
@@ -437,7 +445,11 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
 
   const runRender = useCallback(async () => {
     if (!buffer || !file) return;
-    stopPlayback();
+    if (current.current?.who === "mix") stopPlayback();
+    if (selected === "mix" && !resumeMix.current) {
+      offsetRef.current = 0;
+      setPosition(0);
+    }
     const token = ++renderAbort.current;
     setPhase("rendering");
     setStage(t.stageRender);
@@ -450,22 +462,22 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
       out = await renderMix(buffer, speed, wet, pitchFollows);
     } catch {
       window.clearInterval(drift);
+      if (token !== renderAbort.current) return;
       setPhase("error");
       setError(t.errorRender);
       track("task_failure", { stage: "render", reason: "error" });
       return;
     }
-    if (token !== renderAbort.current) return;
     window.clearInterval(drift);
+    if (token !== renderAbort.current) return;
     setStage(t.stageEncode);
     setPhase("encoding");
     setProgress(88);
     await new Promise((resolve) => window.setTimeout(resolve, 60));
+    if (token !== renderAbort.current) return;
     const blob = encodeWav(out);
     if (token !== renderAbort.current) return;
     const url = URL.createObjectURL(blob);
-    offsetRef.current = 0;
-    setPosition(0);
     setProgress(100);
     setPhase("ready");
     setStage("");
@@ -483,7 +495,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
     previewExportFlag.current = false;
     track("task_complete", { mode: "single" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [buffer, file, pitchFollows, speed, stopPlayback, t.errorRender, t.stageEncode, t.stageRender, wet]);
+  }, [buffer, file, pitchFollows, selected, speed, stopPlayback, t.errorRender, t.stageEncode, t.stageRender, wet]);
 
   // Finder 5: a loaded file gets the default Slowed + Reverb mix immediately, so
   // the visitor hears a slowed version without pressing anything (competitors'
@@ -499,29 +511,27 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
     void runRender();
   }, [buffer, file, phase, runRender]);
 
+  useEffect(() => {
+    if (rendered) return () => URL.revokeObjectURL(rendered.url);
+  }, [rendered]);
+
   const ready = phase === "ready" && rendered;
 
-  // Finding 3: moving a slider while the mix plays starts a fresh render, and the
-  // new mix takes over from the visitor's own position the moment it is ready.
-  const resumeRef = useRef<{ who: "mix" | "original"; at: number } | null>(null);
+  // A settings change may replace a playing mix, never an original audition.
+  const resumeMix = useRef(false);
   useEffect(() => {
-    if (!playing || !sourceRef.current) return;
-    const at =
-      offsetRef.current +
-      (ctxRef.current ? ctxRef.current.currentTime - startedAtRef.current : 0);
-    resumeRef.current = { who: audition, at };
+    if (current.current?.who !== "mix") return;
     pause();
+    resumeMix.current = true;
+    void runRender();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pitchFollows, speed, wet]);
 
   useEffect(() => {
-    const pending = resumeRef.current;
-    if (!pending || !ready) return;
-    resumeRef.current = null;
-    offsetRef.current = Math.min(pending.at, Math.max(0, total - 0.25));
-    play(pending.who);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready]);
+    if (!ready || !resumeMix.current) return;
+    resumeMix.current = false;
+    if (!current.current) play("mix");
+  }, [ready, play]);
 
   // Finding 4: report the first loaded file so the home page can reveal the batch tool.
   const reportedRef = useRef(false);
@@ -594,6 +604,19 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
           <span className="btn choose-btn">{t.chooseFile}</span>
         </label>
         <div className="input-side">
+          {buffer && (<button
+              type="button"
+              className="btn play-btn"
+              data-shipsite-play="original"
+              onClick={() => {
+                if (session?.who === "original") pause();
+                else play("original");
+              }}
+            >
+              <span aria-hidden="true">{session?.who === "original" ? "❚❚" : "▶"}</span>{" "}
+              {session?.who === "original" ? "Pause original" : "Play original"}
+            </button>)}
+          {playError && <p className="form-error" role="alert">{playError}</p>}
           {file && <p className="format-hint">{t.formatHint}</p>}
           {error && (
             <p className="form-error" role="alert" data-shipsite-error>
@@ -764,23 +787,11 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
               className="btn btn-primary play-btn"
               data-shipsite-play="mix"
               onClick={() => {
-                if (playing && audition === "mix") pause();
+                if (session?.who === "mix") pause();
                 else play("mix");
               }}
             >
-              {playing && audition === "mix" ? `❚❚ ${t.pauseLabel}` : `▶ ${t.playLabel}`}
-            </button>
-            <button
-              type="button"
-              className="btn play-btn"
-              data-shipsite-play="original"
-              onClick={() => {
-                if (playing && audition === "original") pause();
-                else play("original");
-              }}
-            >
-              <span aria-hidden="true">{playing && audition === "original" ? "❚❚" : "▶"}</span>{" "}
-              {playing && audition === "original" ? "Pause original" : "Play original"}
+              {session?.who === "mix" ? `❚❚ ${t.pauseLabel}` : `▶ ${t.playLabel}`}
             </button>
             <span className="result-time">{formatTime(position)} / {formatTime(total)}</span>
           </div>
