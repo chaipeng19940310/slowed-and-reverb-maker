@@ -50,8 +50,8 @@
           "body": "With the speed fixed, toggle pitch follow off and on. With pitch follow on, the voice drops as you slow down; turn it off to keep the original key. Keep whichever sounds right and note it."
         },
         {
-          "title": "Last, add reverb and hear the tail",
-          "body": "Raise the reverb amount, play from just before the last hit, and listen for how far the tail extends past it before you export."
+          "title": "Last, listen for the reverb tail",
+          "body": "On the example track, keep speed and pitch settings fixed. Stay on Mix, not Original. Play the last beat at 0% reverb, then replay that same beat at 55%. Listen for the fade between Dry end and Reverb end (marked Tail end on the mix waveform)."
         }
       ]
     },
