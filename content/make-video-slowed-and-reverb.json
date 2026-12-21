@@ -19,6 +19,7 @@
     },
     {
       "id": "beat-lands",
+      "headingId": "placement",
       "title": "See where the beat lands at 0.85×",
       "body": "Slowing shifts everything inside the file: a drop that sat at 12 seconds in the original sits later in the mix, because everything before it now takes longer to play through. At 0.85× the shift is predictable — every moment lands at its original time divided by 0.85 — so placement is a check, not an assumption.",
       "items": [
@@ -38,6 +39,7 @@
     },
     {
       "id": "export-and-open",
+      "headingId": "four-steps",
       "title": "Export the audio and open the maker",
       "body": "The soundtrack you slow is the one your editing software already holds: export or extract it as a WAV or MP3, then hand that file to the maker on the homepage. The whole edit happens on one page in your browser, and nothing uploads: the file stays on your device from start to finish.",
       "items": [
@@ -93,10 +95,12 @@
           "body": "The mix starts at the same instant as the original, so the first beat stays on the first frame. Every beat after it lands at its original time ÷ 0.85, so trim or slide the slowed mix in your editor until the drum hit you chose sits on its cut frame — and then check the beats after that one too, because aligning only one beat does not sync the whole clip."
         },
         {
+          "id": "reverb-tail",
           "title": "Last note and the reverb tail",
           "body": "The reverb keeps ringing after the last note: that wash of late reflections is what audio engineers call the [reverb tail](https://www.soundonsound.com/techniques/using-reverb-delay), and how long it lasts is set by the reverb's decay, not by when the song stops. In the maker's preview, start playback near the end of the dry audio and listen through to where the reverb dies out completely, then give the clip in your editor enough room after the last note to hold that tail — stopping early in the maker trims nothing, but stopping early in your edit cuts the ending exactly where you happened to stop listening."
         },
         {
+          "id": "export-and-replace",
           "title": "Export the WAV and drop it back on the video",
           "body": "Export the WAV and bring it into your editor alongside the original clip: replace the original audio track with the slowed mix when the whole edit runs slowed, or mute the original and lay the slowed mix under the picture as a new layer when only part of the video is slowed or you want the original available for comparison. Then play the sequence end to end once before you publish — the same tail you checked in the maker now needs to survive inside your edit's clip length."
         }

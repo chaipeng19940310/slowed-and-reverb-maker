@@ -56,6 +56,7 @@ export type PageVideo = { src: string; title: string };
 
 export type PageSection = {
   id: string;
+  headingId?: string;
   title: string;
   body: string;
   /** An item id renders as an in-page anchor target (e.g. reverb-tail). */
