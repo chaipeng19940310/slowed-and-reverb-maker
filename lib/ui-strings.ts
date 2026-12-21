@@ -15,6 +15,11 @@ export type MixStrings = {
   errorUnreadable: string;
   errorTooLarge: string;
   errorRender: string;
+  errorEncode: string;
+  errorBatchDecode: string;
+  errorBatchRender: string;
+  errorBatchEncode: string;
+  tryAgain: string;
   notReadyNoFile: string;
   notReadyPress: string;
   workingLabel: string;
@@ -78,9 +83,14 @@ const primary = {
   listenExample: "Load the example track",
   rePick: "Choose another file",
   retryRender: "Try the mix again",
-  errorUnreadable: "This file could not be read.",
+  errorUnreadable: "This file could not be decoded — it may be corrupted or still syncing; try downloading it fully first, then pick it again.",
   errorTooLarge: "That file is over 100 MB. Choose a shorter or more compressed copy.",
-  errorRender: "Rendering failed on this device. Try a shorter section or reload the page.",
+  errorRender: "Rendering failed on this device. Your file and settings are kept — try the mix again, or try a shorter file.",
+  errorEncode: "The WAV could not be encoded on this device. Your file and settings are kept — try the mix again.",
+  errorBatchDecode: "Could not read {file} — it may be corrupted or still syncing. Try downloading it fully first, then add it again. The mixes finished before it are kept.",
+  errorBatchRender: "Rendering failed on {file}. Your files and settings are kept — try the batch again.",
+  errorBatchEncode: "Could not encode {file} to WAV. Your files and settings are kept — try the batch again.",
+  tryAgain: "Try again",
   notReadyNoFile: "Add an audio file",
   notReadyPress: "Choose a readable file",
   workingLabel: "Rendering…",
@@ -151,6 +161,11 @@ const en: UiStrings = {
   errorUnreadable: primary.errorUnreadable,
   errorTooLarge: primary.errorTooLarge,
   errorRender: primary.errorRender,
+  errorEncode: primary.errorEncode,
+  errorBatchDecode: primary.errorBatchDecode,
+  errorBatchRender: primary.errorBatchRender,
+  errorBatchEncode: primary.errorBatchEncode,
+  tryAgain: primary.tryAgain,
   notReadyNoFile: primary.notReadyNoFile,
   notReadyPress: primary.notReadyPress,
   workingLabel: primary.workingLabel,
