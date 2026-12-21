@@ -262,7 +262,12 @@ export async function handleApi(request, env, url) {
   });
       const limits = PLAN_LIMITS[plan] || PLAN_LIMITS.free; const entitlements = PLAN_ENTITLEMENTS(limits);
       const connected = !!stripeKey(env) && !!priceFor(env, "pro") && !!priceFor(env, "pro-year");
-      return json({ signedIn: !!user, configured: connected, plan, subscription: user?.subscription || false, limits, entitlements, tiers: [{ id: "pro", name: "Pro monthly", price_usd: 4.99, interval: "month", limits: PLAN_LIMITS.pro }, { id: "pro-year", name: "Pro yearly", price_usd: 49.9, interval: "year", limits: PLAN_LIMITS["pro-year"] }], plans: [{ tier: "free", features: PLAN_ENTITLEMENTS(PLAN_LIMITS.free), ...PLAN_LIMITS.free }, { tier: "pro", features: PLAN_ENTITLEMENTS(PLAN_LIMITS.pro), ...PLAN_LIMITS.pro }, { tier: "pro-year", features: PLAN_ENTITLEMENTS(PLAN_LIMITS["pro-year"]), ...PLAN_LIMITS["pro-year"] }] });
+      // Public comparison limits are not grants. Only a verified session gets account fields.
+      const plans = Object.entries(PLAN_LIMITS).map(([tier, values]) => ({
+        tier, features: PLAN_ENTITLEMENTS(values), ...values,
+      }));
+      if (!user) return json({ paid: false, plan: "free", limits: PLAN_LIMITS.free, plans });
+      return json({ signedIn: true, configured: connected, plan, subscription: user.subscription, limits, entitlements, tiers: [{ id: "pro", name: "Pro monthly", price_usd: 4.99, interval: "month", limits: PLAN_LIMITS.pro }, { id: "pro-year", name: "Pro yearly", price_usd: 49.9, interval: "year", limits: PLAN_LIMITS["pro-year"] }], plans });
     }
     if (path === "/api/pay/status" && request.method === "GET") { const key = stripeKey(env); return json({ keysBound: !!key, mode: key?.startsWith("sk_live_") || key?.startsWith("rk_live_") ? "live" : "test" }); }
     if (path === "/api/pay/checkout" && request.method === "GET") {
