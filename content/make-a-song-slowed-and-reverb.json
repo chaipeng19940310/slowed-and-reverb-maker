@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "1. Pick the file",
-          "body": "Choose the song or clip from your device. Nothing is sent to a server, so there is no account and no upload wait."
+          "body": "Choose the song or clip from your device. Nothing is sent to a server, so there is no account and no upload wait.\n\nCan I paste a YouTube link or select a video instead? No. The maker opens a file you pick from your device — an audio file, not a URL and not a video clip. A youtube slowed and reverb generator that accepted a pasted link would first have to download the video's audio off the platform, and this tool does not do that. If you have the original audio — the song as a file, or a stem from your own editing project — just use it; that file is all the maker needs.\n\nWorked example: your editing project holds a music stem you are free to reuse. Export the stem from that project as WAV or MP3, confirm it is under 100 MB (a full song sits well below the limit), then pick that file in the [Slowed And Reverb Maker](/) and follow the existing [0.85× preset steps](#reverb-listening-check): keep the speed at 0.85× and judge the reverb amount by ear. A search for a slowed and reverb generator youtube importer leads to tools that pull audio off videos; the same four steps on this page do the whole job on a file, with nothing uploaded.\n\nIf you only have a link and no usable audio track of your own, you cannot continue — there is no file for the maker to open. And if the finished WAV has to sit back on picture in sync, the [make a video slowed and reverb](/make-video-slowed-and-reverb/) walkthrough covers re-syncing the export to the clip."
         },
         {
           "title": "2. Set the speed",
@@ -193,5 +193,5 @@
       "answer": "Yes. The WAV export is a standard audio file, so it imports into CapCut or any other video editor the same way as any other audio track on your device."
     }
   ],
-  "updated": "2026-12-12"
+  "updated": "2026-12-22"
 }
