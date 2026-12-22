@@ -2,7 +2,7 @@
   "title": "Slowed and Reverb Maker | Free WAV Export",
   "description": "Use Slowed and Reverb Maker to adjust your audio, hear the full reverb tail, and export a WAV. Single-file edits are free, with no account needed.",
   "h1": "Slowed and Reverb Maker",
-  "updated": "2026-12-11",
+  "updated": "2026-12-22",
   "heroText": "Choose a file, adjust speed and reverb, then switch between Original and Mix to preview. When it sounds right, export your mix. This generator is free for single-file edits, with no account needed.",
   "ctas": [
     {
@@ -15,7 +15,7 @@
     {
       "id": "make-your-mix",
       "title": "Make your mix",
-      "body": "Use a preset as a starting point, or adjust the controls yourself. To apply the same settings to several files, see [batch export plans](/pricing/). To slow a track without adding room sound, start from the reverb-off baseline in the listening steps below.",
+      "body": "Slowed and Reverb Maker slows a recording and adds reverb in your browser, plays the mix back for a preview against the original, and exports it as a WAV. To apply the same settings to several files, see [batch export plans](/pricing/).",
       "table": {
         "caption": "The controls that shape the mix",
         "columns": ["Control", "Range", "What it does"],
@@ -24,6 +24,19 @@
           { "cells": ["Reverb amount", "0–100%", "Room sound over the dry audio — 0% is the pure slowed take"] },
           { "cells": ["Original / Mix", "A/B toggle", "Compare the source with the rendered mix before you export"] },
           { "cells": ["Export", "WAV, 16-bit PCM", "Processing stays in your browser; nothing uploads"] }
+        ]
+      }
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: a 120 BPM beat at 0.85×",
+      "body": "Take a recording with a clear drum beat at a steady tempo — 120 BPM is a common one. Load it, choose the Slowed + Reverb preset, set the speed to 0.85× and the reverb to 55%. The speed control is what moves the pace: 120 × 0.85 = 102 BPM, so every beat in the mix lands farther from the last one.\n\nWith the same clear drum beat, count onsets from beat 1 to beat 5 — four beats apart — in Original and in Mix. The spacing goes from 2.0 s to about 2.35 s (2.0 ÷ 0.85). Compare onset spacing only, not tails: a reverb tail adds sound after each hit but never moves the next hit, so the longer spacing is the slowdown, not the reverb.",
+      "table": {
+        "caption": "The same drum beat, measured before and after 0.85×",
+        "columns": ["Measured", "Original (120 BPM)", "Mix at 0.85× (102 BPM)"],
+        "rows": [
+          { "cells": ["Tempo", "120 BPM", "120 × 0.85 = 102 BPM"] },
+          { "cells": ["Beat 1 → beat 5 (four-beat spacing)", "2.0 s", "about 2.35 s"] }
         ]
       }
     },
