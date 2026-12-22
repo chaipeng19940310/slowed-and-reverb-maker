@@ -1,3 +1,4 @@
+import { Cards } from "@/components/Layout";
 import type { ReactNode } from "react";
 import type { PageContent } from "../../lib/content";
 
@@ -57,23 +58,34 @@ export function ProseSections({ sections }: { sections: readonly CopySection[] }
             </figure>
           ) : null}
           {section.items?.length ? (
-            <ul className="doc-points">
-              {section.items.map((item) => (
-                <li key={item.title} id={item.id}>
-                  <h3>{item.title}</h3>
-                  {item.body ? <Rich text={item.body} /> : null}
-                  {item.points?.length ? (
-                    <ul className="point-details">
-                      {item.points.map((point) => (
-                        <li key={point}>
-                          <Rich text={point} className="point-detail" />
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
+            section.items.some((item) => item.points?.length) ? (
+              <Cards className="doc-points">
+                {section.items.map((item) => (
+                  <article key={item.title} id={item.id}>
+                    <h3>{item.title}</h3>
+                    {item.body ? <Rich text={item.body} /> : null}
+                    {item.points?.length ? (
+                      <ul className="point-details">
+                        {item.points.map((point) => (
+                          <li key={point}>
+                            <Rich text={point} className="point-detail" />
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </article>
+                ))}
+              </Cards>
+            ) : (
+              <ul className="doc-points">
+                {section.items.map((item) => (
+                  <li key={item.title} id={item.id}>
+                    <h3>{item.title}</h3>
+                    {item.body ? <Rich text={item.body} /> : null}
+                  </li>
+                ))}
+              </ul>
+            )
           ) : null}
           {section.steps?.length ? (
             <ol className="doc-points">
