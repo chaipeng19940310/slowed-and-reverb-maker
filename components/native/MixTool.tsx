@@ -62,6 +62,11 @@ function stemOf(name: string): string {
   return name.replace(/\.[a-z0-9]+$/i, "");
 }
 
+// A clip this short ends before a visitor can reach the pause button, so the
+// original audition repeats until paused. Songs and the mix (with its reverb
+// tail) keep their natural end.
+const SHORT_CLIP_REPEAT_SECONDS = 10;
+
 export function encodeWav(buffer: PCM): Blob {
   const channels = buffer.numberOfChannels;
   const frames = buffer.length;
@@ -270,7 +275,6 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
   const [pitchFollows, setPitchFollows] = useState(true);
   const [position, setPosition] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
-  const originalFile = useRef<File | null>(null);
   const [playError, setPlayError] = useState("");
   const ctxRef = useRef<AudioContext | null>(null);
   const offsetRef = useRef(0);
@@ -309,6 +313,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
     offsetRef.current = start;
     setPosition(start);
     setSelected(who);
+    const repeats = who === "original" && active.duration > 0 && active.duration < SHORT_CLIP_REPEAT_SECONDS;
     const next: Session = { who, time: () => start, dispose: () => {} };
     current.current = next;
     setSession(next);
@@ -345,8 +350,9 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
       next.time = () => start;
       try {
         const media = new Audio();
-        const file = who === "original" ? originalFile.current : null;
-        const url = URL.createObjectURL(file ?? encodeWav(active));
+        // The decoded PCM is guaranteed playable here — the encoded original
+        // may have needed the software decoder, so fall back to a WAV of it.
+        const url = URL.createObjectURL(encodeWav(active));
         next.dispose = () => {
           media.onended = media.onerror = null;
           media.pause();
@@ -356,6 +362,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
         };
         media.onended = ended;
         media.onerror = failed;
+        if (repeats) media.loop = true;
         media.src = url;
         if (start) media.currentTime = start;
         next.time = () => media.currentTime;
@@ -372,11 +379,14 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
         src.disconnect();
       };
       src.buffer = active;
+      if (repeats) src.loop = true;
       src.connect(ctx.destination);
       src.onended = () => { if (!native) ended(); };
       const at = ctx.currentTime;
       src.start(0, start);
-      next.time = () => start + ctx.currentTime - at;
+      next.time = repeats
+        ? () => (start + ctx.currentTime - at) % active.duration
+        : () => start + ctx.currentTime - at;
       void ctx.resume().then(started, fallback);
     } catch { fallback(); }
   }, [buffer, rendered, selected, stopPlayback]);
@@ -403,7 +413,6 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
       resumeMix.current = false;
       setBuffer(null);
       setFile(null);
-      originalFile.current = null;
       setPlayError("");
       setSelected("mix");
       autoRenderDone.current = false;
@@ -421,7 +430,6 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
       try {
         const decoded = await readTrack(chosen);
         if (generation !== renderAbort.current) return;
-        originalFile.current = chosen;
         setBuffer(decoded);
         setFile({ name: chosen.name, seconds: decoded.duration, size: chosen.size });
         setPhase("idle");
@@ -433,10 +441,14 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
         auditionFlag.current = false;
         previewExportFlag.current = false;
         track("decode_success");
-      } catch {
+      } catch (err) {
         if (generation !== renderAbort.current) return;
         setPhase("error");
-        setError(t.errorUnreadable);
+        setError(
+          err instanceof Error && err.message === "decoder-load-failed"
+            ? "The audio decoder could not be loaded — check your connection and try again."
+            : t.errorUnreadable,
+        );
         track("task_failure", { stage: "decode", reason: "unreadable" });
       }
     },
@@ -625,6 +637,9 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
               <span aria-hidden="true">{session?.who === "original" ? "❚❚" : "▶"}</span>{" "}
               {session?.who === "original" ? "Pause original" : "Play original"}
             </button>)}
+          {buffer && buffer.duration > 0 && buffer.duration < SHORT_CLIP_REPEAT_SECONDS && (
+            <p className="format-hint">Short clip — the original plays on repeat until you pause it.</p>
+          )}
           {playError && (
             <p className="form-error" role="alert" data-shipsite-error>
               {playError}{" "}
