@@ -64,14 +64,14 @@
         },
         {
           "title": "Last, listen for the reverb tail",
-          "body": "On the example track, keep speed and pitch settings fixed. Stay on Mix, not Original. Play the last beat at 0% reverb, then replay that same beat at 55%. Listen for the fade between Dry end and Reverb end (marked Tail end on the mix waveform)."
+          "body": "On the example track, keep speed and pitch settings fixed. Stay on Mix, not Original. Play the last beat at 0% reverb, then replay that same beat with the reverb turned up. Listen for the fade between Dry end and Reverb end (marked Tail end on the mix waveform)."
         }
       ]
     },
     {
       "id": "pitch-or-key",
       "title": "Keep the original key or let the voice drop?",
-      "body": "Hear the difference on the [example track](#tool) without uploading anything: load it, take the Slowed + Reverb preset (0.85× speed, 55% reverb), and play one vocal sentence through the Original / Mix toggle. With Pitch follows speed on, the same sentence comes back in the Mix lower than in the Original — slowing the take drops the voice with the speed. Switch Pitch follows speed off and press Mix again: the pacing stays slowed, but the sentence sits at the original key. Reverb never changes the key, so leave the amount wherever it sounds right and judge the pitch on the two takes.\n\nOnce you have heard both, keep the setting your audience expects: the classic slowed and reverb sound drops the voice with the speed, while a slowed cover that stays in its original key is easier to sing or remix over.",
+      "body": "Hear the difference on the [example track](#tool) without uploading anything: load it, take the Slowed + Reverb preset (0.85× speed), and play one vocal sentence through the Original / Mix toggle. With Pitch follows speed on, the same sentence comes back in the Mix lower than in the Original — slowing the take drops the voice with the speed. Switch Pitch follows speed off and press Mix again: the pacing stays slowed, but the sentence sits at the original key. Reverb never changes the key, so leave the amount wherever it sounds right and judge the pitch on the two takes.\n\nOnce you have heard both, keep the setting your audience expects: the classic slowed and reverb sound drops the voice with the speed, while a slowed cover that stays in its original key is easier to sing or remix over.",
       "table": {
         "caption": "The same sentence, one toggle apart",
         "columns": [
