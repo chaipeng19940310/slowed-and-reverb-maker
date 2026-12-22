@@ -25,15 +25,27 @@
       "items": [
         {
           "title": "First beat: 0:00 is the one point that never moves",
-          "body": "Everything after the start shifts: a drop that sat at 12 seconds lands at about 14.1 seconds in the mix, and a 20-second track becomes about 23.5 seconds."
+          "body": "Everything after the start shifts.",
+          "points": [
+            "A drop that sat at 12 seconds lands at about 14.1 seconds in the mix.",
+            "A 20-second track becomes about 23.5 seconds."
+          ]
         },
         {
           "title": "Keep the chosen drum hit on the cut point",
-          "body": "Pick the drum hit you want on the cut, note its time in the original, divide it by 0.85, and trim or slide the slowed mix in your editor so the hit sits on that cut frame. If the hit has to land on an exact frame, trim the slowed mix so it starts just before the hit rather than slowing the whole track from zero — starting the slowdown close to the beat keeps the offset small and easy to nudge."
+          "body": "Pick the drum hit you want on the cut, note its time in the original, divide it by 0.85, and trim or slide the slowed mix in your editor so the hit sits on that cut frame.",
+          "points": [
+            "If the hit has to land on an exact frame, trim the slowed mix so it starts just before the hit rather than slowing the whole track from zero.",
+            "Starting the slowdown close to the beat keeps the offset small and easy to nudge."
+          ]
         },
         {
           "title": "One aligned beat is a placement, not a sync",
-          "body": "Aligning only one beat does not sync the whole clip: every moment before the hit shifted by its own 1 ÷ 0.85, and everything after it keeps drifting further from the picture as the mix plays on. Check later beats against the picture the same way before you commit."
+          "body": "Aligning only one beat does not sync the whole clip.",
+          "points": [
+            "Every moment before the hit shifted by its own 1 ÷ 0.85, and everything after it keeps drifting further from the picture as the mix plays on.",
+            "Check later beats against the picture the same way before you commit."
+          ]
         }
       ]
     },
