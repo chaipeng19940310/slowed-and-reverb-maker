@@ -213,6 +213,21 @@ img, svg { max-width: 100%; }
 .doc-body ul, .doc-body ol { max-width: calc(48ch + 22px); padding-left: 22px; }
 .doc-points li + li { margin-top: 0.45em; }
 .doc-body li { margin: 8px 0; }
+/* A long item opens with its bold phrase, one short lead line, then compact
+   details — the scannable structure QA's prose-wall advisory asks for. */
+.doc-points .point-details { list-style: none; margin: 6px 0 2px; padding-left: 0; }
+.doc-points .point-details li { position: relative; margin: 4px 0; padding-left: 16px; }
+.doc-points .point-details li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.point-detail { margin: 0; color: var(--muted); font-size: 14.5px; }
 .section-body + .section-body { margin-top: 1em; }
 
 .plan-grid {

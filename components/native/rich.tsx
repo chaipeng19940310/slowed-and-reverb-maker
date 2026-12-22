@@ -61,7 +61,16 @@ export function ProseSections({ sections }: { sections: readonly CopySection[] }
               {section.items.map((item) => (
                 <li key={item.title} id={item.id}>
                   <h3>{item.title}</h3>
-                  <Rich text={item.body} />
+                  {item.body ? <Rich text={item.body} /> : null}
+                  {item.points?.length ? (
+                    <ul className="point-details">
+                      {item.points.map((point) => (
+                        <li key={point}>
+                          <Rich text={point} className="point-detail" />
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </li>
               ))}
             </ul>
