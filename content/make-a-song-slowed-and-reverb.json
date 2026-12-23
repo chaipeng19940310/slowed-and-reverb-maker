@@ -195,7 +195,7 @@
     },
     {
       "question": "Is there a free slowed and reverb generator?",
-      "answer": "Yes. The [Slowed And Reverb Maker](/) is a free slowed and reverb generator that works online in your browser, with no install: your file stays on your device, songs up to 100 MB are supported, the 0.85× preset is the starting point, and the export is a WAV. One file is free, with no sign-in — batch exports and saved presets are part of [Pro](/pricing/)."
+      "answer": "Yes. The [Slowed And Reverb Maker](/) is a free slowed and reverb generator that works online in your browser, with no install: your file stays on your device, songs up to 100 MB are supported, the 0.85× preset is the starting point, and the export is a WAV. Its Original / Mix toggle plays your file and the slowed mix back to back, so you judge the effect by ear rather than trust the settings."
     },
     {
       "question": "Can I drop the exported file straight into a video editor?",

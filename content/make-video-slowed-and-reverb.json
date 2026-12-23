@@ -80,15 +80,27 @@
       "items": [
         {
           "title": "Mark where the slowdown starts",
-          "body": "Sync problems begin at the moment the slowed audio replaces the original, so that moment is the one to control. If the whole audio track is slowed from the first frame, the drift grows across the whole video; if only a section is slowed, the drift is contained to that section."
+          "body": "Sync problems begin at the moment the slowed audio replaces the original — that moment is the one to control.",
+          "points": [
+            "Slow the whole track from the first frame and the drift grows across the whole video.",
+            "Slow only a section and the drift stays contained to that section."
+          ]
         },
         {
           "title": "Compare against the original sound",
-          "body": "Play the original and the mix back to back against the same picture and watch for the moment lips, cuts or hits stop matching. The maker's original-versus-mix switch makes this an A/B check rather than a memory test."
+          "body": "Judge the mix against the picture itself, moment by moment.",
+          "points": [
+            "Play the original and the mix back to back against the same picture and watch for the moment lips, cuts or hits stop matching.",
+            "The maker's original-versus-mix switch makes this an A/B check rather than a memory test."
+          ]
         },
         {
           "title": "Decide whether the picture slows too",
-          "body": "Two fixes exist. Slow the picture to match the audio, which is the classic slowed-and-reverb edit where everything drifts together; or keep the picture at full speed and treat the slowed mix as a layer that starts where you put it. Both work — the mistake is doing neither and letting the drift decide for you."
+          "body": "Both fixes work — the mistake is doing neither and letting the drift decide for you.",
+          "points": [
+            "Slow the picture to match the audio: the classic slowed-and-reverb edit, where everything drifts together.",
+            "Keep the picture at full speed and treat the slowed mix as a layer that starts where you put it."
+          ]
         }
       ]
     },
