@@ -118,7 +118,8 @@ async function api(path, env, headers = {}) {
 
 function attemptCookieOf(res) {
   const setCookie = res.headers.get("Set-Cookie") || "";
-  const match = /shipsite_oauth_attempts=([^;]+)/.exec(setCookie);
+  // ([^;]*) so a clearing cookie ("shipsite_oauth_attempts=; Max-Age=…") parses too.
+  const match = /shipsite_oauth_attempts=([^;]*)/.exec(setCookie);
   return match ? match[1] : null;
 }
 
@@ -165,7 +166,7 @@ test("signed-out checkout comes home with auth=required and continues into unifi
   assert.ok(cookie, "start sets the attempt proof cookie");
   const insert = env.DB.writes.find((w) => w.sql.includes("INSERT INTO shipsite_auth_attempts"));
   assert.ok(insert, "sign-in start stored its attempt");
-  assert.equal(insert.args[2], "/api/pay/checkout?plan=pro");
+  assert.equal(insert.args[2], `${ORIGIN}/api/pay/checkout?plan=pro`);
   assert.ok(insert.args[3] > Date.now() + 300_000, `the attempt outlives a slow consent screen: expires_at_ms=${insert.args[3]}`);
 });
 
@@ -258,7 +259,7 @@ test("a signed broker assertion finishes sign-in: session row, session cookies, 
   const assertion = await brokerAssertion(state);
   const done = await siteApi(`/api/auth/google/callback?broker_state=${state}&shipsite_assertion=${assertion}`, env, { accept: "text/html", cookie: `shipsite_oauth_attempts=${cookie}` });
   assert.equal(done.status, 302);
-  assert.equal(done.headers.get("Location"), "/api/pay/checkout?plan=pro");
+  assert.equal(done.headers.get("Location"), `${ORIGIN}/api/pay/checkout?plan=pro`);
   const setCookie = done.headers.get("Set-Cookie") || "";
   assert.ok(/shipsite_session=/.test(setCookie), "the sign-in sets the session cookie");
   assert.equal(env.DB.sessions.length, 1, "one standard shipsite_sessions row written");
