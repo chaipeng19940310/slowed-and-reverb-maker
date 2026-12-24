@@ -19,7 +19,9 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
-import { handleApi } from "./backend/api.mjs";
+import { handleApi, fulfillStripeEvent } from "./backend/api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -206,12 +208,32 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// The platform mounts return their own Responses; they still carry the same
+// transport headers every other answer sends (HSTS, nosniff, preview noindex).
+function hardenedResponse(env, response) {
+  const headers = new Headers(response.headers);
+  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+  headers.set("X-Content-Type-Options", "nosniff");
+  if (env.SHIPSITE_ENVIRONMENT === "preview") headers.set("X-Robots-Tag", "noindex, nofollow");
+  return new Response(response.body, { status: response.status, headers });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonicalUrl = canonicalHostRedirectFor(request.url, env.SHIPSITE_ENVIRONMENT, env.NEXT_PUBLIC_SITE_URL);
     if (canonicalUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: canonicalUrl, "Cache-Control": "public, max-age=3600" } });
+    // Platform sign-in and Stripe relay mounts: each module answers only its own
+    // routes (the auth module owns /api/auth/config, /api/auth/google/start and
+    // /api/auth/google/callback when the bridge pair is bound; the relay owns
+    // /api/pay/relay) and returns null for everything else, so /api/auth/me,
+    // /api/auth/logout and /api/pay/webhook still reach the site's own handlers
+    // in backend/api.mjs below.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return hardenedResponse(env, authResponse);
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return hardenedResponse(env, relayResponse);
     if (new URL(request.url).pathname.startsWith("/api/")) {
       // A route asked for with a trailing slash (/api/pay/checkout/) answers
       // the same route in memory, not a redirect: API paths are matched
