@@ -139,6 +139,12 @@ export async function handleApi(request, env, url) {
   try {
     await ensureSchema(env);
     if (path === "/api/auth/me" && request.method === "GET") { const user = await currentUser(request, env); if (!user) return json({ signedIn: false }, 401); return json({ signedIn: true, user: { id: user.id, email: user.email, name: user.name, picture: user.picture }, plan: user.plan, subscription: user.subscription }); }
+    // GET /api/auth/config only reaches handleApi when handleShipsiteAuth
+    // declined it (worker.mjs mounts it first) — that happens exactly when the
+    // sign-in bridge is not bound in this environment. Answer the module's own
+    // shape with readiness false so the page and the API agree on the request
+    // (a 404 here reads as a broken route to the smoke check and to the page).
+    if (path === "/api/auth/config" && request.method === "GET") return json({ sign_in_ready: false, unified_broker: true }, 200);
     if (path === "/api/auth/logout" && request.method === "POST") { if (!sameOrigin(request, url)) return error("forbidden", 403, "Sign out from this site."); const jar = cookies(request); if (jar.shipsite_session) await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash=?").bind(await hexHash(jar.shipsite_session)).run(); if (jar.sarm_session) await env.DB.prepare("DELETE FROM login_sessions WHERE token_hash=?").bind(await hash(jar.sarm_session)).run(); const headers = new Headers(); headers.append("Set-Cookie", clearCookie("shipsite_session", secure(request))); headers.append("Set-Cookie", clearCookie("sarm_session", secure(request))); headers.append("Set-Cookie", "shipsite_session_hint=; Path=/; Max-Age=0; SameSite=Lax"); if ((request.headers.get("Accept") || "").includes("text/html") && request.headers.get("X-Requested-With") !== "fetch") return redirect("/", headers); return json({ ok: true }, 200, headers); }
     if (path === "/api/pay/plan" && request.method === "GET") {
       // site-outcome:checkout-plan-limits: every caller gets the limits of
