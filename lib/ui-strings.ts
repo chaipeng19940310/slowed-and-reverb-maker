@@ -13,7 +13,6 @@ export type MixStrings = {
   rePick: string;
   retryRender: string;
   errorUnreadable: string;
-  errorTooLarge: string;
   errorRender: string;
   errorEncode: string;
   errorBatchDecode: string;
@@ -79,12 +78,11 @@ const primary = {
   chooseFile: "Choose file",
   fileAria: "Choose the audio file to slow down",
   dropEmpty: "Drop your audio file here",
-  formatHint: "WAV or MP3, up to 100 MB",
+  formatHint: "WAV or MP3",
   listenExample: "Load the example track",
   rePick: "Choose another file",
   retryRender: "Try the mix again",
   errorUnreadable: "This file could not be decoded — it may be corrupted or still syncing; try downloading it fully first, then pick it again.",
-  errorTooLarge: "That file is over 100 MB. Choose a shorter or more compressed copy.",
   errorRender: "Rendering failed on this device. Your file and settings are kept — try the mix again, or try a shorter file.",
   errorEncode: "The WAV could not be encoded on this device. Your file and settings are kept — try the mix again.",
   errorBatchDecode: "Could not read {file} — it may be corrupted or still syncing. Try downloading it fully first, then add it again. The mixes finished before it are kept.",
@@ -159,7 +157,6 @@ const en: UiStrings = {
   rePick: primary.rePick,
   retryRender: primary.retryRender,
   errorUnreadable: primary.errorUnreadable,
-  errorTooLarge: primary.errorTooLarge,
   errorRender: primary.errorRender,
   errorEncode: primary.errorEncode,
   errorBatchDecode: primary.errorBatchDecode,

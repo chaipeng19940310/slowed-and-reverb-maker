@@ -24,7 +24,8 @@ export interface Rendered {
   bytes: number;
 }
 
-const MAX_BYTES = 100 * 1024 * 1024;
+// No universal size cap (PRD: 不预定通用上限): a bigger file is attempted and an
+// honest decode error with retry covers the device that cannot hold it.
 const MIN_SPEED = 0.5;
 const MAX_SPEED = 1.5;
 const TAIL_SECONDS = 2.6;
@@ -421,12 +422,6 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
       setProgress(8);
       setStage(t.stageRead);
       track("task_start", { via });
-      if (chosen.size > MAX_BYTES) {
-        setPhase("error");
-        setError(t.errorTooLarge);
-        track("task_failure", { stage: "decode", reason: "too_large" });
-        return;
-      }
       try {
         const decoded = await readTrack(chosen);
         if (generation !== renderAbort.current) return;
@@ -452,7 +447,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
         track("task_failure", { stage: "decode", reason: "unreadable" });
       }
     },
-    [stopPlayback, t.errorTooLarge, t.errorUnreadable, t.stageRead],
+    [stopPlayback, t.errorUnreadable, t.stageRead],
   );
 
   const runRender = useCallback(async () => {
