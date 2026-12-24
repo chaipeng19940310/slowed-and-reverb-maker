@@ -76,6 +76,9 @@ function Section({ section }: { section: PageContent["sections"][number] }) {
             </div>
           </figure>
         ) : null}
+        {section.table && section.id === "worked-example" ? (
+          <Rich text="Now that you’ve set the speed, [check whether reverb blurs the lyrics](/make-a-song-slowed-and-reverb/)." />
+        ) : null}
       </div>
     </section>
   );
