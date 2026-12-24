@@ -19,7 +19,9 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
-import { handleApi } from "./backend/api.mjs";
+import { handleApi, fulfillStripeEvent } from "./backend/api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -218,6 +220,16 @@ export default {
       // exactly, and QA's CTA check fetches both forms.
       const apiUrl = new URL(request.url);
       apiUrl.pathname = apiUrl.pathname.replace(/\/+$/, "") || "/";
+      // The platform's own modules answer first (owner-accounts.md
+      // "Mounting"): the sign-in bridge claims the /api/auth/* routes it owns
+      // and the payment relay claims /api/pay/relay. Anything they do not
+      // claim — including this site's own /api/auth/me, /api/auth/logout,
+      // /api/auth/google/* and /api/pay/webhook — reaches the site's handlers
+      // below, so a broker outage never becomes an error for a site route.
+      const shipsiteAuthResponse = await handleShipsiteAuth(new Request(apiUrl, request), env, { projectId: env.SHIPSITE_PROJECT_ID });
+      if (shipsiteAuthResponse) return shipsiteAuthResponse;
+      const shipsiteRelayResponse = await handleShipsiteRelay(new Request(apiUrl, request), env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+      if (shipsiteRelayResponse) return shipsiteRelayResponse;
       const apiResponse = await handleApi(request, env, apiUrl);
       const apiHeaders = new Headers(apiResponse.headers);
       apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
