@@ -3,7 +3,7 @@
   "description": "Slow a video's audio and add reverb in your browser, keep it in sync with your clips, and export a WAV you can drop straight back onto the video.",
   "h1": "How to Make a Video Slowed and Reverb",
   "updated": "2026-12-12",
-  "heroText": "Slowing a video's audio is the same effect as slowing a song, with one extra constraint: the slowed result has to land where your picture does. This guide walks through picking the clip's audio, lowering the speed (0.85× with the reverb around 55% is a working starting point, not a recipe), checking the mix against the picture, and exporting a WAV you can drop straight back into your edit. When you are ready to try it, open the [Slowed And Reverb Maker](/) and follow along.",
+  "heroText": "Slowing a video's audio is the same effect as slowing a song, with one extra constraint: the slowed result has to land where your picture does. This guide walks through picking the clip's audio, lowering the speed, checking the mix against the picture, and exporting a WAV you can drop straight back into your edit. When you are ready to try it, open the [Slowed And Reverb Maker](/) and follow along.",
   "ctas": [
     {
       "label": "Open the maker",
