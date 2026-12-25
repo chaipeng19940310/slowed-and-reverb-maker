@@ -57,19 +57,35 @@
       "items": [
         {
           "title": "Export the soundtrack as a file",
-          "body": "Export or extract the audio from your clip the way your editor does it, or pick the audio file directly if you already have one. The maker works on a local file, so the clip's sound needs to exist as a file on your device before it can be slowed."
+          "body": "Export or extract the audio from your clip the way your editor does it, or pick the audio file directly if you already have one.",
+          "points": [
+            "The maker works on a local file, so the clip's sound needs to exist as a file on your device before it can be slowed."
+          ]
         },
         {
           "title": "Load the slowed-and-reverb preset",
-          "body": "Add the file in the maker and load the Slowed + Reverb preset — 0.85× speed with the reverb around 55% is a working starting point, not a recipe. If you would rather pick a style first, the [slow and reverb generator](/slow-and-reverb-generator/) is the preset-first version of the same tool."
+          "body": "Add the file in the maker and load the Slowed + Reverb preset.",
+          "points": [
+            "0.85× speed with the reverb around 55% is a working starting point, not a recipe.",
+            "Would rather pick a style first? The [slow and reverb generator](/slow-and-reverb-generator/) is the preset-first version of the same tool."
+          ]
         },
         {
           "title": "Set the reverb amount",
-          "body": "Raise the reverb until the mix sits in the space you want. Slowed audio carries reverb more gracefully than the original, so the amount that sounds right is often a little higher than you would have set at full speed."
+          "body": "Raise the reverb until the mix sits in the space you want.",
+          "points": [
+            "Slowed audio carries reverb more gracefully than the original.",
+            "The amount that sounds right is often a little higher than you would have set at full speed."
+          ]
         },
         {
           "title": "Compare against the original, then export the WAV",
-          "body": "Choose whether Pitch follows speed is on: on gives you the familiar deeper vocal as the track slows; off keeps the original pitch under the slower tempo — the maker is setting the same switch the Web Audio platform documents as [preservesPitch](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/preservesPitch), so the two modes behave exactly as described there. Switch between the original and the mix to hear the change before committing, then export a WAV."
+          "body": "Choose whether Pitch follows speed is on, switch between the original and the mix to hear the change before committing, then export a WAV.",
+          "points": [
+            "On gives you the familiar deeper vocal as the track slows.",
+            "Off keeps the original pitch under the slower tempo.",
+            "The maker is setting the same switch the Web Audio platform documents as [preservesPitch](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/preservesPitch), so the two modes behave exactly as described there."
+          ]
         }
       ]
     },
