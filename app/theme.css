@@ -483,6 +483,22 @@ img, svg { max-width: 100%; }
   gap: 12px;
 }
 .input-side { min-width: 0; display: grid; gap: 8px; }
+.tool-sample {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+.tool-sample-label { font-size: 13px; color: var(--muted); }
+.tool-sample-result {
+  margin: 0;
+  flex-basis: 100%;
+  font-size: 13px;
+  color: var(--ink);
+  font-weight: 600;
+}
 
 .dropzone {
   position: relative;

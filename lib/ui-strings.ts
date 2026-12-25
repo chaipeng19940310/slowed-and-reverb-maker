@@ -10,6 +10,7 @@ export type MixStrings = {
   dropEmpty: string;
   formatHint: string;
   listenExample: string;
+  sampleLabel: string;
   rePick: string;
   retryRender: string;
   errorUnreadable: string;
@@ -80,6 +81,7 @@ const primary = {
   dropEmpty: "Drop your audio file here",
   formatHint: "WAV or MP3",
   listenExample: "Load the example track",
+  sampleLabel: "See it work first — the example loads, renders and downloads like your own file:",
   rePick: "Choose another file",
   retryRender: "Try the mix again",
   errorUnreadable: "This file could not be decoded — it may be corrupted or still syncing; try downloading it fully first, then pick it again.",

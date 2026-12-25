@@ -406,6 +406,9 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
     if (current.current) play(current.current.who);
   }, [play]);
 
+  // Whether the current file came from the example track, so the sample block
+  // can show its own verifiable result separate from the visitor's actions.
+  const [viaExample, setViaExample] = useState(false);
   const loadFile = useCallback(
     async (chosen: File, via: "pick" | "drop" | "example" = "pick") => {
       setError("");
@@ -416,6 +419,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
       setFile(null);
       setPlayError("");
       setSelected("mix");
+      setViaExample(via === "example");
       autoRenderDone.current = false;
       setRendered(null);
       setPhase("decoding");
@@ -664,14 +668,30 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
               </button>
             </p>
           )}
-          <button type="button" className="btn-quiet" data-shipsite-example="come-up-for-air" onClick={() => {
+        </div>
+      </div>
+
+      {/* sample: a demo interaction, kept apart from the visitor's own file actions */}
+      <div className="tool-sample" data-product-demo="public-sample">
+        <span className="tool-sample-label">{t.sampleLabel}</span>
+        <button
+          type="button"
+          className="btn-quiet"
+          data-shipsite-example="come-up-for-air"
+          data-demo-sample
+          onClick={() => {
             void fetch("/examples/come-up-for-air.mp3")
               .then((res) => res.blob())
               .then((blob) => loadFile(new File([blob], "come-up-for-air.mp3", { type: "audio/mpeg" }), "example"));
-          }}>
-            {t.listenExample}
-          </button>
-        </div>
+          }}
+        >
+          {t.listenExample}
+        </button>
+        {viaExample && rendered ? (
+          <p className="tool-sample-result" data-demo-result role="status">
+            {`Sample result: ${rendered.name} — ${rendered.speed.toFixed(2)}× speed, reverb ${Math.round(rendered.wet)}%, ${(rendered.bytes / 1048576).toFixed(1)} MB WAV ready to play and download.`}
+          </p>
+        ) : null}
       </div>
 
       {/* settings */}
