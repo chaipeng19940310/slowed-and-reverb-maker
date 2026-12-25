@@ -259,8 +259,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
   const [speed, setSpeed] = useState(0.85);
   const [wet, setWet] = useState(55);
   const [phase, setPhase] = useState<Phase>("idle");
-  const [progress, setProgress] = useState(0);
-  const [stage, setStage] = useState("");
+  const [pending, setPending] = useState<{ chosen: File; via: "pick" | "drop" | "example" } | null>(null);
   const [downloadRequest, setDownloadRequest] = useState({ url: "", count: 0 });
   const [rendered, setRendered] = useState<Rendered | null>(null);
   const [error, setError] = useState("");
@@ -415,16 +414,9 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
       const generation = ++renderAbort.current;
       stopPlayback();
       resumeMix.current = false;
-      setBuffer(null);
-      setFile(null);
+      setPending({ chosen, via });
       setPlayError("");
-      setSelected("mix");
-      setViaExample(via === "example");
-      autoRenderDone.current = false;
-      setRendered(null);
       setPhase("decoding");
-      setProgress(8);
-      setStage(t.stageRead);
       track("task_start", { via });
       try {
         const decoded = await readTrack(chosen);
@@ -432,8 +424,10 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
         setBuffer(decoded);
         setFile({ name: chosen.name, seconds: decoded.duration, size: chosen.size });
         setPhase("idle");
-        setProgress(0);
-        setStage("");
+        setPending(null);
+        setSelected("mix");
+        setViaExample(via === "example");
+        autoRenderDone.current = false;
         offsetRef.current = 0;
         setPosition(0);
         previewFlag.current = false;
@@ -451,7 +445,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
         track("task_failure", { stage: "decode", reason: "unreadable" });
       }
     },
-    [stopPlayback, t.errorUnreadable, t.stageRead],
+    [stopPlayback, t.errorUnreadable],
   );
 
   const runRender = useCallback(async () => {
@@ -463,44 +457,35 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
     }
     const token = ++renderAbort.current;
     setPhase("rendering");
-    setStage(t.stageRender);
-    setProgress(30);
-    const drift = window.setInterval(() => {
-      setProgress((p) => (p < 78 ? p + 3 : p));
-    }, 120);
+    setError("");
     let out: PCM;
     try {
       out = await renderMix(buffer, speed, wet, pitchFollows);
     } catch {
-      window.clearInterval(drift);
       if (token !== renderAbort.current) return;
       setPhase("error");
-      setError(t.errorRender);
+      setError("Rendering failed on this device. Your file and settings are kept — try the mix again.");
       track("task_failure", { stage: "render", reason: "error" });
       return;
     }
-    window.clearInterval(drift);
     if (token !== renderAbort.current) return;
-    setStage(t.stageEncode);
     setPhase("encoding");
-    setProgress(88);
     await new Promise((resolve) => window.setTimeout(resolve, 60));
     if (token !== renderAbort.current) return;
     let blob: Blob;
+    let url: string;
     try {
-      blob = encodeWav(out);
+      blob = await encodeWav(out);
+      if (token !== renderAbort.current) return;
+      url = URL.createObjectURL(blob);
     } catch {
       if (token !== renderAbort.current) return;
       setPhase("error");
-      setError(t.errorEncode);
+      setError("Could not prepare the WAV. Your file and settings are kept — try again.");
       track("task_failure", { stage: "encode", reason: "error" });
       return;
     }
-    if (token !== renderAbort.current) return;
-    const url = URL.createObjectURL(blob);
-    setProgress(100);
     setPhase("ready");
-    setStage("");
     setRendered({
       buffer: out,
       dryEnd: buffer.duration / speed,
@@ -515,7 +500,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
     previewExportFlag.current = false;
     track("task_complete", { mode: "single" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [buffer, file, pitchFollows, selected, speed, stopPlayback, t.errorEncode, t.errorRender, t.stageEncode, t.stageRender, wet]);
+  }, [buffer, file, pitchFollows, selected, speed, stopPlayback, wet]);
 
   // Finder 5: a loaded file gets the default Slowed + Reverb mix immediately, so
   // the visitor hears a slowed version without pressing anything (competitors'
@@ -605,7 +590,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
           }}
         >
           <span className="drop-title" aria-hidden="true">＋</span>
-          <span className="drop-text">{file ? file.name : t.dropEmpty}</span>
+          <span className="drop-text">{file ? file.name : "Click to choose or drop an audio file here"}</span>
           <span className="drop-meta">{file ? `${formatTime(file.seconds)} · ${(file.size / 1048576).toFixed(1)} MB` : t.formatHint}</span>
           <input
             ref={inputRef}
@@ -618,12 +603,26 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
             className="visually-hidden-input"
             onChange={(e) => {
               const chosen = e.target.files?.[0];
+              e.currentTarget.value = "";
               if (chosen) void loadFile(chosen);
             }}
           />
           <span className="btn choose-btn">{t.chooseFile}</span>
         </label>
         <div className="input-side">
+          <div role="status" aria-atomic="true">
+            {(busy || ready) && (
+              <div className="progress-block" data-shipsite-progress data-shipsite-stage={phase}>
+                <strong>{phase === "decoding" ? `Reading ${pending?.chosen.name} on this device…` :
+                  phase === "rendering" ? "Rendering your mix…" :
+                  phase === "encoding" ? "Preparing WAV…" : "WAV ready to download"}</strong>
+                {busy && <progress aria-label="Processing audio" />}
+              </div>
+            )}
+          </div>
+          {phase === "error" && rendered && (
+            <a href={rendered.url} download={rendered.name}>Download previous WAV: {rendered.name}</a>
+          )}
           {buffer && (<button
               type="button"
               className="btn play-btn"
@@ -654,17 +653,14 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
               <button
                 type="button"
                 className="btn-quiet"
-                data-shipsite-retry={buffer ? "render" : "file"}
+                data-shipsite-retry={!pending && buffer ? "render" : "file"}
                 onClick={() => {
-                  setError("");
-                  setPhase("idle");
-                  setProgress(0);
-                  setStage("");
-                  if (buffer) void runRender();
+                  if (pending) void loadFile(pending.chosen, pending.via);
+                  else if (buffer) void runRender();
                   else inputRef.current?.click();
                 }}
               >
-                {buffer ? t.retryRender : t.rePick}
+                {pending ? t.tryAgain : buffer ? t.retryRender : t.rePick}
               </button>
             </p>
           )}
@@ -810,28 +806,6 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
         {busy ? t.workingLabel : buffer ? t.renderLabel : notReadyLabel}
       </button>
 
-      {/* progress */}
-      {busy && (
-        <div className="progress-block" data-shipsite-progress data-shipsite-stage={stage}>
-          <p className="progress-title">{t.workingTitle}</p>
-          <div
-            role="progressbar"
-            aria-valuenow={progress}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label={t.progressAria}
-          >
-            <div className="progress-fill" style={{ width: `${progress}%` }} />
-          </div>
-          <p className="progress-stages">
-            <span>{t.stageRead}</span>
-            <span>{t.stageRender}</span>
-            <span>{t.stageEncode}</span>
-            <span>{t.stageReady}</span>
-          </p>
-        </div>
-      )}
-
       {/* result */}
       {ready && rendered && (
         <div className="result" data-final data-tool-output="single-mix" data-shipsite-result data-state="ready">
@@ -893,7 +867,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
             <button
               type="button"
               className="btn"
-              onClick={() => { pause(); setRendered(null); setPhase("idle"); setProgress(0); }}
+              onClick={() => { pause(); setRendered(null); setPhase("idle"); }}
             >
               {t.redoLabel}
             </button>

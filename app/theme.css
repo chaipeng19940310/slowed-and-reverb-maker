@@ -514,6 +514,18 @@ img, svg { max-width: 100%; }
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 .dropzone:hover { border-color: var(--accent); }
+[data-shipsite-drop="track"] { user-select: none; }
+[data-shipsite-drop="track"] > span { pointer-events: none; }
+[data-shipsite-drop="track"]:hover { background: var(--accent-tint); }
+[data-shipsite-drop="track"]:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+[data-shipsite-drop="track"]:active {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  background: #fae4e8;
+}
+[data-shipsite-drop="track"]:active .choose-btn { transform: translateY(2px); }
 .dropzone.is-dragover { border-color: var(--accent); background: #fbecef; }
 .dropzone-batch { padding: 24px 18px; }
 .drop-title { font-weight: 700; }

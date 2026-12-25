@@ -15,17 +15,17 @@ export async function readTrack(file: File): Promise<PCM> {
     if (decoded.length) return decoded;
   } catch { /* Missing Web Audio or system codec. */ }
   if (!/\.mp3$/i.test(file.name) && !/audio\/(mpeg|mp3)/i.test(file.type)) throw Error('Unsupported audio');
-  let MPEGDecoder;
+  let decoder;
   try {
-    ({ MPEGDecoder } = await import('mpg123-decoder'));
+    const { MPEGDecoder } = await import('mpg123-decoder');
+    decoder = new MPEGDecoder();
+    await decoder.ready;
   } catch {
     // The decoder package (script + WASM) itself failed to load — a different
     // failure from a file we cannot parse, so callers show a different reason.
     throw Error('decoder-load-failed');
   }
-  const decoder = new MPEGDecoder();
   try {
-    await decoder.ready;
     const {channelData, sampleRate, samplesDecoded} = decoder.decode(new Uint8Array(bytes.slice(0)));
     if (!samplesDecoded || !sampleRate) throw Error('Empty MP3');
     if (typeof AudioBuffer !== 'undefined') {
