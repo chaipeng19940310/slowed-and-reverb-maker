@@ -687,11 +687,15 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
         >
           {t.listenExample}
         </button>
-        {viaExample && rendered ? (
-          <p className="tool-sample-result" data-demo-result role="status">
-            {`Sample result: ${rendered.name} — ${rendered.speed.toFixed(2)}× speed, reverb ${Math.round(rendered.wet)}%, ${(rendered.bytes / 1048576).toFixed(1)} MB WAV ready to play and download.`}
-          </p>
-        ) : null}
+        {/* The sample's output is always visible so the demo can be verified
+            without pressing anything: the example's known answer first (labelled
+            as example output, never as the visitor's own result), then the real
+            rendered file once the example has run. */}
+        <p className={`tool-sample-result${viaExample && rendered ? "" : " is-expected"}`} data-demo-result role="status">
+          {viaExample && rendered
+            ? `Sample result: ${rendered.name} — ${rendered.speed.toFixed(2)}× speed, reverb ${Math.round(rendered.wet)}%, ${(rendered.bytes / 1048576).toFixed(1)} MB WAV ready to play and download.`
+            : `Example output: come-up-for-air-slowed-reverb.wav — ${speed.toFixed(2)}× speed, ${Math.round(wet)}% reverb — a WAV you can play and download once the example runs.`}
+        </p>
       </div>
 
       {/* settings */}

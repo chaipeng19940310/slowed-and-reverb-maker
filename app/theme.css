@@ -499,6 +499,7 @@ img, svg { max-width: 100%; }
   color: var(--ink);
   font-weight: 600;
 }
+.tool-sample-result.is-expected { color: var(--muted); font-weight: 400; }
 
 .dropzone {
   position: relative;
