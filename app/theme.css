@@ -690,6 +690,7 @@ input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-of
   .hero { padding-top: 26px; }
   .hero-inner, .section-inner { padding: 0 16px; }
   .tool-card { padding: 16px; }
+  .tool-sample .btn-quiet { min-height: 44px; }
   .tool-row { grid-template-columns: 1fr; }
   .batch-row { grid-template-columns: 1fr auto; }
   .batch-name { grid-column: 1 / -1; }
