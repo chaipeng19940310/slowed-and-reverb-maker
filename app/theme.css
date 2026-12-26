@@ -345,7 +345,7 @@ img, svg { max-width: 100%; }
 .prose p { margin: 0 0 14px; max-width: 48ch; }
 .prose ul, .prose ol { max-width: calc(48ch + 22px); padding-left: 22px; }
 .prose li { margin: 7px 0; }
-.section { padding: 56px 0 0; }
+.section:not(.ss-hero + .section) { padding: 56px 0 0; }
 
 .btn {
   display: inline-flex;

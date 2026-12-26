@@ -26,7 +26,7 @@ function Section({ section }: { section: PageContent["sections"][number] }) {
         ) : null}
         {section.steps?.length ? (
           <div className="ss-set">
-            <ol className="step-list ss-cards" data-columns="2">
+            <ol className="step-list ss-cards" data-columns="3" data-odd="">
               {section.steps.map((step) => (
                 <li key={step.title}>
                   <h3>{step.title}</h3>

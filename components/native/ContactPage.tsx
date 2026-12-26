@@ -11,8 +11,6 @@ export default function ContactPage({
   content: PageContent;
   config: SiteConfig;
 }) {
-  const include = content.sections.find((s) => s.id === "what-to-include");
-  const rest = content.sections.filter((s) => s.id !== "what-to-include");
   return (
     <div className="page">
       <a href="#main" className="skip-link">
@@ -30,24 +28,20 @@ export default function ContactPage({
             <ContactForm submitLabel="Send message" />
           </div>
           <aside className="contact-aside">
-            {include ? (
-              <section id={include.id}>
-                <h2>{include.title}</h2>
-                {include.body ? <Rich text={include.body} /> : null}
-                <ul className="doc-points">
-                  {include.items?.map((item) => (
-                    <li key={item.title}>
-                      <h3>{item.title}</h3>
-                      <Rich text={item.body} />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
-            {rest.map((section) => (
+            {content.sections.map((section) => (
               <section key={section.id} id={section.id}>
                 <h2>{section.title}</h2>
                 {section.body ? <Rich text={section.body} /> : null}
+                {section.items?.length ? (
+                  <ul className="doc-points">
+                    {section.items.map((item) => (
+                      <li key={item.title}>
+                        <h3>{item.title}</h3>
+                        <Rich text={item.body} />
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </section>
             ))}
           </aside>

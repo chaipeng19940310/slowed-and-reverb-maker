@@ -1,6 +1,7 @@
 {
   "title": "Slowed and Reverb Maker | Free WAV Export",
   "description": "Use Slowed and Reverb Maker to adjust your audio, hear the full reverb tail, and export a WAV. Single-file edits are free, with no account needed.",
+  "updated": "2026-12-26",
   "h1": "Slowed and Reverb Maker",
   "heroText": "Use Slowed and Reverb Maker to slow a track, add a little room sound and download the mix as a WAV. Editing one file at a time is free, with no account needed.",
   "ctas": [
@@ -18,15 +19,15 @@
       "steps": [
         {
           "title": "Pick a familiar sound",
-          "body": "Listen to the original audio and pick a moment you can find again by ear, like the first word after a drum fill. Use that cue rather than the clock when comparing versions."
+          "body": "Listen to the original audio and pick a moment you can find again by ear, like the first word after a drum fill.\n\nUse that cue rather than the clock when comparing versions."
         },
         {
           "title": "Find the pace",
-          "body": "Start with the reverb amount at zero. Try a slower playback speed and tap along for a whole phrase. If you keep getting ahead of the singer, bring the speed closer to 1× before adding any space."
+          "body": "Start with the reverb amount at zero. Try a slower playback speed and tap along for a whole phrase.\n\nIf you keep getting ahead of the singer, bring the speed closer to 1× before adding any space."
         },
         {
           "title": "Listen for the room",
-          "body": "Raise the reverb and wait for the new mix to finish rendering. Listen for a soft wash of sound behind the voice. If a quiet breath now sounds as prominent as the next word, back off a little."
+          "body": "Raise the reverb and wait for the new mix to finish rendering. Listen for a soft wash of sound behind the voice.\n\nIf a quiet breath now sounds as prominent as the next word, back off a little."
         }
       ]
     },
