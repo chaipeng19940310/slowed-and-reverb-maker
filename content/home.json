@@ -41,7 +41,7 @@
         },
         {
           "title": "Work out the new spacing",
-          "body": "Multiply the original tempo by 0.85 to get 102 BPM. Divide the two seconds by the same factor to get about 2.35 seconds between the first and fifth beats in the slower version."
+          "body": "Multiply the original tempo by 0.85 to get 102 BPM. Divide the two seconds by the same factor to get about 2.35 seconds between the first and fifth beats in the slower version. Use that gap to [match two beats to video](/make-video-slowed-and-reverb/)."
         },
         {
           "title": "Check the starting points",
