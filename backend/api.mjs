@@ -461,8 +461,8 @@ export async function handleApi(request, env, url) {
       let body; try { body = await request.json(); } catch { return error("invalid_input", 400, "Send the event as JSON."); }
       const name = String(body.name || "");
       if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return error("invalid_name", 400, "Unknown event name.");
-      // The payment funnel's verified moments are recorded by the Worker itself; a browser may not claim them.
-      if (["purchase", "refund", "checkout_started", "checkout_completed", "checkout_expired", "checkout_abandoned", "checkout_recovered", "recovery_offered", "recovery_dismissed", "recovery_resumed", "first_paid_use"].includes(name)) return error("forbidden", 400, "This event is recorded by the Worker itself.");
+      // Local WAV downloads have no server-verified settlement. Never treat client reports as trial jobs.
+      if (["trial_task", "purchase", "refund", "checkout_started", "checkout_completed", "checkout_expired", "checkout_abandoned", "checkout_recovered", "recovery_offered", "recovery_dismissed", "recovery_resumed", "first_paid_use"].includes(name)) return error("forbidden", 400, "This event is recorded by the Worker itself.");
       const props = {};
       if (body.props && typeof body.props === "object" && !Array.isArray(body.props)) for (const [key, value] of Object.entries(body.props)) if (key.length <= 40 && ["string", "number", "boolean"].includes(typeof value)) props[key] = value;
       const pagePath = typeof body.path === "string" && body.path.startsWith("/") ? body.path.slice(0, 256) : "/";
