@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
@@ -12,7 +12,7 @@ import AuthReturnHandler from "../AuthReturnHandler";
 import CheckoutRecovery from "../CheckoutRecovery";
 
 /** Render one approved copy section, in the array's order. */
-function Section({ section }: { section: PageContent["sections"][number] }) {
+function Section({ section, credit }: { section: PageContent["sections"][number]; credit?: ReactNode }) {
   return (
     <section id={section.id} className="section">
       <div className="section-inner">
@@ -80,6 +80,7 @@ function Section({ section }: { section: PageContent["sections"][number] }) {
           <Rich text="Now that you’ve set the speed, [check whether reverb blurs the lyrics](/make-a-song-slowed-and-reverb/)." />
         ) : null}
       </div>
+      {credit}
     </section>
   );
 }
@@ -134,16 +135,19 @@ export default function HomePage({
               </div>
             </section>
           ) : section.id === "example" || section.id === "duration" ? (
-            <div key={section.id}>
-              <Section section={section} />
-              <div data-shipsite-example-credit id="examples-credit" className="example-credit">
-                Example track: &ldquo;Come Up For Air&rdquo; by SackJo22,{" "}
-                <a href="https://ccmixter.org/files/SackJo22/30285" target="_blank" rel="noreferrer">
-                  ccMixter
-                </a>
-                , CC BY 3.0.
-              </div>
-            </div>
+            <Section
+              key={section.id}
+              section={section}
+              credit={
+                <div data-shipsite-example-credit id="examples-credit" className="example-credit">
+                  Example track: &ldquo;Come Up For Air&rdquo; by SackJo22,{" "}
+                  <a href="https://ccmixter.org/files/SackJo22/30285" target="_blank" rel="noreferrer">
+                    ccMixter
+                  </a>
+                  , CC BY 3.0.
+                </div>
+              }
+            />
           ) : (
             <Section key={section.id} section={section.id === "tool" ? {...section, id: "instructions"} : section} />
           ),
