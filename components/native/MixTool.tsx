@@ -94,9 +94,14 @@ export function encodeWav(buffer: PCM): Blob {
   let offset = 44;
   const data: Float32Array[] = [];
   for (let c = 0; c < channels; c++) data.push(buffer.getChannelData(c));
+  let peak = 0;
+  for (const channel of data) {
+    for (let i = 0; i < frames; i++) peak = Math.max(peak, Math.abs(channel[i]));
+  }
+  const gain = 0.96 / Math.max(1, peak);
   for (let i = 0; i < frames; i++) {
     for (let c = 0; c < channels; c++) {
-      const sample = Math.max(-1, Math.min(1, data[c][i]));
+      const sample = data[c][i] * gain;
       view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
       offset += 2;
     }

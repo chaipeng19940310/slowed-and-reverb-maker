@@ -30,7 +30,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   return (
     <header className="shell-header">
       <div className="shell-header-inner">
-        <Link href="/" className="shell-brand" aria-label={config.brandName}>
+        <Link prefetch={false} href="/" className="shell-brand" aria-label={config.brandName}>
           <BrandLogo config={config} />
           <b>{config.brandName}</b>
         </Link>
@@ -38,7 +38,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           <ul className="shell-nav-list">
             {config.nav.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} aria-current={current === n.href ? "page" : undefined}>
+                <Link prefetch={false} href={n.href} aria-current={current === n.href ? "page" : undefined}>
                   {n.label}
                 </Link>
               </li>
@@ -46,7 +46,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           </ul>
         </nav>
         <div className="shell-header-end">
-          <Link href="/contact/" className="shell-contact-link" aria-current={current === "/contact/" ? "page" : undefined}>
+          <Link prefetch={false} href="/contact/" className="shell-contact-link" aria-current={current === "/contact/" ? "page" : undefined}>
             Contact
           </Link>
           <AccountArea />
@@ -68,7 +68,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
               <ul>
                 {group.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href}>{link.label}</Link>
+                    <Link prefetch={false} href={link.href}>{link.label}</Link>
                   </li>
                 ))}
               </ul>

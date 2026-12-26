@@ -136,7 +136,7 @@ export default function HomePage({
           ) : section.id === "example" || section.id === "duration" ? (
             <div key={section.id}>
               <Section section={section} />
-              <div id="examples-credit" className="example-credit">
+              <div data-shipsite-example-credit id="examples-credit" className="example-credit">
                 Example track: &ldquo;Come Up For Air&rdquo; by SackJo22,{" "}
                 <a href="https://ccmixter.org/files/SackJo22/30285" target="_blank" rel="noreferrer">
                   ccMixter

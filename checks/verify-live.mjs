@@ -10,7 +10,7 @@ async function run(route,phone=false,batch=false){
  p.on('console',x=>{if(x.type()==='error'&&!/report.only/i.test(x.text()))report.consoleErrors.push(x.text())});p.on('pageerror',e=>report.consoleErrors.push(e.message));
  const fail=r=>{if(new URL(r.url()).origin===new URL(url).origin)report.failedRequests.push(r.url())};p.on('requestfailed',fail);p.on('response',r=>{if(r.status()>=400)fail(r)});
  if(phone)await p.addInitScript(()=>{delete Navigator.prototype.gpu});
- await p.addInitScript(()=>{window.playing=[];const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.playing.push(this);return play.call(this)};const start=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...args){window.playing.push(this);this.addEventListener("ended",()=>this.done=true,{once:true});return start.apply(this,args)}});
+ await p.addInitScript(()=>{window.playing=[];const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.playing.push(this);return play.call(this)};const proto=(window.AudioContext||window.webkitAudioContext)?.prototype;if(!proto)return;const create=proto.createBufferSource;proto.createBufferSource=function(...params){const source=create.apply(this,params);const start=source.start;source.start=function(...args){window.playing.push(this);this.addEventListener("ended",()=>this.done=true,{once:true});return start.apply(this,args)};return source}});
  await p.goto(new URL(route,url).href,{waitUntil:'networkidle'});
  const overflow=async()=>{if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))report.overflow.push(route)};await overflow();
  if(route==='/contact/'){
