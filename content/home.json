@@ -2,279 +2,128 @@
   "title": "Slowed and Reverb Maker | Free WAV Export",
   "description": "Use Slowed and Reverb Maker to adjust your audio, hear the full reverb tail, and export a WAV. Single-file edits are free, with no account needed.",
   "h1": "Slowed and Reverb Maker",
-  "updated": "2026-12-22",
-  "heroText": "Choose a file, adjust speed and reverb, then switch between Original and Mix to preview. When it sounds right, export your mix. This generator is free for single-file edits, with no account needed.",
+  "heroText": "Use Slowed and Reverb Maker to slow a track, add a little room sound and download the mix as a WAV. Editing one file at a time is free, with no account needed.",
   "ctas": [
     {
-      "label": "Hear the example",
-      "href": "/#examples",
-      "primary": false
+      "label": "Make my mix",
+      "href": "/#tool",
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "make-your-mix",
+      "id": "tool",
       "title": "Make your mix",
-      "body": "Slowed and Reverb Maker slows a recording and adds reverb in your browser, plays the mix back for a preview against the original, and exports it as a WAV. To apply the same settings to several files, see [batch export plans](/pricing/).",
-      "table": {
-        "caption": "The controls that shape the mix",
-        "columns": ["Control", "Range", "What it does"],
-        "rows": [
-          { "cells": ["Speed", "0.50×–1.50×", "Sets the pace; pitch follows unless you turn it off"] },
-          { "cells": ["Reverb amount", "0–100%", "Room sound over the dry audio — 0% is the pure slowed take"] },
-          { "cells": ["Original / Mix", "A/B toggle", "Compare the source with the rendered mix before you export"] },
-          { "cells": ["Export", "WAV, 16-bit PCM", "Processing stays in your browser; nothing uploads"] }
-        ]
-      }
-    },
-    {
-      "id": "worked-example",
-      "title": "Worked example: a 120 BPM beat at 0.85×",
-      "body": "Take a recording with a clear drum beat at a steady tempo — 120 BPM is a common one. Load it, choose the Slowed + Reverb preset, set the speed to 0.85× and the reverb to 55%. The speed control is what moves the pace: 120 × 0.85 = 102 BPM, so every beat in the mix lands farther from the last one.\n\nWith the same clear drum beat, count onsets from beat 1 to beat 5 — four beats apart — in Original and in Mix. The spacing goes from 2.0 s to about 2.35 s (2.0 ÷ 0.85). Compare onset spacing only, not tails: a reverb tail adds sound after each hit but never moves the next hit, so the longer spacing is the slowdown, not the reverb.",
-      "table": {
-        "caption": "The same drum beat, measured before and after 0.85×",
-        "columns": ["Measured", "Original (120 BPM)", "Mix at 0.85× (102 BPM)"],
-        "rows": [
-          { "cells": ["Tempo", "120 BPM", "120 × 0.85 = 102 BPM"] },
-          { "cells": ["Beat 1 → beat 5 (four-beat spacing)", "2.0 s", "about 2.35 s"] }
-        ]
-      }
-    },
-    {
-      "id": "examples",
-      "title": "Hear the last hit",
-      "image": {
-        "src": "/images/listening.png",
-        "alt": "Headphones on a stand, ready for checking a mix",
-        "caption": "Listen on headphones to hear how far the tail extends past the last hit."
-      },
-      "body": "Compare the same short excerpt every time and change one setting at a time — then the difference you hear is the setting you moved. Play from just before the last beat each time; in the mix waveform, Dry end marks where the source audio stops and Reverb end where the fade ends.",
-      "items": [
-        {
-          "title": "First, reverb off",
-          "body": "Set reverb to 0% so the mix is only slowed audio. This is your baseline: any change you hear next is a setting you made, not the effect."
-        },
-        {
-          "title": "Then slow down",
-          "body": "Leave the reverb where it is and lower the speed. Switch between Original and Mix on the same excerpt until the pacing sounds right."
-        },
-        {
-          "title": "Then pitch follow, at that speed",
-          "body": "With the speed fixed, toggle Pitch follows speed off and on and play the same excerpt both ways. The next section gives this choice its own listening test; keep whichever sounds right and note it."
-        },
-        {
-          "title": "Last, listen for the reverb tail",
-          "body": "On the example track, keep speed and pitch settings fixed. Stay on Mix, not Original. Play the last beat at 0% reverb, then replay that same beat with the reverb turned up. Listen for the fade between Dry end and Reverb end (marked Tail end on the mix waveform)."
-        }
-      ]
-    },
-    {
-      "id": "pitch-or-key",
-      "title": "Keep the original key or let the voice drop?",
-      "body": "Hear the difference on the [example track](#tool) without uploading anything: load it, take the Slowed + Reverb preset (0.85× speed), and play one vocal sentence through the Original / Mix toggle. With Pitch follows speed on, the same sentence comes back in the Mix lower than in the Original — slowing the take drops the voice with the speed. Switch Pitch follows speed off and press Mix again: the pacing stays slowed, but the sentence sits at the original key. Reverb never changes the key, so leave the amount wherever it sounds right and judge the pitch on the two takes.\n\nOnce you have heard both, keep the setting your audience expects: the classic slowed and reverb sound drops the voice with the speed, while a slowed cover that stays in its original key is easier to sing or remix over.",
-      "table": {
-        "caption": "The same sentence, one toggle apart",
-        "columns": [
-          "Pitch follows speed",
-          "What you hear at 0.85×"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "On (the default)",
-              "The voice drops with the slowdown — the classic slowed and reverb sound"
-            ]
-          },
-          {
-            "cells": [
-              "Off",
-              "The same slowed pacing, sung at the original key"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "compatibility",
-      "title": "File limits",
-      "image": {
-        "src": "/images/check.png",
-        "alt": "A phone playing the mix with earbuds beside it",
-        "caption": "Check the ending on the speaker your audience uses — a small phone speaker hides the end of the fade."
-      },
-      "body": "The picker shows which files you can open: WAV or MP3. The mix exports as WAV. Processing happens in your browser, so your file stays on your device. If your editor asks for a WAV encoding, Slowed and Reverb Maker exports 16-bit PCM."
-    },
-    {
-      "id": "how-it-works",
-      "title": "Make a slowed and reverb mix",
-      "body": "Read the [slowed and reverb guide](/make-a-song-slowed-and-reverb/) for help choosing speed, pitch and reverb.\n\nMake the timing decision before you pick a reverb amount. That way you can judge the space between beats at the tempo you intend to use.",
+      "body": "Choose a WAV or MP3 from your device, or try the example first. Slowed and Reverb Maker processes the recording in your browser without uploading it.",
       "steps": [
         {
-          "title": "Start with the cut",
-          "body": "Choose a local copy of the track you want under your video. If you already have a timed cut, note where your strongest beat needs to land before you change the playback speed."
+          "title": "Pick a familiar sound",
+          "body": "Listen to the original audio and pick a moment you can find again by ear, like the first word after a drum fill. Use that cue rather than the clock when comparing versions."
         },
         {
-          "title": "Check the pitch",
-          "body": "Listen for a lower voice or bass note as you slow the track. Changing the playback rate this way shifts pitch as well as timing; see this [playback rate reference](https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/playbackRate)."
+          "title": "Find the pace",
+          "body": "Start with the reverb amount at zero. Try a slower playback speed and tap along for a whole phrase. If you keep getting ahead of the singer, bring the speed closer to 1× before adding any space."
         },
         {
-          "title": "Listen between beats",
-          "body": "Add reverb gradually. If the sound from one drum hit seems to cover the next, back off the effect until the rhythm is clear again."
-        },
-        {
-          "title": "Leave room in the cut",
-          "body": "When you bring the mix into your video, place the last beat where you want it and leave time after it. A cut on the beat itself can remove the fade you just made."
+          "title": "Listen for the room",
+          "body": "Raise the reverb and wait for the new mix to finish rendering. Listen for a soft wash of sound behind the voice. If a quiet breath now sounds as prominent as the next word, back off a little."
         }
       ]
     },
     {
-      "id": "presets",
-      "title": "What the presets change",
-      "table": {
-        "caption": "What each preset sets",
-        "columns": [
-          "Preset",
-          "Speed",
-          "Reverb amount",
-          "Good for"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Sped up",
-              "1.2×",
-              "0%",
-              "Faster than the original, pitch up"
-            ]
-          },
-          {
-            "cells": [
-              "Nightcore",
-              "1.3×",
-              "10%",
-              "The bright, high nightcore sound"
-            ]
-          },
-          {
-            "cells": [
-              "Slowed + Reverb",
-              "0.85×",
-              "55%",
-              "The classic slowed starting point, applied when your file loads"
-            ]
-          }
-        ]
-      }
+      "id": "example",
+      "title": "From 120 to 102 BPM",
+      "body": "Try the example at 0.85× speed and 55% reverb. For a timing check of your own, imagine a steady drum recording at 120 beats per minute (BPM).",
+      "steps": [
+        {
+          "title": "Count five beats",
+          "body": "Start counting on a strong beat and stop as the fifth beat begins. That gives you four gaps, each half a second long, for a total of two seconds in the source."
+        },
+        {
+          "title": "Work out the new spacing",
+          "body": "Multiply the original tempo by 0.85 to get 102 BPM. Divide the two seconds by the same factor to get about 2.35 seconds between the first and fifth beats in the slower version."
+        },
+        {
+          "title": "Check the starting points",
+          "body": "Time each beat from the instant the drumstick lands, even if you can still hear the previous hit. These figures describe the rhythm in this calculation, not a measurement of the example file. For a deadline or a fixed running time, [estimate your song length](/slow-and-reverb-generator/)."
+        }
+      ]
     },
     {
-      "id": "faq",
-      "title": "Common questions",
-      "body": "Check the mix against the rest of your project before you publish. A fade that sounds clear on its own can disappear under dialogue."
+      "id": "ending",
+      "title": "Hear the last hit",
+      "body": "A hard stop makes it easy to hear the reverb tail, the sound that lingers after the last note. Play the mix all the way through before deciding how much of that fade you want.",
+      "items": [
+        {
+          "title": "A sharp ending",
+          "body": "If the song ends on a single clap, listen for the point where the clap gives way to the room. A long ring can soften a stop that was meant to sound abrupt."
+        },
+        {
+          "title": "A slow fade",
+          "body": "If the music already fades gradually, listen for the last instrument you can identify. Try less reverb if the melody disappears while the backing sound is still strong."
+        },
+        {
+          "title": "A song with no pauses",
+          "body": "In a dense arrangement, listen where the chorus drops back to a verse. For help judging a voice against the instruments, [follow the song guide](/make-a-song-slowed-and-reverb/)."
+        }
+      ]
     },
     {
-      "id": "try-your-track",
-      "title": "Make your own mix",
-      "body": "[Return to the maker](#tool)"
-    }
-  ],
-  "faq": [
-    {
-      "question": "Is this reverb and slowed generator free to use?",
-      "answer": "Yes for single-file edits: pick a WAV or MP3, set the speed and reverb, and export the mix as a WAV — no account needed. Processing runs in your browser, so nothing uploads. Applying the same settings to a whole folder of files at once is the paid part; see the [batch export plans](/pricing/)."
+      "id": "limits",
+      "title": "What changes together",
+      "body": "The settings apply to the whole recording. You can’t stretch a verse while keeping the chorus at its old pace, or add space to a guitar without affecting the drums behind it.",
+      "items": [
+        {
+          "title": "Low notes",
+          "body": "On a bass-boosted track, the extra bass is already in the file. If you want a lighter starting point, choose an earlier version of the recording before the bass was raised."
+        },
+        {
+          "title": "Pitch and speed",
+          "body": "When pitch follows speed, slowing the track lowers the notes too. If you plan to sing along, check the lowest line in the verse against your comfortable range."
+        },
+        {
+          "title": "Several files",
+          "body": "For a set of recordings that need identical settings, [compare batch export plans](/pricing/). Pro handles up to ten files per export and gives you a separate mix for each one."
+        }
+      ]
     },
     {
-      "question": "What does the reverb and slowed maker actually change?",
-      "answer": "Two things: the playback speed (0.50×–1.50×, with pitch that follows the slowdown unless you switch pitch follow off) and the reverb amount (0–100% room sound over the dry audio). You hear each change immediately through the Original / Mix toggle, so you can judge the pacing before you commit to an export."
+      "id": "save",
+      "title": "Check the saved file",
+      "body": "The download includes the full fade, so leave room for it when placing the mix next to another sound. Keep the source recording separate in case you want a different take later.",
+      "steps": [
+        {
+          "title": "Name the take",
+          "body": "Add the speed and reverb percentage to the filename before you make another version. If you change how pitch behaves between takes, include that detail too so you can tell the files apart tomorrow."
+        },
+        {
+          "title": "Open it outside the browser",
+          "body": "Use a music player at normal speed with repeat off. If the saved take seems slower than the preview, check whether the player has kept a reduced listening speed from an earlier session."
+        },
+        {
+          "title": "Check the handoff",
+          "body": "For a video, play across the cut into the next scene. If the music spills over a line of dialogue, [check the timing against your clip](/make-video-slowed-and-reverb/) before trimming the ending."
+        }
+      ]
     },
     {
-      "question": "Is this slowed and reverb maker online free to use?",
-      "answer": "Yes. The tool runs entirely in your browser tab — there is nothing to install and no account to create for a single file. Load a track, adjust speed and reverb while it plays, and export the finished mix as a 16-bit PCM WAV that any editor accepts. Your file stays on your device the whole time; batch export of many files at once is what the paid plans add."
-    },
-    {
-      "question": "How does this slowed reverb maker keep my audio private?",
-      "answer": "The decoding, the slowdown and the reverb all happen locally in your browser with the Web Audio API; the file never leaves your device. That is why the picker has a file size limit — the browser decodes the whole file into memory rather than sending it anywhere."
-    },
-    {
-      "question": "Does the slowed and reverb online tool export a real WAV file?",
-      "answer": "Yes. Export writes a 16-bit PCM WAV of the rendered mix, including the full reverb tail, as a new download. Your original file is never modified, so you can go back, move the speed or reverb, and export a different take."
-    },
-    {
-      "question": "What if my file will not open or render?",
-      "answer": "If a file is still syncing, wait until the local copy is complete: browser decoding needs [the whole file](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData), not a fragment.\n\nIf the browser cannot read the file, the tool says so beside the picker and keeps your current edit. Try another local copy — renaming the extension doesn't change the encoding inside.\n\nA small compressed file can take more memory once decoded. If rendering stalls, try a shorter section or a device with more available memory."
-    },
-    {
-      "question": "Why does a mix sound different on my phone speaker?",
-      "answer": "A small speaker can make quiet details in the fade harder to hear. Check the ending on the speaker your audience is likely to use, and use headphones to hear how far the fade actually extends."
-    },
-    {
-      "question": "What should I note if I want to match this sound next time?",
-      "answer": "Write down the speed and reverb settings. Treat those settings as a starting preset for your next track: a recording with more room sound may need less added reverb."
-    },
-    {
-      "question": "What settings does each preset use?",
-      "answer": "See [what each preset sets](#presets). Each chip shows its own values. Pick a preset and then adjust either value while the mix plays: the reverb amount stays independent, and Reset returns both to the preset's numbers."
-    },
-    {
-      "question": "Does editing a track give me permission to post it?",
-      "answer": "No. Slowing a track or adding reverb doesn't give you permission to publish it. Use a recording you own or have permission to use, and check the [Terms of Service](/terms/) before sharing it."
-    },
-    {
-      "question": "Can I undo the edit after downloading?",
-      "answer": "No. The download is a separate mix and does not replace your original file. Keep the file loaded and press the original/mix switch, or start from the original again, if you want to try a different edit."
+      "id": "return",
+      "title": "Ready for your track?",
+      "body": "[Make my mix](#tool)"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Slowed and Reverb Maker",
-        "url": "https://site.example/",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web browser",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Why does a mix sound different on my phone speaker?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A small speaker can make quiet details in the fade harder to hear. Check the ending on the speaker your audience is likely to use, and use headphones to hear how far the fade actually extends."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What should I note if I want to match this sound next time?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Write down the speed and reverb settings. Treat those settings as a starting preset for your next track: a recording with more room sound may need less added reverb."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does editing a track give me permission to post it?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Slowing a track or adding reverb doesn't give you permission to publish it. Use a recording you own or have permission to use, and check the <a href=\"https://site.example/terms/\">Terms of Use</a> before sharing it."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I undo the edit after downloading?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The download is a separate mix and does not replace your original file. Start from the original if you want to try a different edit."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "SoftwareApplication",
+    "name": "Slowed and Reverb Maker",
+    "url": "https://slowed-and-reverb-maker.com/",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web browser",
+    "offers": {
+      "@type": "Offer",
+      "name": "Single-file edit",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
   }
 }

@@ -1,156 +1,149 @@
 {
-  "title": "Make Video Slowed and Reverb (Free, WAV Export)",
-  "description": "Slow a video's audio and add reverb in your browser, keep it in sync with your clips, and export a WAV you can drop straight back onto the video.",
-  "h1": "How to Make a Video Slowed and Reverb",
-  "updated": "2026-12-12",
-  "heroText": "Slowing a video's audio is the same effect as slowing a song, with one extra constraint: the slowed result has to land where your picture does. This guide walks through picking the clip's audio, lowering the speed, checking the mix against the picture, and exporting a WAV you can drop straight back into your edit. When you are ready to try it, open the [Slowed And Reverb Maker](/) and follow along.",
+  "title": "Make Video Slowed and Reverb | Slowed and Reverb Maker",
+  "description": "Make video slowed and reverb edits with a free WAV mix. Match two beats to picture, fix timing drift and leave room for the last note.",
+  "h1": "Make Video Slowed and Reverb Edits",
+  "heroText": "To make video slowed and reverb edits, work on the soundtrack here and finish the picture in your video editor. Start with a local audio file, not a movie. You’ll get a free WAV to put back under the footage.",
   "ctas": [
     {
-      "label": "Open the maker",
+      "label": "Make my soundtrack",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "Check beat timing",
+      "href": "#sync",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "video-vs-song",
-      "title": "Slow the soundtrack, not the video file",
-      "body": "When you slow a standalone song file, the only thing that changes is the file's length — you get a longer track and you play it. When you slow the audio inside a video edit, the picture is still running at its original speed, so the slowed mix has to be placed, trimmed and lined up against the frames rather than just played. That means three questions a song file never asks: where the slowdown starts, how much longer the audio runs than the picture, and whether the picture itself should be slowed to match.\n\nIf the file you want to slow is a song rather than a clip's audio, that task has its own walkthrough at [make a song slowed and reverb](/make-a-song-slowed-and-reverb/) — the effect is identical, the sync work is what this page adds."
-    },
-    {
-      "id": "beat-lands",
-      "headingId": "placement",
-      "title": "See where the beat lands at 0.85×",
-      "body": "Slowing shifts everything inside the file: a drop that sat at 12 seconds in the original sits later in the mix, because everything before it now takes longer to play through. At 0.85× the shift is predictable — every moment lands at its original time divided by 0.85 — so placement is a check, not an assumption.",
-      "items": [
+      "id": "prepare",
+      "title": "Prepare the music track",
+      "body": "Save a copy of your timeline before replacing anything. Keep the old edit handy so you can compare the timing of a cut or recover a sound you meant to keep.",
+      "steps": [
         {
-          "title": "First beat: 0:00 is the one point that never moves",
-          "body": "Everything after the start shifts.",
-          "points": [
-            "A drop that sat at 12 seconds lands at about 14.1 seconds in the mix.",
-            "A 20-second track becomes about 23.5 seconds."
-          ]
+          "title": "Separate music from speech",
+          "body": "In your video editor, listen to the music track alone. If you can still hear the presenter, look for the original music file you have permission to edit. Slowing a recording with speech already mixed in will stretch every spoken word too."
         },
         {
-          "title": "Keep the chosen drum hit on the cut point",
-          "body": "Pick the drum hit you want on the cut, note its time in the original, divide it by 0.85, and trim or slide the slowed mix in your editor so the hit sits on that cut frame.",
-          "points": [
-            "If the hit has to land on an exact frame, trim the slowed mix so it starts just before the hit rather than slowing the whole track from zero.",
-            "Starting the slowdown close to the beat keeps the offset small and easy to nudge."
-          ]
+          "title": "Keep the lead-in",
+          "body": "Mark where the music clip starts, even if it begins with silence. Export just the music from that point. If you use a separate song file instead, check whether your edit starts partway through the song. Note the first word or drum hit you actually used."
         },
         {
-          "title": "One aligned beat is a placement, not a sync",
-          "body": "Aligning only one beat does not sync the whole clip.",
-          "points": [
-            "Every moment before the hit shifted by its own 1 ÷ 0.85, and everything after it keeps drifting further from the picture as the mix plays on.",
-            "Check later beats against the picture the same way before you commit."
-          ]
+          "title": "Choose a pace",
+          "body": "Try the [slow and reverb generator](/slow-and-reverb-generator/) with the scene in mind. Watch a rehearsal of the movement while listening. Pick the pace that fits the action before you spend time moving individual cuts. Write down the speed you used for the download."
         }
       ]
     },
     {
-      "id": "export-and-open",
-      "headingId": "four-steps",
-      "title": "Export the audio and open the maker",
-      "body": "The soundtrack you slow is the one your editing software already holds: export or extract it as a WAV or MP3, then hand that file to the maker on the homepage. The whole edit happens on one page in your browser, and nothing uploads: the file stays on your device from start to finish.",
-      "items": [
+      "id": "sync",
+      "title": "Match two beats",
+      "body": "A dancer lands on the first beat and turns on a later one. Use those two moments to tell whether the whole soundtrack starts late or the picture gradually falls behind.",
+      "steps": [
         {
-          "title": "Export the soundtrack as a file",
-          "body": "Export or extract the audio from your clip the way your editor does it, or pick the audio file directly if you already have one.",
-          "points": [
-            "The maker works on a local file, so the clip's sound needs to exist as a file on your device before it can be slowed."
-          ]
+          "title": "Measure from the landing",
+          "body": "Find the frame where the dancer’s foot first touches the ground. Mark the matching drum hit in the old soundtrack. Now find the hit that cues the turn. Measure the time between the two sounds, leaving out any introduction before the landing."
         },
         {
-          "title": "Load the slowed-and-reverb preset",
-          "body": "Add the file in the maker and load the Slowed + Reverb preset.",
-          "points": [
-            "0.85× speed with the reverb around 55% is a working starting point, not a recipe.",
-            "Would rather pick a style first? The [slow and reverb generator](/slow-and-reverb-generator/) is the preset-first version of the same tool."
-          ]
+          "title": "Calculate the new gap",
+          "body": "Suppose the original hits are 8.5 seconds apart. At 0.85× speed, divide 8.5 by 0.85 to get 10 seconds. If the landing stays at 00:04 on the timeline, aim for the turn at 00:14. Only the gap stretches. The four seconds before the landing stay put in this edit."
         },
         {
-          "title": "Set the reverb amount",
-          "body": "Raise the reverb until the mix sits in the space you want.",
-          "points": [
-            "Slowed audio carries reverb more gracefully than the original.",
-            "The amount that sounds right is often a little higher than you would have set at full speed."
-          ]
+          "title": "Place the replacement",
+          "body": "Mute the old music and bring the new mix onto a separate track. Zoom in on the first sharp rise of the landing beat. Slide that point under the marked frame. Don’t line up the tallest part of the sound by eye alone. Play through the landing from a few steps back."
         },
         {
-          "title": "Compare against the original, then export the WAV",
-          "body": "Choose whether Pitch follows speed is on, switch between the original and the mix to hear the change before committing, then export a WAV.",
-          "points": [
-            "On gives you the familiar deeper vocal as the track slows.",
-            "Off keeps the original pitch under the slower tempo.",
-            "The maker is setting the same switch the Web Audio platform documents as [preservesPitch](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/preservesPitch), so the two modes behave exactly as described there."
-          ]
+          "title": "Check the turn",
+          "body": "If both sounds arrive early by the same amount, move the music later as one piece. If the landing matches but the dancer turns too soon, extend a cutaway between the moves or slow the intervening footage. For a continuous shot originally in sync, try matching the picture speed to the music speed."
+        },
+        {
+          "title": "Check the middle",
+          "body": "Watch a gesture halfway between your marks. If only that gesture misses its beat, look for a trimmed shot or a change of speed inside the scene before disturbing either end."
         }
       ]
     },
     {
-      "id": "keep-in-sync",
-      "title": "Keep the cut fixed or slow the picture too",
-      "body": "Slowed audio runs longer than the original, and that extra length has to go somewhere. At 0.85×, a 20-second stretch of audio becomes about 23.5 seconds, so the mix drifts roughly three and a half seconds past where the picture expects the sound to end. Before you commit, work out where that drift matters for your edit.",
+      "id": "ending",
+      "title": "Finish the last shot",
+      "body": "The mix includes the full reverb tail. Decide what viewers should see while the last note dies away.",
       "items": [
         {
-          "title": "Mark where the slowdown starts",
-          "body": "Sync problems begin at the moment the slowed audio replaces the original — that moment is the one to control.",
-          "points": [
-            "Slow the whole track from the first frame and the drift grows across the whole video.",
-            "Slow only a section and the drift stays contained to that section."
-          ]
+          "title": "Flexible ending",
+          "body": "Hold a still frame or extend the closing title. Move the end of the video export range past the last audible sound, then check for an unintended black frame."
         },
         {
-          "title": "Compare against the original sound",
-          "body": "Judge the mix against the picture itself, moment by moment.",
-          "points": [
-            "Play the original and the mix back to back against the same picture and watch for the moment lips, cuts or hits stop matching.",
-            "The maker's original-versus-mix switch makes this an A/B check rather than a memory test."
-          ]
-        },
-        {
-          "title": "Decide whether the picture slows too",
-          "body": "Both fixes work — the mistake is doing neither and letting the drift decide for you.",
-          "points": [
-            "Slow the picture to match the audio: the classic slowed-and-reverb edit, where everything drifts together.",
-            "Keep the picture at full speed and treat the slowed mix as a layer that starts where you put it."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "check-beats-and-tail",
-      "title": "Check the first beat, the last beat and the reverb tail",
-      "image": {
-        "src": "/images/cut.png",
-        "alt": "A desk with a video-editing timeline open on the screen",
-        "caption": "The slowed WAV goes back onto this timeline — keep room after the last beat for the tail."
-      },
-      "body": "Before the WAV goes back into the edit, three listening checks decide whether it survives there: where the first beat lands, where the last note ends, and how much room the reverb tail needs after it.",
-      "items": [
-        {
-          "title": "First beat: 0:00 never moves, the beats after it do",
-          "body": "The mix starts at the same instant as the original, so the first beat stays on the first frame. Every beat after it lands at its original time ÷ 0.85, so trim or slide the slowed mix in your editor until the drum hit you chose sits on its cut frame — and then check the beats after that one too, because aligning only one beat does not sync the whole clip."
-        },
-        {
-          "id": "reverb-tail",
-          "title": "Last note and the reverb tail",
-          "body": "The reverb keeps ringing after the last note: that wash of late reflections is what audio engineers call the [reverb tail](https://www.soundonsound.com/techniques/using-reverb-delay), and how long it lasts is set by the reverb's decay, not by when the song stops. In the maker's preview, start playback near the end of the dry audio and listen through to where the reverb dies out completely, then give the clip in your editor enough room after the last note to hold that tail — stopping early in the maker trims nothing, but stopping early in your edit cuts the ending exactly where you happened to stop listening."
-        },
-        {
-          "id": "export-and-replace",
-          "title": "Export the WAV and drop it back on the video",
-          "body": "Export the WAV and bring it into your editor alongside the original clip: replace the original audio track with the slowed mix when the whole edit runs slowed, or mute the original and lay the slowed mix under the picture as a new layer when only part of the video is slowed or you want the original available for comparison. Then play the sequence end to end once before you publish — the same tail you checked in the maker now needs to survive inside your edit's clip length."
+          "title": "Fixed running time",
+          "body": "Choose an earlier musical ending. Try ending on the previous phrase and fading its sound under the final shot rather than cutting straight through a sustained word."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "Can the maker pull the audio out of a video I only have a link to?",
-      "answer": "No. The maker processes a local file in your browser and does not fetch audio from streaming platforms or video sites — save or export the clip's audio as a file on your device first, then pick it in the maker."
+      "question": "Should I move my captions?",
+      "answer": "Leave dialogue captions with the speaker. For lyrics, mark the first syllable of each line in the replacement recording and adjust the caption boundaries to match. Check short words that appear just before a cut."
+    },
+    {
+      "question": "Why does the music jump at a transition?",
+      "answer": "Listen to each side of the transition separately. Two overlapping clips may both contain music. Lower one copy during the overlap and listen again with the scene sounds restored."
+    },
+    {
+      "question": "How do I check a looping clip?",
+      "answer": "Put two copies of the finished clip back to back in a temporary timeline. Listen across the join without stopping. If the rhythm stumbles, try moving the cut to the start of the next musical phrase."
+    },
+    {
+      "question": "What should I check before sharing?",
+      "answer": "Play the exported movie outside the editor. Listen on a phone at normal volume for words buried under the music, especially when narration begins during a loud chorus."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Make Video Slowed and Reverb Edits",
+        "author": {
+          "@type": "Organization",
+          "name": "Slowed and Reverb Maker"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should I move my captions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Leave dialogue captions with the speaker. For lyrics, mark the first syllable of each line in the replacement recording and adjust the caption boundaries to match."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the music jump at a transition?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Two overlapping clips may both contain music. Lower one copy during the overlap and listen again with the scene sounds restored."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I check a looping clip?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Put two copies of the finished clip back to back in a temporary timeline. Listen across the join without stopping."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I check before sharing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Play the exported movie outside the editor. Listen on a phone at normal volume for words buried under the music, especially when narration begins during a loud chorus."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

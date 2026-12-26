@@ -1,0 +1,29 @@
+{
+  "title": "Slowed and Reverb Maker | Cookies",
+  "description": "Find cookies for this site in your browser and clear them without deleting your downloaded WAV files.",
+  "h1": "Cookies and site data",
+  "heroText": "Cookies are small records your browser stores for a website. They’re separate from the audio files you select for mixing and the WAV files you save to your device.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "inspect",
+      "title": "Check this site",
+      "body": "Open your browser’s privacy settings and find cookies or site data. Search for slowed-and-reverb-maker.com to see what this browser currently stores for the site."
+    },
+    {
+      "id": "clear",
+      "title": "Remove local records",
+      "body": "Save any unfinished mix before clearing data for this domain. Removing cookies can sign you out, and clearing one browser won’t clear another device."
+    },
+    {
+      "id": "questions",
+      "title": "Ask about a cookie",
+      "body": "For questions about a specific entry, [contact the owner](/contact/) with its name and your browser, never its value. See the [privacy policy](/privacy/) for personal data questions."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookies and site data"
+  }
+}

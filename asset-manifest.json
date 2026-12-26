@@ -5,7 +5,8 @@
     "/images/cut.png",
     "/images/listening.png",
     "/images/vision-manifest.json",
-    "/images/entities/payment-schedule.svg"
+    "/images/entities/payments.svg",
+    "/images/entities/total.svg"
   ],
   "missing": []
 }

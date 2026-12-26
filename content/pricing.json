@@ -1,132 +1,89 @@
 {
   "title": "Slowed and Reverb Maker Pricing",
-  "description": "Compare Slowed and Reverb Maker pricing for monthly and yearly Pro billing, with batch WAV exports and saved custom presets.",
+  "description": "Compare Slowed and Reverb Maker pricing for monthly and yearly Pro plans, saved presets and batch exports.",
   "h1": "Slowed and Reverb Maker Pricing",
-  "updated": "2026-12-11",
-  "heroText": "Choose Pro if you regularly apply the same effect to several tracks: subscribe below. For a single edit, [the free WAV export](/) is live today.",
+  "heroText": "Compare Slowed and Reverb Maker pricing if you reuse a favorite mix across several songs.",
   "ctas": [
     {
-      "label": "Monthly Pro",
-      "href": "/api/pay/checkout?plan=pro",
-      "primary": false,
-      "action": "checkout"
-    },
-    {
-      "label": "Yearly Pro",
-      "href": "/api/pay/checkout?plan=pro-year",
-      "primary": false,
-      "action": "checkout"
+      "label": "Make a free WAV",
+      "href": "/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "The maker runs free in your browser today: no account, no audio tag. Pro adds batch exports and saved presets; subscribe to monthly or yearly billing below.",
+      "title": "Monthly or yearly",
+      "body": "Try a mix before you subscribe.",
       "items": [
         {
           "title": "Free",
-          "body": "$0 today."
+          "body": "$0. Adjust speed and reverb, compare the original with your mix and download a WAV for each of up to 10 files per export."
         },
         {
-          "title": "Pro monthly",
-          "body": "$4.99 a month."
+          "title": "Pro",
+          "body": "$4.99 a month. Reuse your settings across songs. 10 files per export, 100 batch exports per month, 30 saved presets."
         },
         {
-          "title": "Pro yearly",
-          "body": "$4.16 a month, billed as $49.90 a year. Save 17%."
+          "title": "Pro (yearly)",
+          "body": "$4.16/month equivalent. Save 17%, billed $49.90 yearly. Reuse your settings across songs. 10 files per export, 100 batch exports per month, 30 saved presets."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "Free vs Pro at a glance",
-      "body": "",
+      "title": "Compare billing commitments",
+      "body": "Choose how far ahead to pay.",
       "table": {
+        "caption": "Pro payment schedule",
         "columns": [
-          "",
-          "Free",
-          "Pro"
+          "Commitment",
+          "Monthly",
+          "Yearly"
         ],
         "rows": [
           {
             "cells": [
-              "Price",
-              "$0",
-              "$4.99 a month or $49.90 a year"
+              "Payments over a full year",
+              "12",
+              "1"
             ],
-            "recordKey": "price"
+            "status": "unconfirmed",
+            "recordKey": "payments",
+            "observedAt": "2026-12-26"
           },
           {
             "cells": [
-              "Available today",
-              "Yes: in your browser",
-              "Yes: via checkout"
+              "Cost over a full year",
+              "$59.88",
+              "$49.90"
             ],
-            "recordKey": "available-today"
-          },
-          {
-            "cells": [
-              "Files per batch",
-              "1 file",
-              "10 files"
-            ],
-            "recordKey": "files-per-batch"
-          },
-          {
-            "cells": [
-              "Batch exports a month",
-              "Single exports only",
-              "100"
-            ],
-            "recordKey": "batch-exports"
-          },
-          {
-            "cells": [
-              "Saved custom presets",
-              "0",
-              "30"
-            ],
-            "recordKey": "saved-presets"
-          },
-          {
-            "cells": [
-              "Renews",
-              "Nothing to renew",
-              "Until you cancel"
-            ],
-            "recordKey": "renews"
+            "status": "unconfirmed",
+            "recordKey": "total",
+            "observedAt": "2026-12-26"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-26"
       }
     },
     {
       "id": "faq",
-      "title": "Billing questions",
-      "body": "Billing is live. Without a subscription, the whole maker is free."
-    },
-    {
-      "id": "trust",
-      "title": "Who runs the site",
-      "body": "Slowed and Reverb Maker is an independent site run by its owner.\n\nNot sure how to get the effect you want? [How to make a song slowed and reverb](/make-a-song-slowed-and-reverb/) walks the same four steps this maker runs: how much to slow down, how much reverb, where the tail goes, and what the free browser export gives you."
+      "title": "Billing and refunds",
+      "body": "Keep your receipt for billing questions."
     }
   ],
   "faq": [
     {
-      "question": "What can I use today?",
-      "answer": "The whole slowed + reverb maker: speed, reverb, presets and WAV export: runs free in your browser, with no sign-in. Pro billing is live."
+      "question": "Does annual billing pool my batch allowance?",
+      "answer": "No. The batch allowance applies each month, even when you pay up front."
     },
     {
-      "question": "When can I see the amount due?",
-      "answer": "Check the total at checkout before confirming your payment."
+      "question": "How do I stop renewal?",
+      "answer": "Cancel your subscription in your account before the next billing date. For help, use the [contact form](/contact/)."
     },
     {
-      "question": "How do I stop future charges?",
-      "answer": "See the [plan terms](#plan-terms) above for how to cancel. If you need more help, use the [billing contact form](/contact/)."
-    },
-    {
-      "question": "Can I request a refund?",
-      "answer": "Yes. The refund and cancellation terms are stated beside the plan buttons above; to request a refund, use the [billing contact form](/contact/), and the [Terms of Use](/terms/) cover the rest."
+      "question": "Does cancellation refund a payment?",
+      "answer": "Cancellation stops future charges. For a payment already made, check eligibility and request instructions in the [refund policy](/refund/)."
     }
   ],
   "schema": {
@@ -135,23 +92,36 @@
       {
         "@type": "SoftwareApplication",
         "name": "Slowed and Reverb Maker",
-        "url": "https://site.example/",
-        "dateModified": "2026-12-11"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
+        "offers": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Slowed and Reverb Maker",
-            "item": "https://site.example/"
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Pricing",
-            "item": "https://site.example/pricing/"
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "4.99",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "billingDuration": "P1M",
+              "price": "4.99",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro (yearly)",
+            "price": "49.90",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "billingDuration": "P1Y",
+              "price": "49.90",
+              "priceCurrency": "USD"
+            }
           }
         ]
       },
@@ -160,35 +130,44 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What can I use today?",
+            "name": "Does annual billing pool my batch allowance?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The whole slowed + reverb maker: speed, reverb, presets and WAV export: runs free in your browser, with no sign-in. Pro billing is live."
+              "text": "No. The batch allowance applies each month, even when you pay up front."
             }
           },
           {
             "@type": "Question",
-            "name": "When can I see the amount due?",
+            "name": "How do I stop renewal?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Check the total at checkout before confirming your payment."
+              "text": "Cancel your subscription in your account before the next billing date. For help, use the contact form."
             }
           },
           {
             "@type": "Question",
-            "name": "How do I stop future charges?",
+            "name": "Does cancellation refund a payment?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "See the plan terms above for how to cancel. If you need more help, use the billing contact form."
+              "text": "Cancellation stops future charges. For a payment already made, check eligibility and request instructions in the refund policy."
             }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Slowed and Reverb Maker",
+            "item": "https://slowed-and-reverb-maker.com/"
           },
           {
-            "@type": "Question",
-            "name": "Can I request a refund?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The refund and cancellation terms are stated beside the plan buttons above; to request a refund, use the billing contact form, and the Terms of Use cover the rest."
-            }
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://slowed-and-reverb-maker.com/pricing/"
           }
         ]
       }

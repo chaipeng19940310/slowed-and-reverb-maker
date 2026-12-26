@@ -1,43 +1,43 @@
 {
   "title": "Slowed and Reverb Maker | Contact",
-  "description": "Send a message about an audio result, a feature, a charge, or a privacy request through the Slowed and Reverb Maker contact form.",
+  "description": "Contact the site owner about a mix, request a feature, ask about a charge or request deletion of personal data.",
   "h1": "Contact",
-  "heroText": "Use the form to write to Slowed and Reverb Maker, an independent site run by its owner.",
+  "heroText": "Use this form to write to the owner of Slowed and Reverb Maker. Include a reply address. There’s no fixed response time.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-to-include",
-      "title": "What to include",
-      "body": "Describe what you expected and what happened instead. Leave out passwords and full card numbers.",
+      "id": "sound",
+      "title": "Report a sound problem",
+      "body": "Give the input format, speed, reverb amount and timestamp. Describe what you expected and what you heard instead, including whether the problem occurs in the dry mix (0% added reverb), the preview or the downloaded WAV."
+    },
+    {
+      "id": "requests",
+      "title": "Other requests",
+      "body": "Choose the subject that fits your message. Leave out passwords and card details.",
       "items": [
         {
-          "title": "Audio result",
-          "body": "Include your browser, file size, playback speed, and roughly where the problem starts in the waveform. If rendering stopped, include any device memory warning you saw."
-        },
-        {
-          "title": "Feature request",
-          "body": "Describe the edit you were trying to make and what you had to do outside the tool."
+          "title": "Feature suggestion",
+          "body": "Describe the edit you couldn’t finish and the result you wanted."
         },
         {
           "title": "Billing",
-          "body": "Include the charge date and any receipt reference. For plan details, see [Pro pricing](/pricing/)."
+          "body": "Include your plan, charge date and receipt reference. For a disputed payment, see [refund requests](/refund/)."
         },
         {
           "title": "Privacy or deletion",
-          "body": "Say what information your request concerns. For details on how it is handled, read the [privacy policy](/privacy/)."
+          "body": "Identify the record, such as a previous message, and say what you want reviewed or deleted."
         }
       ]
     },
     {
-      "id": "outside-scope",
-      "title": "Copyright permissions",
-      "body": "The site cannot grant permission to edit or publish someone else's recording. Ask the rights holder directly."
+      "id": "licenses",
+      "title": "Music permissions",
+      "body": "The site owner can’t grant rights to someone else’s music. Ask the rights holder about your intended use."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    "name": "Contact",
-    "url": "https://site.example/contact/"
+    "name": "Contact"
   }
 }

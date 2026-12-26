@@ -1,0 +1,29 @@
+{
+  "title": "Slowed and Reverb Maker | Refund Policy",
+  "description": "See what happens if a paid feature can’t be delivered, how to request a refund and how cancellation differs from a refund.",
+  "h1": "Refund policy and cancellation",
+  "heroText": "If you paid for a feature and Slowed and Reverb Maker can’t deliver it, you’ll receive a refund for that purchase.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "renewal",
+      "title": "Stopping future charges",
+      "body": "Cancellation stops future renewals. It doesn’t automatically reverse a payment already made, so say if you want both cancellation and a refund."
+    },
+    {
+      "id": "request",
+      "title": "Request a refund",
+      "body": "Use the [contact form](/contact/) to identify the charge and explain what went wrong. If a batch export failed, say how many files you selected and which downloads were missing."
+    },
+    {
+      "id": "duplicate",
+      "title": "Possible duplicate charges",
+      "body": "Compare the billing period on each receipt with the [plan details](/pricing/). If two payments cover the same period, include both receipt references for review."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund policy and cancellation"
+  }
+}

@@ -1,65 +1,138 @@
 {
-  "title": "Slow and Reverb Generator – Preview Speed & Pitch",
-  "description": "How long will your song be at 0.85×? See a 3-minute example, choose whether pitch drops, then preview your MP3 or WAV in the browser.",
+  "title": "Slow and Reverb Generator | Slowed and Reverb Maker",
+  "description": "Use the slow and reverb generator to compare three mixes at 0.85×. Listen for the second kick on a bass-boosted track and save your choice as a WAV.",
   "h1": "Slow and Reverb Generator",
-  "updated": "2026-12-12",
-  "heroText": "At 0.85×, a 3-minute song lasts about 3:32 before the reverb tail. To estimate yours, divide the original length in seconds by the speed multiplier. Start with 55% reverb and listen to the chorus. If words blur together, lower the reverb without changing the speed.",
+  "heroText": "Load a bass-boosted track you have permission to edit. Use the free slow and reverb generator to find how much room you can hear around the first drum hit without losing the second kick. The bass boost comes from your file.",
   "ctas": [
     {
-      "label": "Open the mixer",
-      "href": "/",
+      "label": "Compare my mix",
+      "href": "#tool",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "What a slow and reverb generator does",
-      "body": "It does two things to one file. It slows the playback speed down to somewhere between 0.5× and 1×, and it adds a reverb — the sense of the song playing in a larger space. The reverb tail keeps ringing after the last note, and the generator renders that tail into the file in full rather than cutting the export off at the final note, so the ending you preview is the ending you take away."
-    },
-    {
-      "id": "presets",
-      "title": "Four presets, one starting point each",
-      "body": "The generator ships with a preset for each common style. Every one is adjustable after you pick it — treat the values as a first guess, then listen.",
-      "items": [
+      "id": "duration",
+      "title": "Find the same hits",
+      "body": "Pick two neighboring kicks where the bass note keeps ringing between them. A pair near a recognizable word is easier to find again than two beats in a long instrumental passage.",
+      "steps": [
         {
-          "title": "Slowed + Reverb",
-          "body": "The classic: slower playback with a reverb tail behind it. 0.85× at 55% reverb is the starting point, with the pitch dropping along with the speed."
+          "title": "Mark both starts",
+          "body": "Play the original audio. In an audio editor with a time display, note the start of each thump in seconds from the beginning of the file. Listen just before each mark to make sure you caught the drum rather than a bass note changing pitch."
         },
         {
-          "title": "Nightcore",
-          "body": "The opposite direction — the track plays faster and brighter, with the pitch rising as the speed climbs."
+          "title": "Estimate the new positions",
+          "body": "Keep the speed at 0.85× for all three mixes and make sure pitch follows speed. Divide each original time by 0.85. For example, a sound at 17 seconds would move to about 20 seconds. Use your own measurements for the pair and check both positions by ear."
         },
         {
-          "title": "Sped Up",
-          "body": "Faster playback without the pitch jump: the same speed push, but the vocal stays where it was."
-        },
-        {
-          "title": "Slowed only",
-          "body": "Just the speed, no reverb. Useful when you want to judge the slowdown on its own before committing to a space."
+          "title": "Allow for lower notes",
+          "body": "A held vocal should sound lower as well as longer. If the familiar word sounds different, count the beats leading into it. Use that count to follow the same phrase even when the lower voice blends into the bass."
         }
       ]
     },
     {
-      "id": "pitch-follow",
-      "title": "Pitch follows speed: on or off",
-      "body": "The pitch-follow toggle decides what slowing down does to the vocal. With it on, the generator behaves like a turntable: slow the track and the pitch drops with it, which is the sound the slowed and reverb style is known for. With it off, the track slows while the pitch stays at its original level — the vocal keeps its key and only the timing changes. Both versions come from the same file, so try the toggle both ways on one verse before you settle."
-    },
-    {
-      "id": "in-your-browser",
-      "title": "Processed where the file already is",
-      "body": "All of this happens on your device: the generator reads your file, applies the speed and reverb, and encodes the result locally. It runs the same way on a phone browser as on a desktop one, and the export is a free WAV download — no sign-in between you and the file."
-    },
-    {
-      "id": "next-steps",
-      "title": "Generate your first mix",
-      "body": "Scroll back to the generator, add a file, and let a preset get you most of the way — then adjust by ear and play past the last note before exporting. If this is a full song and you want the slower, step-by-step route through it, the [song walkthrough](/make-a-song-slowed-and-reverb/) covers choosing speed and reverb amounts in more detail; if your audio lives inside a video, the [video-audio guide](/make-video-slowed-and-reverb/) starts from the clip instead.",
-      "items": [
+      "id": "compare",
+      "title": "Compare three renders",
+      "body": "Render each version separately from the same source. Keep your listening volume steady and start the phrase a beat early so you hear what leads into the pair.",
+      "steps": [
         {
-          "title": "Generate, listen, export",
-          "body": "One file, one pass: pick the audio, choose a preset, fine-tune the speed and reverb by ear, then generate the WAV and keep it."
+          "title": "0%: establish the beat",
+          "body": "Play the dry mix. Tap along without looking at the time display. Can you hear a fresh strike under your second tap? If it already sounds like one continuous rumble, the added reverb isn’t what buried that hit. Check the source before continuing."
+        },
+        {
+          "title": "15%: listen between hits",
+          "body": "Notice how the sound fades after the first strike. Write down what you hear just before the next one. A little sound can linger in the gap and still leave a distinct edge to the following beat."
+        },
+        {
+          "title": "55%: test the contrast",
+          "body": "Listen once with your eyes closed. Can you count both hits without tapping along? Listen again for the difference between hearing a new drum strike and hearing the existing low sound swell. Mark this version unclear if you have to guess."
         }
       ]
+    },
+    {
+      "id": "choose",
+      "title": "Keep the clearer take",
+      "body": "If the strongest mix blurs the pair, return to the lighter one. If that still hides the beat, reduce the reverb amount toward dry until you can follow the rhythm again.",
+      "steps": [
+        {
+          "title": "Break a tie",
+          "body": "When both versions pass, play the quiet space after a vocal line. Choose the one whose echo fades where you want the singer to take a breath. For a longer arrangement, see [how to make slowed and reverb songs](/make-a-song-slowed-and-reverb/)."
+        },
+        {
+          "title": "Check the saved copy",
+          "body": "Download the chosen WAV and reopen it in a separate player at normal speed. Compare the marked passage with the rendered preview, then listen through the last reverb tail. If they differ, check the filename and turn off any playback effects before repeating the comparison."
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "title": "Try your own pair",
+      "body": "[Compare my mix](#tool)"
     }
-  ]
+  ],
+  "faq": [
+    {
+      "question": "Why does the kick seem clearer on headphones?",
+      "answer": "Small speakers can leave out much of the low thump. On a phone, listen for the short click at the front of the drum instead of turning up the volume to chase the bass."
+    },
+    {
+      "question": "What if the verse works but the chorus sounds crowded?",
+      "answer": "Let the busiest chorus set the limit for a single mix. Check a section where the drums, voice and bass all play together rather than judging the arrangement from a sparse intro."
+    },
+    {
+      "question": "How should I name my test files?",
+      "answer": "Include the source name, speed and reverb percentage in that order. Add a short note like ‘clear chorus’ to the keeper so you can recognize it without opening every take."
+    },
+    {
+      "question": "Where can I apply one setting to several tracks?",
+      "answer": "Use [Slowed and Reverb Maker for WAV export](/) with up to ten local audio files. Pick similar recordings for a batch so a setting chosen for a sparse beat doesn’t overwhelm a denser track."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Slowed and Reverb Maker",
+        "applicationCategory": "MultimediaApplication"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does the kick seem clearer on headphones?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Small speakers can leave out much of the low thump. On a phone, listen for the short click at the front of the drum instead of turning up the volume to chase the bass."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the verse works but the chorus sounds crowded?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Let the busiest chorus set the limit for a single mix."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should I name my test files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Include the source name, speed and reverb percentage in that order."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I apply one setting to several tracks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use Slowed and Reverb Maker for WAV export with up to ten local audio files."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

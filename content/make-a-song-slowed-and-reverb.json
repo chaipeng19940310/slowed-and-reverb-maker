@@ -1,206 +1,168 @@
 {
-  "title": "How to Make Slowed and Reverb Songs (Free Maker)",
-  "description": "Step-by-step on iPhone, Audacity, FL Studio and CapCut, then make your own slowed and reverb song in the browser and export a WAV — free for single files.",
-  "h1": "How to Make Slowed and Reverb Songs",
-  "heroText": "To slow and reverb a song, start with a 17-second local recording and try the Slowed + Reverb preset (0.85×) as a starting point, not a fixed recipe. Since 17 ÷ 0.85 = 20, the dry recording ends at about 20 seconds; the reverb may still be audible after that, so listen past the dry ending rather than treating 20 seconds as the total export length. To make a song slow and reverb with your own audio, open the [Slowed And Reverb Maker](/), try the same starting settings, and compare the original with the mix.",
+  "title": "How to Make a Song Slowed and Reverb | Slowed and Reverb Maker",
+  "description": "Learn how to make a song slowed and reverb with a dry reference, a vocal clarity test and a timing calculation for your finished WAV.",
+  "h1": "How to Make a Song Slowed and Reverb",
+  "heroText": "To make a song slowed and reverb, slow the recording first, then add space until you like the pause between lines. Keep the version where you can still hear the first word of the next line.",
   "ctas": [
     {
-      "label": "Open the maker",
+      "label": "Make my free WAV",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "Preview speed and pitch",
+      "href": "/slow-and-reverb-generator/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "four-steps",
-      "title": "In the browser: the four steps",
-      "body": "Learning how to make songs slowed and reverb comes down to these four moves, and the whole edit happens on one page — nothing uploads: the file stays on your device from start to finish.",
+      "id": "song",
+      "title": "Mix one verse first",
+      "body": "A quiet verse can make a big echo sound just right. Test the move into the chorus before you settle on that sound for the whole song.",
+      "steps": [
+        {
+          "title": "Choose your source",
+          "body": "Open [Slowed and Reverb Maker](/) and choose a local recording you have permission to edit. Start from the cleanest copy you have. If you have both a rehearsal recorded across the room and a direct recording of the same performance, try the direct one first. The sound of the rehearsal room is already part of the other file."
+        },
+        {
+          "title": "Mark a musical landmark",
+          "body": "Play the original audio and pick the last line before the chorus. Write down the word the singer holds, the breath after it and the sound that brings in the chorus. These cues will still make sense when the clock times change. Listen for any backing voice that starts before the lead finishes."
+        },
+        {
+          "title": "Make a dry mix",
+          "body": "Try 0.85× playback speed with the reverb amount at 0%. Render and listen from a few words before your landmark. Dry means you have added no new room sound. Listen to how the singer moves through a quick phrase. If the syllables feel too far apart, try a speed closer to the original before going further."
+        },
+        {
+          "title": "Check the vocal register",
+          "body": "When pitch follows speed, slowing the song also lowers the notes. Hum the first sustained vowel along with the recording, then try the new version. Does the voice still sit comfortably above the instruments? Use the [speed and pitch preview guide](/slow-and-reverb-generator/) if you want to compare that change on its own."
+        },
+        {
+          "title": "Add a little room",
+          "body": "Keep your chosen speed and render again with 15% reverb. Listen for a faint continuation of the held word during the breath. If you can hear one, decide whether it makes the two lines feel connected or makes the chorus sound like it starts late. Judge the rhythm by tapping along rather than watching the time."
+        },
+        {
+          "title": "Compare in reverse order",
+          "body": "Play the wetter version first this time. Match the apparent volume of the lead voice using your listening device so a louder take has less of an advantage. Write one short observation for each pass, such as ‘breath disappears’ or ‘backing voice easy to follow.’ Use your own notes rather than a percentage as the tie breaker."
+        }
+      ]
+    },
+    {
+      "id": "timing",
+      "title": "Find the same passage",
+      "body": "Divide an original timestamp in seconds by the speed multiplier to estimate where a sound will land. Here is a worked example for a hypothetical recording with no change to its starting point.",
+      "steps": [
+        {
+          "title": "Convert minutes to seconds",
+          "body": "Suppose the verse ends at 1:42. One minute contributes 60 seconds, so the cue is 102 seconds from the start. Count any silence at the beginning of the file too. Starting your count at the first instrument instead will shift every estimate by that opening gap."
+        },
+        {
+          "title": "Locate the new cue",
+          "body": "At 0.85×, divide 102 by 0.85 to get 120 seconds. Listen near 2:00 for the end of the verse. If the player rounds its time display, start just before that mark so you hear the approach instead of dropping into the middle of a word."
+        },
+        {
+          "title": "Estimate song length",
+          "body": "For a 3:24 source, the same calculation gives 204 divided by 0.85, or 240 seconds. That puts the end of the slowed source at 4:00. The reverb tail is the fading sound that can continue beyond the last note, so the completed file may run longer than that estimate."
+        }
+      ]
+    },
+    {
+      "id": "problems",
+      "title": "When the mix blurs",
+      "body": "Identify what disappeared before changing the whole mix. A missing beat, a fuzzy word and a harsh peak call for different checks.",
       "items": [
         {
-          "title": "1. Pick the file",
-          "body": "Choose the song or clip from your device. Nothing is sent to a server, so there is no account and no upload wait.\n\nCan I paste a YouTube link or select a video instead? No. The maker opens a file you pick from your device — an audio file, not a URL and not a video clip. A youtube slowed and reverb generator that accepted a pasted link would first have to download the video's audio off the platform, and this tool does not do that. If you have the original audio — the song as a file, or a stem from your own editing project — just use it; that file is all the maker needs.\n\nWorked example: your editing project holds a music stem you are free to reuse. Export the stem from that project as WAV or MP3, then pick that file in the [Slowed And Reverb Maker](/) and follow the existing [0.85× preset steps](#reverb-listening-check): keep the speed at 0.85× and judge the reverb amount by ear. A search for a slowed and reverb generator youtube importer leads to tools that pull audio off videos; the same four steps on this page do the whole job on a file, with nothing uploaded.\n\nIf you only have a link and no usable audio track of your own, you cannot continue — there is no file for the maker to open. And if the finished WAV has to sit back on picture in sync, the [make a video slowed and reverb](/make-video-slowed-and-reverb/) walkthrough covers re-syncing the export to the clip."
+          "title": "Two kicks merge",
+          "body": "On a bass-boosted track, listen for the sharp start of the second kick. If it vanishes only after adding room sound, reduce the effect until you can tap both hits separately."
         },
         {
-          "title": "2. Set the speed",
-          "body": "Adjust Speed, then choose whether to turn on Pitch follows speed. On gives you a lower vocal as you slow down; off keeps the original pitch."
+          "title": "A word sounds doubled",
+          "body": "Listen to the same line in the source with headphones. Two singers ending a word at different times can sound like an echo even before you edit anything."
         },
         {
-          "title": "3. Add the reverb",
-          "body": "Raise the reverb amount until the song sits in the space you want. Slowed tracks carry more reverb gracefully than the original, but the vocal still has to stay readable."
-        },
-        {
-          "id": "reverb-tail",
-          "title": "4. Check the reverb tail on the waveform, then export",
-          "body": "In the maker, switch between the original and the mix to compare their endings. In the mix, start playback near the dry audio end marker and listen through to the reverb end marker. This is a listening check: stopping early does not trim the tail or change what the maker exports. Then export a WAV."
+          "title": "A loud note crackles",
+          "body": "Lower the playback volume and try another pair of speakers. If the same rough edge is present in the recording itself, look for a cleaner take before mixing."
         }
       ]
     },
     {
-      "id": "free-generator",
-      "title": "Make slowed and reverb free, right in your browser",
-      "body": "To make slowed and reverb free, use the [Slowed And Reverb Maker](/): it is a free slowed and reverb generator that works online, with nothing to install and no account for a single file.\n\nYou pick a song from your device — long enough for a full song — load the 0.85× Slowed + Reverb preset as the starting point, compare the mix against the original, and export a WAV. The file stays on your device the whole time, because the speed change and the reverb both run in the browser. One file is free; batch exports and saved presets are Pro, and the [pricing page](/pricing/) has the numbers.\n\nThe same maker covers the neighbouring jobs too: [make a video slowed and reverb](/make-video-slowed-and-reverb/) keeps the export in sync with picture, and the [slow and reverb generator](/slow-and-reverb-generator/) lists every preset with its starting values."
-    },
-    {
-      "id": "speed-and-pitch",
-      "title": "When slowing down also lowers pitch",
-      "body": "The maker links speed and pitch by default: at 0.85× speed, the pitch drops by about 2.8 semitones. Turn off the link to keep the original pitch while slowing the track down.\n\nUse the maker above to open a local recording and play the same vocal line twice at 0.85× with the same reverb amount: once with speed and pitch linked, then once with the link off. Listen for the deeper vocal in the first pass and the original pitch in the second. Once you prefer one version, play past the last note to hear the reverb tail, then export a WAV."
-    },
-    {
-      "id": "reverb-listening-check",
-      "title": "A listening check instead of a reverb rule",
-      "body": "Swap the general reverb advice for one judgment: if the tail of the previous line covers the start of the next one, lower the reverb first — do not touch the speed.",
-      "items": [
-        {
-          "title": "Load Come Up For Air and pick two adjacent lines",
-          "body": "Use the homepage entry link above to open the maker and load the example track, “Come Up For Air”. Choose two neighbouring lines of the vocal, and keep the speed at 0.85× and the Pitch follows speed switch exactly as they are."
-        },
-        {
-          "title": "Play the same spot twice: 0%, then the preset amount",
-          "body": "In the same place in the mix, set the reverb to 0% and play the two lines, then set it to the preset's 55% and play the same spot again. Each time, listen to the first syllable of the next line."
-        },
-        {
-          "title": "If the first syllable blurs, step the amount back down",
-          "body": "When the syllable turns muddy at the preset amount, walk the reverb down a step at a time — 45%, then 35% — until the start of the line reads clearly. Only the reverb moves; the speed stays where you set it."
-        },
-        {
-          "title": "If both passes are unclear, go back to the original recording",
-          "body": "If the first syllable is unclear at 0% and at the preset amount alike, the problem is not the reverb amount: listen to the same two lines in the original recording first, and sort out the vocal reading there before adjusting the mix again."
-        }
-      ]
-    },
-    {
-      "id": "iphone",
-      "title": "On an iPhone: the maker in Safari, the WAV into Files",
-      "body": "iOS has no built-in speed control for a song — the Music app plays at normal speed and offers no slow-down or reverb setting — so the phone route is the browser tool, running the same four steps on Safari as on a desktop.",
+      "id": "verify",
+      "title": "Check the downloaded WAV",
+      "body": "Give the saved file a separate listen in your usual music player. That way you check the copy you will actually use.",
       "steps": [
         {
-          "title": "1. Open the maker in Safari",
-          "body": "The edit runs on the phone itself. There is nothing to install and no account to sign in to."
+          "title": "Keep versions distinct",
+          "body": "Download your chosen render and give it a name that includes the song, speed and effect amount. For example, rehearsal-085-r15.wav distinguishes that take from a second attempt with a different room sound. Keep the untouched recording in a separate folder so you can return to it for another edit."
         },
         {
-          "title": "2. Pick the file from Files or iCloud Drive",
-          "body": "Tap Add an audio file and choose the track you have saved to the device. A song you only stream is not a file you can add — save it to Files first."
-        },
-        {
-          "title": "3. Set the speed, then the reverb",
-          "body": "Set the speed, then the reverb amount. Turn on Pitch follows speed if you want a lower vocal, or leave it off to keep the original pitch. Listen with headphones past the last note before you decide."
-        },
-        {
-          "title": "4. Export and find it in Files",
-          "body": "The WAV lands in the Downloads folder in the Files app, ready to share or to drop into CapCut on the same phone."
+          "title": "Play through the ending",
+          "body": "Open the download with repeat and crossfade off. Let the last chord fade all the way out. If it stops abruptly, compare the ending with the rendered playback before trying a fresh download. A player that moves early to the next track can hide a perfectly good ending."
         }
       ]
-    },
-    {
-      "id": "audacity",
-      "title": "In Audacity: change speed and pitch, then add reverb",
-      "body": "Audacity is free and gives you every parameter at once, which makes it the most controllable of the desktop routes and the slowest to set up. Two effects do the work, in this order.",
-      "steps": [
-        {
-          "title": "1. Import the song",
-          "body": "File › Import › Audio, or drag the file into the window. Work on a copy: the effect is applied to the track in the project, not to the file on disk."
-        },
-        {
-          "title": "2. Slow it with Change Speed and Pitch",
-          "body": "Effect › Pitch and Tempo › Change Speed and Pitch. Choose this for a vocal that drops with the speed, or choose Change Tempo to slow the track while keeping the original pitch. The [Change Speed and Pitch page](https://manual.audacityteam.org/man/change_speed.html) in the manual sets the multiplier against the percent change."
-        },
-        {
-          "title": "3. Add the reverb",
-          "body": "Effect › Delay and Reverb › Reverb. It is one effect with room-size and wet-level controls, so audition a verse before committing: the [Reverb page](https://manual.audacityteam.org/man/reverb.html) explains which control does what."
-        },
-        {
-          "title": "4. Export a WAV",
-          "body": "File › Export Audio, format WAV. Select the whole track first so the tail is inside the selection — a selection that ends on the final note exports the ending clipped."
-        }
-      ]
-    },
-    {
-      "id": "fl-studio",
-      "title": "In FL Studio: Resample the clip, then a reverb send",
-      "body": "FL Studio is the route for someone already working in a DAW: the clip goes onto the Playlist, the stretch mode decides whether the pitch follows the speed, and the reverb is a mixer effect rather than a channel setting.",
-      "steps": [
-        {
-          "title": "1. Drop the clip on the Playlist",
-          "body": "Drag the song into the Playlist window. It lands as an audio clip in a channel you can open in the Channel Settings."
-        },
-        {
-          "title": "2. Set the stretch mode to Resample",
-          "body": "The Time stretching section of the audio clip's Channel Settings holds a mode list beside Time and Pitch knobs. Choose Resample for a vocal that drops with the speed, or use a pitch-preserving stretch mode to keep the original vocal pitch."
-        },
-        {
-          "title": "3. Send it to a reverb on the mixer",
-          "body": "Route the clip to a mixer insert and load Fruity Reeverb 2 there. Reverb on a send keeps the dry song intact while you dial the wet amount against it — the [Fruity Reeverb 2 page](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Reeverb%202.htm) covers size and decay."
-        },
-        {
-          "title": "4. Export the WAV",
-          "body": "File › Export › WAV. Play past the last note first: the export stops where the timeline stops, so the tail needs its room on the Playlist."
-        }
-      ]
-    },
-    {
-      "id": "capcut",
-      "title": "In CapCut: slow the picture, mix the audio first",
-      "body": "CapCut is a video editor, so it is the last step rather than the first: its Speed tool changes a clip's pace but gives you no reverb for audio, and anything added there is baked into a video export. If the job is slowing a video's own audio — keeping it in sync with the picture and putting the WAV back on the clip — the walkthrough at [make a video slowed and reverb](/make-video-slowed-and-reverb/) covers that side of it.",
-      "steps": [
-        {
-          "title": "1. Make the audio in the maker",
-          "body": "Export the slowed-and-reverb WAV before you open CapCut. Do the sound design where speed and reverb are separate controls, then bring the finished file in."
-        },
-        {
-          "title": "2. Drop the WAV on the timeline",
-          "body": "Import it as audio and place it under the footage. The mix is already done, so CapCut only has to place it."
-        },
-        {
-          "title": "3. Match the picture with Speed",
-          "body": "Select the video clip and open Speed to slow or ramp the footage to the new pace. Mute the video's own audio track and let the exported WAV carry the sound."
-        },
-        {
-          "title": "4. Export the video",
-          "body": "Export as MP4. Nothing about the mix changes in this step — the audio is already the slowed and reverb version."
-        }
-      ]
-    },
-    {
-      "id": "browser-processing",
-      "title": "Where your audio goes: nowhere",
-      "body": "Everything runs as browser processing on your own device. The file is never uploaded to a server, which is why there is no account and nothing to sign in to.\n\nThe result is a free single-file WAV download. If you find yourself making the same mix for many files a week, the [pricing page](/pricing/) covers Pro's batch exports and saved presets — but for one song, the free tool is the whole job."
-    },
-    {
-      "id": "presets",
-      "title": "Presets: a starting point, not a finish line",
-      "image": {
-        "src": "/images/beat.png",
-        "alt": "Drum beat spacing in a slowed mix, with room left for the reverb tail",
-        "caption": "Judge a preset by the space between beats, then nudge speed and reverb by ear."
-      },
-      "body": "A preset gets you close fast: it loads a speed and reverb amount that works for the classic slowed-and-reverb sound. Treat it as a first draft.\n\nSongs differ in tempo and vocal placement, so fine-tune the speed and reverb amount by ear from there — usually one small nudge in each direction is all a preset needs.\n\nIf you would rather start from a ready-made style — Nightcore or sped up alongside the classic — the [slow and reverb generator](/slow-and-reverb-generator/) lists each preset with its starting values."
     }
   ],
   "faq": [
     {
-      "question": "Does the maker upload my song?",
-      "answer": "No. The speed change and the reverb both run as browser processing on your own device, so the file never leaves the phone or computer you opened it on, and there is no account to create."
+      "question": "Can I use the same mix on several songs?",
+      "answer": "Yes. Select up to ten local audio files for a shared set of settings. Each gets its own WAV. Try the busiest arrangement first, then check the sparsest one for an effect that stands out too much."
     },
     {
-      "question": "What files can I add?",
-      "answer": "WAV or MP3 — long enough for a full song as well as a clip."
+      "question": "What if my song has no vocals?",
+      "answer": "Use a short melody with a rest. A plucked string followed by a sustained chord works well because you can hear where the first sound gives way to the second."
     },
     {
-      "question": "Can I slow a song on my iPhone without an app?",
-      "answer": "Yes. The maker runs in Safari and the exported WAV saves to the Downloads folder in the Files app. iOS itself has no speed control for songs in the Music app."
+      "question": "Why does my phone sound different from my headphones?",
+      "answer": "Small phone speakers can make low notes harder to hear. Check the rhythm against a higher sound like a handclap before deciding that a bass note is missing from the file."
     },
     {
-      "question": "Does it cost anything?",
-      "answer": "One file is free, with no sign-in. Batch exports and saved presets are part of Pro; the [pricing page](/pricing/) has the numbers."
-    },
-    {
-      "question": "Is there a free slowed and reverb generator?",
-      "answer": "Yes. The [Slowed And Reverb Maker](/) is a free slowed and reverb generator that works online in your browser, with no install: your file stays on your device, full songs are supported, the 0.85× preset is the starting point, and the export is a WAV. Its Original / Mix toggle plays your file and the slowed mix back to back, so you judge the effect by ear rather than trust the settings."
-    },
-    {
-      "question": "Can I drop the exported file straight into a video editor?",
-      "answer": "Yes. The WAV export is a standard audio file, so it imports into CapCut or any other video editor the same way as any other audio track on your device."
+      "question": "Can I post my edit publicly?",
+      "answer": "Check that your permission covers sharing the edited recording on the intended platform. Permission for private practice alone does not grant distribution rights."
     }
   ],
-  "updated": "2026-12-22"
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Make a Song Slowed and Reverb",
+    "author": {
+      "@type": "Organization",
+      "name": "Slowed and Reverb Maker"
+    },
+    "mainEntity": {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I use the same mix on several songs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Select up to ten local audio files for a shared set of settings. Each gets its own WAV. Try the busiest arrangement first, then check the sparsest one for an effect that stands out too much."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my song has no vocals?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a short melody with a rest. A plucked string followed by a sustained chord works well because you can hear where the first sound gives way to the second."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my phone sound different from my headphones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Small phone speakers can make low notes harder to hear. Check the rhythm against a higher sound like a handclap before deciding that a bass note is missing from the file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I post my edit publicly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check that your permission covers sharing the edited recording on the intended platform. Permission for private practice alone does not grant distribution rights."
+          }
+        }
+      ]
+    }
+  }
 }
