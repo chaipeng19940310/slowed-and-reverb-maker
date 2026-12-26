@@ -59,6 +59,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
 export function SiteFooter({ config }: { config: SiteConfig }) {
   return (
     <footer className="shell-footer">
+      <SiteEvents />
       <div className="shell-footer-inner">
         <div className="footer-groups">
           {(config.footerGroups ?? []).map((group) => (
@@ -87,3 +88,4 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
     </footer>
   );
 }
+import { SiteEvents } from "@/components/SiteEvents";

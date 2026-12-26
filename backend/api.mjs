@@ -54,8 +54,16 @@ async function standardAccountGrant(env, userSub, userEmail) {
 }
 async function rateLimit(env, request, bucket, limit, seconds) { try { const ip = request.headers.get("CF-Connecting-IP") || "unknown"; const key = await hash(`${bucket}:${ip}`); const window = Math.floor(now() / seconds); const id = `${key}:${window}`; await env.DB.prepare("INSERT INTO rate_limits (id,window_started,hits) VALUES (?,?,1) ON CONFLICT(id) DO UPDATE SET hits=hits+1").bind(id, window).run(); const row = await env.DB.prepare("SELECT hits FROM rate_limits WHERE id=?").bind(id).first(); return Number(row?.hits || 0) <= limit; } catch { return true; } }
 function safePath(request, url, path) { return `${url.origin}${path}`; }
-async function googleKeys(kid) { const res = await fetch("https://www.googleapis.com/oauth2/v3/certs"); if (!res.ok) throw new Error("google_keys"); const body = await res.json(); const jwk = body.keys.find(k => k.kid === kid); if (!jwk) throw new Error("google_key"); return crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]); }
-async function verifyGoogle(token, env) { const [head, payload, signature] = token.split("."); if (!signature) throw new Error("google_token"); const header = JSON.parse(new TextDecoder().decode(b64decode(head))); const claims = JSON.parse(decoder.decode(b64decode(payload))); const key = await googleKeys(header.kid); const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64decode(signature), encoder.encode(`${head}.${payload}`)); if (!valid || claims.iss !== "https://accounts.google.com" && claims.iss !== "accounts.google.com" || claims.aud !== env.GOOGLE_CLIENT_ID || claims.exp < now() || claims.iat > now() + 60 || !claims.email_verified) throw new Error("google_claims"); return claims; }
+async function googleProfile(accessToken) {
+  if (!accessToken) throw new Error('google_token');
+  const profile = await fetch('https://openidconnect.googleapis.com/v1/userinfo', {
+    headers: {Authorization: `Bearer ${accessToken}`}, redirect: 'manual'
+  });
+  if (!profile.ok) throw new Error('google_profile');
+  const claims = await profile.json();
+  if (claims.email_verified !== true || !claims.sub || !claims.email) throw new Error('google_claims');
+  return claims;
+}
 async function recordOrderEvent(env, event, data) { await env.DB.prepare("INSERT INTO order_events (id,provider_event_id,event_type,created_at,received_at,mode,account_id,provider_customer_id,provider_order_id,tier,amount_usd,status,raw_json) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(event.id, event.id, event.type, event.created, now(), event.livemode ? "live" : "test", data.metadata?.account_id || null, data.customer || null, data.id, data.metadata?.tier || null, Number(data.amount_total || data.amount_paid || 0) / 100, "recorded", JSON.stringify(event)).run(); }
 async function grantForInvoice(env, event) { const invoice = event.data.object; const customer = invoice.customer; const account = invoice.metadata?.account_id; if (!account || invoice.status !== "paid") return; const subscriptionId = invoice.subscription; if (!subscriptionId) return; const sub = await stripe(env, `/v1/subscriptions/${subscriptionId}`); const item = sub.items?.data?.[0]; const price = item?.price?.id; const tier = price === priceFor(env, "pro") ? "pro" : price === priceFor(env, "pro-year") ? "pro-year" : null; if (!tier || !["active", "trialing"].includes(sub.status)) return; const paidThrough = item.current_period_end || sub.current_period_end; await env.DB.prepare("INSERT INTO plan_grants (user_id,tier,active,provider_customer_id,provider_order_id,started_at,paid_through,updated_at) VALUES (?,?,1,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET tier=excluded.tier,active=1,provider_customer_id=excluded.provider_customer_id,provider_order_id=excluded.provider_order_id,paid_through=excluded.paid_through,updated_at=excluded.updated_at").bind(account, tier, customer, subscriptionId, sub.start_date || now(), paidThrough, now()).run(); await env.DB.prepare("UPDATE orders SET tier=?,amount_usd=?,paid_through=?,status='paid' WHERE provider_order_id=?").bind(tier, Number(invoice.amount_paid || 0) / 100, iso(paidThrough), subscriptionId).run(); await recordEvent(env, "purchase", { cycle: tier === "pro-year" ? "yearly" : "monthly" }, `evs_${await hash16(invoice.id + ":purchase")}`); }
 const hex16 = () => [...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2, "0")).join("");
@@ -290,7 +298,7 @@ export async function handleApi(request, env, url) {
       // link — never a raw JSON 500 in the middle of a sign-in navigation.
       try {
       const body = new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: `${url.origin}/api/auth/google/callback`, grant_type: "authorization_code" }); const tokenResponse = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body }); if (!tokenResponse.ok) { await signInFailed("token_exchange"); return redirect(`/?auth=google_failed${nextTail}`, headers); }
-      const tokens = await tokenResponse.json(); const claims = await verifyGoogle(tokens.id_token, env); const email = String(claims.email || "").toLowerCase(); if (!email || !claims.sub) { await signInFailed("no_email"); return redirect(`/?auth=google_failed${nextTail}`, headers); }
+      const tokens = await tokenResponse.json(); const claims = await googleProfile(tokens.access_token); const email = String(claims.email || "").toLowerCase(); if (!email || !claims.sub) { await signInFailed("no_email"); return redirect(`/?auth=google_failed${nextTail}`, headers); }
       const existing = await env.DB.prepare("SELECT id FROM users WHERE google_sub=?").bind(claims.sub).first(); const userId = existing?.id || crypto.randomUUID(); await env.DB.prepare("INSERT INTO users (id,google_sub,email,name,picture,created_at,updated_at) VALUES (?,?,?,?,?,?,?) ON CONFLICT(google_sub) DO UPDATE SET email=excluded.email,name=excluded.name,picture=excluded.picture,updated_at=excluded.updated_at").bind(userId, claims.sub, email, claims.name || null, claims.picture || null, now(), now()).run();
       const session = random(); await env.DB.prepare("INSERT INTO login_sessions (id,token_hash,user_id,expires_at,created_at) VALUES (?,?,?,?,?)").bind(crypto.randomUUID(), await hash(session), userId, now() + 2592000, now()).run(); headers.append("Set-Cookie", cookie("sarm_session", session, 2592000, secure(request))); headers.append("Set-Cookie", `shipsite_session_hint=1; Path=/; Max-Age=2592000; SameSite=Lax${secure(request) ? "; Secure" : ""}`); // orq_r1c19cq23g: the signed-in buyer lands on the checkout they pressed
 // (the stored destination, or the one Google carried in the state), never on
@@ -309,7 +317,7 @@ export async function handleApi(request, env, url) {
         if (name == null && picture == null) { try { const ident = await env.DB.prepare("SELECT name, picture FROM shipsite_auth_identities WHERE LOWER(email)=LOWER(?) ORDER BY updated_at_ms DESC LIMIT 1").bind(standard.user_email || "").first(); if (ident) { name = ident.name; picture = ident.picture; } } catch { /* identities table not created yet */ } }
         return json({ signedIn: true, user: { id: userId, email: standard.user_email, name, picture }, plan: grant?.tier || "free", subscription: !!grant });
       }
-      const user = await currentUser(request, env); if (!user) return json({ signedIn: false }, 401); return json({ signedIn: true, user: { id: user.id, email: user.email, name: user.name, picture: user.picture }, plan: user.plan, subscription: user.subscription }); }
+      const user = await currentUser(request, env); if (!user) return json({ signedIn: false }); return json({ signedIn: true, user: { id: user.id, email: user.email, name: user.name, picture: user.picture }, plan: user.plan, subscription: user.subscription }); }
     // Sign-out covers both session kinds: the standard shipsite_sessions row
     // (SHA-256 hex token_hash) and the legacy login_sessions row, clearing
     // shipsite_session, shipsite_session_hint and sarm_session. Browser
@@ -355,7 +363,17 @@ export async function handleApi(request, env, url) {
       if (!user) return json({ paid: false, plan: "free", limits: PLAN_LIMITS.free, plans });
       return json({ signedIn: true, configured: connected, plan, subscription: user.subscription, limits, entitlements, tiers: [{ id: "pro", name: "Pro monthly", price_usd: 4.99, interval: "month", limits: PLAN_LIMITS.pro }, { id: "pro-year", name: "Pro yearly", price_usd: 49.9, interval: "year", limits: PLAN_LIMITS["pro-year"] }], plans });
     }
-    if (path === "/api/pay/status" && request.method === "GET") { const key = stripeKey(env); return json({ keysBound: !!key, mode: key?.startsWith("sk_live_") || key?.startsWith("rk_live_") ? "live" : "test" }); }
+    if (path === "/api/pay/status" && request.method === "GET") { const key = stripeKey(env);
+      const products = {};
+      if (key) await Promise.all(['pro','pro-year'].map(async tier => {
+        const price = priceFor(env,tier);
+        if (!price) return;
+        try {
+          const item = await stripe(env, `/v1/prices/${encodeURIComponent(price)}`);
+          if (item.active && item.product) products[tier] = item.product;
+        } catch { console.warn('Price lookup unavailable',tier); }
+      }));
+      return json({ project: env.SHIPSITE_PROJECT_ID, products, keysBound: !!key, mode: key?.startsWith("sk_live_") || key?.startsWith("rk_live_") ? "live" : "test" }); }
     if (path === "/api/pay/checkout" && request.method === "GET") {
       // site-outcome:checkout-sign-in-return: the tier is checked first, and a
       // signed-out buyer is sent to sign in carrying this same checkout as the

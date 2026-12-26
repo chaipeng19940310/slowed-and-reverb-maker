@@ -104,7 +104,7 @@ type CheckoutLinkProps = {
 export function CheckoutLink({ href, via, tier, children, ...rest }: CheckoutLinkProps) {
   const press = useCheckoutPress();
   return (
-    <a href={href} {...rest} onClick={(event) => press(event, href, via, tier)}>
+    <a href={href} data-shipsite-checkout data-product={tier} data-shipsite-cta data-shipsite-moment={via === "pricing" ? "page" : via} data-shipsite-offer={tier} {...rest} onClick={(event) => press(event, href, via, tier)}>
       {children}
     </a>
   );

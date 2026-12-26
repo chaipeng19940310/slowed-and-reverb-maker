@@ -110,16 +110,16 @@ export default function HomePage({
           intro={<Rich text={content.heroText} className="lede" />}
         >
           <SingleMixTool t={t} onFileLoaded={() => setFileLoaded(true)} />
-          {fileLoaded ? (
+          {!content.sections.some(section => section.id === "duration") ? (
             <div className="batch-wrap" data-batch-section>
               <h2 className="batch-heading">{t.batchChoose}</h2>
               <BatchMixTool t={t} />
             </div>
           ) : null}
         </HeroTool>
-        {content.sections.map((section) =>
+        {[...content.sections].flatMap(section => section.id === "return" && !faqSection && faq.length ? [{id:"faq",title:t.questionsTitle,body:""}, section] : [section]).map((section) =>
           section.id === "faq" ? (
-            <section key={section.id} id={faqSection?.id} className="section">
+            <section key={section.id} id="faq" className="section">
               <div className="section-inner">
                 <h2>{faqSection?.title ?? section.title}</h2>
                 {section.body ? <Rich text={section.body} /> : null}
@@ -133,7 +133,7 @@ export default function HomePage({
                 </div>
               </div>
             </section>
-          ) : section.id === "examples" ? (
+          ) : section.id === "example" || section.id === "duration" ? (
             <div key={section.id}>
               <Section section={section} />
               <div id="examples-credit" className="example-credit">
@@ -145,7 +145,7 @@ export default function HomePage({
               </div>
             </div>
           ) : (
-            <Section key={section.id} section={section} />
+            <Section key={section.id} section={section.id === "tool" ? {...section, id: "instructions"} : section} />
           ),
         )}
         {content.updated ? (
@@ -155,6 +155,7 @@ export default function HomePage({
             </p>
           </div>
         ) : null}
+        {!content.sections.some(section => section.id === "return") && <p className="return-to-mix"><a href="#tool">{t.chooseFile}</a></p>}
       </main>
       <SiteFooter config={config} />
     </div>

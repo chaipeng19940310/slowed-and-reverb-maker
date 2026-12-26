@@ -417,7 +417,6 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
       setPending({ chosen, via });
       setPlayError("");
       setPhase("decoding");
-      track("task_start", { via });
       try {
         const decoded = await readTrack(chosen);
         if (generation !== renderAbort.current) return;
@@ -442,7 +441,6 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
             ? "The audio decoder could not be loaded — check your connection and try again."
             : t.errorUnreadable,
         );
-        track("task_failure", { stage: "decode", reason: "unreadable" });
       }
     },
     [stopPlayback, t.errorUnreadable],
@@ -465,7 +463,6 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
       if (token !== renderAbort.current) return;
       setPhase("error");
       setError("Rendering failed on this device. Your file and settings are kept — try the mix again.");
-      track("task_failure", { stage: "render", reason: "error" });
       return;
     }
     if (token !== renderAbort.current) return;
@@ -482,7 +479,6 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
       if (token !== renderAbort.current) return;
       setPhase("error");
       setError("Could not prepare the WAV. Your file and settings are kept — try again.");
-      track("task_failure", { stage: "encode", reason: "error" });
       return;
     }
     setPhase("ready");
@@ -498,7 +494,6 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
     });
     auditionFlag.current = false;
     previewExportFlag.current = false;
-    track("task_complete", { mode: "single" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [buffer, file, pitchFollows, selected, speed, stopPlayback, wet]);
 
@@ -560,18 +555,9 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
   const semitones = pitchFollows ? 12 * Math.log2(speed) : 0;
   const newLength = buffer ? buffer.duration / speed : 0;
 
-  // Selling-funnel contract: the offer card becomes visible with the result,
-  // so the result paywall moment is reported then (once per visibility).
-  const paywallShownRef = useRef(false);
-  useEffect(() => {
-    if (ready && !paywallShownRef.current) {
-      paywallShownRef.current = true;
-      track("paywall_shown", { moment: "result", where: "result", offer_id: "pro", shown_at: new Date().toISOString(), elapsed_ms: Math.round(performance.now()) });
-    }
-  }, [ready]);
 
   return (
-    <div className="tool-card" data-tool="single-mix" data-capability="single-mix" data-operation="single-mix" data-state={phase}>
+    <div className="tool-card" data-tool="mix" data-capability="mix" data-operation="mix" data-phase={phase} data-state={viaExample ? "sample" : busy ? "working" : error ? "error" : ready ? "result" : "idle"} data-error={error ? phase : undefined}>
       {/* input */}
       <div className="tool-row">
         <label
@@ -597,7 +583,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
             type="file"
             name="track"
             accept="audio/*"
-            data-tool-input="track"
+            data-tool-input="audio"
             data-shipsite-file-input
             aria-label={t.fileAria}
             className="visually-hidden-input"
@@ -668,17 +654,20 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
       </div>
 
       {/* sample: a demo interaction, kept apart from the visitor's own file actions */}
-      <div className="tool-sample" data-product-demo="public-sample">
+      {(!file || viaExample) && <div className="tool-sample" data-shipsite-sample data-product-demo="public-sample">
         <span className="tool-sample-label">{t.sampleLabel}</span>
         <button
           type="button"
           className="btn-quiet"
           data-shipsite-example="come-up-for-air"
+          data-shipsite-sample
           data-demo-sample
           onClick={() => {
+            const before = renderAbort.current;
             void fetch("/examples/come-up-for-air.mp3")
-              .then((res) => res.blob())
-              .then((blob) => loadFile(new File([blob], "come-up-for-air.mp3", { type: "audio/mpeg" }), "example"));
+              .then((res) => { if (!res.ok) throw Error(); return res.blob(); })
+              .then((blob) => { if (before === renderAbort.current) return loadFile(new File([blob], "come-up-for-air.mp3", { type: "audio/mpeg" }), "example"); })
+              .catch(() => { if (before === renderAbort.current) setError(t.errorUnreadable); });
           }}
         >
           {t.listenExample}
@@ -692,7 +681,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
             ? `Sample result: ${rendered.name} — ${rendered.speed.toFixed(2)}× speed, reverb ${Math.round(rendered.wet)}%, ${(rendered.bytes / 1048576).toFixed(1)} MB WAV ready to play and download.`
             : `Example output: come-up-for-air-slowed-reverb.wav — ${speed.toFixed(2)}× speed, ${Math.round(wet)}% reverb — a WAV you can play and download once the example runs.`}
         </p>
-      </div>
+      </div>}
 
       {/* settings */}
       <div className="tool-settings">
@@ -728,7 +717,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
             max={100}
             step={1}
             value={wet}
-            data-tool-input="wet"
+            data-tool-input="reverb"
             data-shipsite-param="wet"
             aria-label={t.reverbLabel}
             onChange={(e) => setWet(Number(e.target.value))}
@@ -779,12 +768,12 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
       </div>
 
       {/* one-line result summary: visible from file load, before the render lands */}
-      <p className="mix-summary" data-tool-summary data-shipsite-summary>
+      {buffer && <p className="mix-summary" data-tool-summary data-shipsite-summary>
         {t.summaryTemplate
           .replace("{speed}", speed.toFixed(2))
           .replace("{semitones}", Math.abs(semitones) < 0.05 ? t.noShift : `${semitones > 0 ? "+" : "−"}${Math.abs(semitones).toFixed(1)}`)
           .replace("{length}", buffer ? formatTime(newLength) : "—")}
-      </p>
+      </p>}
 
       {/* primary action */}
       <button
@@ -808,7 +797,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
 
       {/* result */}
       {ready && rendered && (
-        <div className="result" data-final data-tool-output="single-mix" data-shipsite-result data-state="ready">
+        <div className="result" data-final data-tool-output="mix" data-shipsite-result data-state="ready">
           <div className="result-head">
             <button
               type="button"
@@ -850,8 +839,8 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
               download={rendered.name}
               onClick={() => {
                 setDownloadRequest(previous => ({ url: rendered.url, count: previous.count + 1 }));
-                track("export", { mode: "single" });
-                if (auditionFlag.current && !previewExportFlag.current) {
+                if (!viaExample) track("export", { mode: "single" });
+                if (!viaExample && auditionFlag.current && !previewExportFlag.current) {
                   previewExportFlag.current = true;
                   track("previewed_export");
                 }
@@ -877,13 +866,6 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
       {ready && (
         <div
           className="result-offer"
-          onClickCapture={(e) => {
-            // Funnel: the checkout CTA was pressed; the link still navigates.
-            const target = e.target as HTMLElement | null;
-            if (target?.closest("[data-shipsite-cta]")) {
-              track("cta_click", { moment: "result", offer_id: "pro" });
-            }
-          }}
         >
           <OfferCard moment="result" offer={RESULT_OFFER} title={RESULT_TITLE} bullets={RESULT_BULLETS} />
         </div>
@@ -901,15 +883,6 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
   const [done, setDone] = useState(0);
   const [results, setResults] = useState<{ name: string; url: string; bytes: number; duration: number; dryEnd: number; tailEnd: number }[]>([]);
 
-  // Selling-funnel contract: the batch offer card becomes visible with the
-  // results, so the export paywall moment is reported then (once per run).
-  const batchPaywallRef = useRef(false);
-  useEffect(() => {
-    if (results.length > 0 && !busy && !batchPaywallRef.current) {
-      batchPaywallRef.current = true;
-      track("paywall_shown", { moment: "export", where: "download", offer_id: "pro", shown_at: new Date().toISOString(), elapsed_ms: Math.round(performance.now()) });
-    }
-  }, [busy, results.length]);
   const [error, setError] = useState("");
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
   const sourceRef = useRef<HTMLAudioElement | null>(null);
@@ -973,7 +946,6 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
     batchDecodeFlag.current = false;
     let stage: "decode" | "render" | "encode" = "decode";
     let currentFile = "";
-    let failed = false;
     try {
       for (const file of files) {
         currentFile = file.name;
@@ -999,7 +971,6 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
         setDone(out.length);
       }
     } catch {
-      failed = true;
       setError(
         stage === "decode"
           ? t.errorBatchDecode.replace("{file}", currentFile)
@@ -1007,14 +978,12 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
             ? t.errorBatchEncode.replace("{file}", currentFile)
             : t.errorBatchRender.replace("{file}", currentFile),
       );
-      track("task_failure", { stage, reason: "error" });
     }
     setBusy(false);
-    if (!failed) track("task_complete", { mode: "batch" });
   }, [files, speed, stopPlayback, t.errorBatchDecode, t.errorBatchEncode, t.errorBatchRender, wet]);
 
   return (
-    <div className="tool-card batch-card" data-tool="batch-mix" data-capability="batch-mix" data-operation="batch-mix" data-state={busy ? "rendering" : results.length ? "ready" : "idle"}>
+    <div className="tool-card batch-card" data-tool="batch" data-capability="batch" data-operation="batch" data-state={busy ? "working" : error ? "error" : results.length ? "result" : "idle"} data-error={error ? "batch" : undefined}>
       <div className="tool-row">
         <label
           className="dropzone dropzone-batch"
@@ -1035,7 +1004,6 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
             className="visually-hidden-input"
             onChange={(e) => {
               const picked = Array.from(e.target.files ?? []);
-              if (picked.length) track("task_start", { via: "pick" });
               setFiles(picked);
               setResults([]);
               setDone(0);
@@ -1054,7 +1022,7 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
             max={MAX_SPEED}
             step={0.01}
             value={speed}
-            data-tool-input="rate"
+            data-tool-input="speed"
             data-shipsite-param="speed"
             aria-label={t.speedLabel}
             onChange={(e) => setSpeed(Number(e.target.value))}
@@ -1070,7 +1038,7 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
             max={100}
             step={1}
             value={wet}
-            data-tool-input="amount"
+            data-tool-input="reverb"
             data-shipsite-param="wet"
             aria-label={t.reverbLabel}
             onChange={(e) => setWet(Number(e.target.value))}
@@ -1087,7 +1055,7 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
         aria-disabled={!files.length || busy}
         aria-busy={busy}
         onClick={() => {
-          if (!files.length) return;
+          if (!files.length) { document.querySelector<HTMLInputElement>('[data-tool-input="tracks"]')?.click(); return; }
           if (!busy) void runBatch();
         }}
       >
@@ -1110,9 +1078,9 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
         </p>
       )}
       {results.length > 0 && (
-        <ul className="batch-results" data-batch data-tool-output="batch-mix" data-state={busy ? "rendering" : "ready"}>
+        <ul className="batch-results" data-batch data-tool-output="batch" data-state={busy ? "rendering" : "ready"}>
           {results.map((row, i) => (
-            <li key={row.name} className="batch-row" data-shipsite-result-row={i + 1} data-shipsite-index={i + 1} data-state="ready">
+            <li key={`${i}-${row.name}`} className="batch-row" data-shipsite-result-row={i + 1} data-shipsite-index={i + 1} data-state="ready">
               <button
                 type="button"
                 className="btn btn-primary row-play"
@@ -1131,7 +1099,7 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
               </span>
               <a
                 className="btn"
-                data-wav={i}
+                data-wav={i + 1}
                 data-shipsite-download="wav"
                 data-shipsite-name={row.name}
                 data-shipsite-index={i + 1}
@@ -1154,13 +1122,6 @@ export function BatchMixTool({ t }: { t: MixStrings }) {
       {results.length > 0 && !busy && (
         <div
           className="result-offer"
-          onClickCapture={(e) => {
-            // Funnel: the checkout CTA was pressed; the link still navigates.
-            const target = e.target as HTMLElement | null;
-            if (target?.closest("[data-shipsite-cta]")) {
-              track("cta_click", { moment: "export", offer_id: "pro" });
-            }
-          }}
         >
           <OfferCard moment="export" offer={RESULT_OFFER} title={BATCH_TITLE} bullets={RESULT_BULLETS} />
         </div>

@@ -71,6 +71,7 @@ export type MixStrings = {
 };
 
 const primary = {
+  questionsTitle: "Mixing questions",
   skipToContent: "Skip to the tool",
   brandTitle: "Slowed and Reverb Maker",
   signIn: "Sign in with Google",
@@ -216,7 +217,7 @@ const en: UiStrings = {
 
 const languages: Record<string, UiStrings> = { en };
 
-export type UiStrings = MixStrings & typeof chromeStrings & { brandTitle: string; skipToContent: string; menuLabel: string };
+export type UiStrings = MixStrings & typeof chromeStrings & { questionsTitle: string; brandTitle: string; skipToContent: string; menuLabel: string };
 
 export function uiStringsFor(language: string): UiStrings {
   return languages[language] ?? en;

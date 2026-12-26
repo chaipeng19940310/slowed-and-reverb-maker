@@ -181,6 +181,7 @@ export default function PricingPage({
         {table ? (
           <section id="comparison" className="section" aria-labelledby="comparison-title">
             <h2 id="comparison-title">{comparison?.title ?? "Compare billing periods"}</h2>
+            {table.lastCheckedAt && <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>}
             <div className="table-scroll">
               <table className="data-table">
                 <thead>

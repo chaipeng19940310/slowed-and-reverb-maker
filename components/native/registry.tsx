@@ -6,10 +6,10 @@ import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
-import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
-import TermsPage from "./TermsPage";
 import GuidePage from "./GuidePage";
+import PricingPage from "./PricingPage";
+import TermsPage from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -24,11 +24,13 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/contact/": ContactPage,
-  "/pricing/": PricingPage,
-  "/privacy/": PrivacyPage,
-  "/terms/": TermsPage,
+  "/cookies/": PrivacyPage,
   "/make-a-song-slowed-and-reverb/": GuidePage,
   "/make-video-slowed-and-reverb/": GuidePage,
-  "/slow-and-reverb-generator/": GuidePage,
+  "/pricing/": PricingPage,
+  "/privacy/": PrivacyPage,
+  "/refund/": PrivacyPage,
+  "/slow-and-reverb-generator/": HomePage,
+  "/terms/": TermsPage,
 };
 

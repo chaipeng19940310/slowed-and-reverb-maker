@@ -47,3 +47,24 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* White studio, blue listening surface */
+html:root {
+ --background:#fff; --bg:#fff; --bg-deep:#eff9fe; --bg-step:#e0f5ff;
+ --ink:#092b3d; --muted:#355c70; --accent:#004b70; --accent-strong:#00344e;
+ --accent-tint:#e0f5ff; --line:#37647a; --line-strong:#24556e;
+}
+body .dropzone { background:#a9e0f6; color:var(--ink); border:2px dashed var(--line); }
+body .dropzone:is(:hover,:focus-within,.is-dragover) { background:#92d6f3; border-color:var(--accent); border-style:solid; }
+body :is(h1,h2,h3) { text-wrap:balance }
+body p { text-wrap:pretty }
+.return-to-mix { text-align:center; margin:32px auto 64px }
+.return-to-mix a { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:10px 36px; border-radius:12px; color:white; background:var(--accent); font-weight:700 }
+.return-to-mix a:hover { background:#003c70 }
+.return-to-mix a:active { background:#002849 }
+@media (min-width:1024px) {
+  .tool-card[data-phase=ready] {gap:10px;padding-block:16px}
+  .tool-card[data-phase=ready] .dropzone {display:flex;align-items:center;justify-content:center;gap:12px;min-height:84px;padding:12px;flex-wrap:wrap}
+  .tool-card[data-phase=ready] .drop-text {max-width:32ch;overflow-wrap:anywhere}
+  .tool-card[data-phase=ready] .setting.presets {flex:1 1 300px}
+}
