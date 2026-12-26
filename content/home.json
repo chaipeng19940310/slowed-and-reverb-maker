@@ -38,15 +38,15 @@
       "steps": [
         {
           "title": "Count five beats",
-          "body": "Start counting on a strong beat and stop as the fifth beat begins. That gives you four gaps, each half a second long, for a total of two seconds in the source."
+          "body": "Start counting on a strong beat and stop as the fifth beat begins.\n\nThat gives you four gaps, each half a second long, for a total of two seconds in the source."
         },
         {
           "title": "Work out the new spacing",
-          "body": "Multiply the original tempo by 0.85 to get 102 BPM. Divide the two seconds by the same factor to get about 2.35 seconds between the first and fifth beats in the slower version. Use that gap to [match two beats to video](/make-video-slowed-and-reverb/)."
+          "body": "Multiply the original tempo by 0.85 to get 102 BPM.\n\nDivide the two seconds by the same factor to get about 2.35 seconds between the first and fifth beats in the slower version. Use that gap to [match two beats to video](/make-video-slowed-and-reverb/)."
         },
         {
           "title": "Check the starting points",
-          "body": "Time each beat from the instant the drumstick lands, even if you can still hear the previous hit. These figures describe the rhythm in this calculation, not a measurement of the example file. For a deadline or a fixed running time, [estimate your song length](/slow-and-reverb-generator/)."
+          "body": "Time each beat from the instant the drumstick lands, even if you can still hear the previous hit.\n\nThese figures describe the rhythm in this calculation, not a measurement of the example file. For a deadline or a fixed running time, [estimate your song length](/slow-and-reverb-generator/)."
         }
       ]
     },

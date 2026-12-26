@@ -243,8 +243,6 @@ img, svg { max-width: 100%; }
 @media (min-width: 981px) {
   .plan-card:last-child {
     grid-column: 1 / -1;
-    max-width: calc(50% - 10px);
-    justify-self: center;
   }
 }
 .plan-card {
