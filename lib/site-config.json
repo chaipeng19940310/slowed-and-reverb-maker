@@ -6,518 +6,368 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Slowed and Reverb Maker | Free WAV Export",
-    "description": "Use Slowed and Reverb Maker to adjust your audio, hear the full reverb tail, and export a WAV. Single-file edits are free, with no account needed.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Slowed and Reverb Maker",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:fdeefb8eb9f7adbb1017039f68efbbf11b0353119d11eee0e5a0110d494d5d14",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Slowed and Reverb Maker Pricing",
-    "description": "Compare Slowed and Reverb Maker pricing for monthly and yearly Pro plans, saved presets and batch exports.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "b83045a30a8aa956953b152f88bf34806743552ebb7ebd33a54632abee611394",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:374ba71b01b7ce5d031f4785f9746c1225e96912eb762b942790ecd83a71b21e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/make-a-song-slowed-and-reverb/",
-    "contentKey": "make-a-song-slowed-and-reverb",
-    "title": "How to Make a Song Slowed and Reverb | Slowed and Reverb Maker",
-    "description": "Learn how to make a song slowed and reverb with a dry reference, a vocal clarity test and a timing calculation for your finished WAV.",
-    "index": true,
-    "canonical": "/make-a-song-slowed-and-reverb/",
-    "navLabel": "How to make slowed and reverb",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/make-a-song-slowed-and-reverb/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "b679f3094129042761c7a07fc62307acc00e2013bcae290fa6fcbf5acd20d8a8",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:8fd2e08a2b5f0dbfda38d211ecdd37500e020343a1acb3a7e542179ec5cca84c",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/make-video-slowed-and-reverb/",
-    "contentKey": "make-video-slowed-and-reverb",
-    "title": "Make Video Slowed and Reverb | Slowed and Reverb Maker",
-    "description": "Make video slowed and reverb edits with a free WAV mix. Match two beats to picture, fix timing drift and leave room for the last note.",
-    "index": true,
-    "canonical": "/make-video-slowed-and-reverb/",
-    "navLabel": "Video slowed and reverb",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/make-video-slowed-and-reverb/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "e3557e5d5150fc216c609516d3436136092e8da092f79d97d2d05f0f005a194b",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:ef0c8d62c7663262c7995df297f7c2885f155176f4572f7f743bcb60c9545e59",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/slow-and-reverb-generator/",
-    "contentKey": "slow-and-reverb-generator",
-    "title": "Slow and Reverb Generator | Slowed and Reverb Maker",
-    "description": "Use the slow and reverb generator to compare three mixes at 0.85×. Listen for the second kick on a bass-boosted track and save your choice as a WAV.",
-    "index": true,
-    "canonical": "/slow-and-reverb-generator/",
-    "navLabel": "Generator",
-    "role": "tool_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/slow-and-reverb-generator/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "d147a54426abb2948190b61f805ada518eb4058e308909d066fa9b867b643fe9",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:8a80275b6867616fd854b12a0bb3cc59402bb27c3541895185e554248052e496",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Slowed and Reverb Maker Privacy",
-    "description": "Privacy information for local song files, downloaded mixes and messages sent to Slowed and Reverb Maker.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "8be1e37ea5bf4d7ae31ecbea927cdfc05ba5b4f18d35514206ed3688fe811488",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:cad65db114d47a44ea3eaedf4de2b5d8fb70e3e6694b918e0b4cc56681ab95d3",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Slowed and Reverb Maker | Terms of Use",
-    "description": "Check your rights to edit a recording, share a slowed mix and use it in a video before publishing your WAV file.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms of Use",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "bb1a9c2f9b85e69a88ba19e418c01d70e90e3023c8b35cb3ff5620d7fdcc14c6",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:a433ec05fe7b612e6f5b885de26b8fff7cb66586dbdb12fa19bc9ebe22cbead1",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Slowed and Reverb Maker | Contact",
-    "description": "Contact the site owner about a mix, request a feature, ask about a charge or request deletion of personal data.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "237bf50b6b456df83d95f8c22bc447a9d6e7d72bf5c8f836bdde180072e92ffe",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:f72f7d668727ec8a11ff69e3f68f0d873ef1c86bc02f645bf047c5a0b2b36764",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Slowed and Reverb Maker | Cookies",
-    "description": "Find cookies for this site in your browser and clear them without deleting your downloaded WAV files.",
-    "index": false,
-    "canonical": "/https://slowed-and-reverb-maker.com/cookies/",
-    "navLabel": "Slowed and Reverb Maker | Cookies",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f091a9e8019ebe07f55f4acdd47075678a3781844dda8294e68998e60aa5ca49",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:9c8f2d0f0a56c1194d4877e91afb1363eda51cc70becbe48f4d346a51765e3f1",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Slowed and Reverb Maker | Refund Policy",
-    "description": "See what happens if a paid feature can’t be delivered, how to request a refund and how cancellation differs from a refund.",
-    "index": false,
-    "canonical": "/https://slowed-and-reverb-maker.com/refund/",
-    "navLabel": "Slowed and Reverb Maker | Refund Policy",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "d79c998e2aa2668882c8dfb5edea542213abfe35b1b1d4060c6a9b0bb8d893a5",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:af57dcdb42deeee655fe63903520d00b51d77191ef5de51f1cd949692e796b58",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Slowed and Reverb Maker | Free WAV Export",
+      "description": "Use Slowed and Reverb Maker to adjust your audio, hear the full reverb tail, and export a WAV. Single-file edits are free, with no account needed.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Slowed and Reverb Maker",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:fdeefb8eb9f7adbb1017039f68efbbf11b0353119d11eee0e5a0110d494d5d14",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Slowed and Reverb Maker Pricing",
+      "description": "Compare Slowed and Reverb Maker pricing for monthly and yearly Pro plans, saved presets and batch exports.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "b83045a30a8aa956953b152f88bf34806743552ebb7ebd33a54632abee611394",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:374ba71b01b7ce5d031f4785f9746c1225e96912eb762b942790ecd83a71b21e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/make-a-song-slowed-and-reverb/",
+      "contentKey": "make-a-song-slowed-and-reverb",
+      "title": "How to Make a Song Slowed and Reverb | Slowed and Reverb Maker",
+      "description": "Learn how to make a song slowed and reverb with a dry reference, a vocal clarity test and a timing calculation for your finished WAV.",
+      "index": true,
+      "canonical": "/make-a-song-slowed-and-reverb/",
+      "navLabel": "How to make slowed and reverb",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/make-a-song-slowed-and-reverb/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b679f3094129042761c7a07fc62307acc00e2013bcae290fa6fcbf5acd20d8a8",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:8fd2e08a2b5f0dbfda38d211ecdd37500e020343a1acb3a7e542179ec5cca84c",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/make-video-slowed-and-reverb/",
+      "contentKey": "make-video-slowed-and-reverb",
+      "title": "Make Video Slowed and Reverb | Slowed and Reverb Maker",
+      "description": "Make video slowed and reverb edits with a free WAV mix. Match two beats to picture, fix timing drift and leave room for the last note.",
+      "index": true,
+      "canonical": "/make-video-slowed-and-reverb/",
+      "navLabel": "Video slowed and reverb",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/make-video-slowed-and-reverb/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e3557e5d5150fc216c609516d3436136092e8da092f79d97d2d05f0f005a194b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:ef0c8d62c7663262c7995df297f7c2885f155176f4572f7f743bcb60c9545e59",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/slow-and-reverb-generator/",
+      "contentKey": "slow-and-reverb-generator",
+      "title": "Slow and Reverb Generator | Slowed and Reverb Maker",
+      "description": "Use the slow and reverb generator to compare three mixes at 0.85×. Listen for the second kick on a bass-boosted track and save your choice as a WAV.",
+      "index": true,
+      "canonical": "/slow-and-reverb-generator/",
+      "navLabel": "Generator",
+      "role": "tool_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/slow-and-reverb-generator/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d147a54426abb2948190b61f805ada518eb4058e308909d066fa9b867b643fe9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:8a80275b6867616fd854b12a0bb3cc59402bb27c3541895185e554248052e496",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Slowed and Reverb Maker Privacy",
+      "description": "Privacy information for local song files, downloaded mixes and messages sent to Slowed and Reverb Maker.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8be1e37ea5bf4d7ae31ecbea927cdfc05ba5b4f18d35514206ed3688fe811488",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:cad65db114d47a44ea3eaedf4de2b5d8fb70e3e6694b918e0b4cc56681ab95d3",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Slowed and Reverb Maker | Terms of Use",
+      "description": "Check your rights to edit a recording, share a slowed mix and use it in a video before publishing your WAV file.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Use",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "bb1a9c2f9b85e69a88ba19e418c01d70e90e3023c8b35cb3ff5620d7fdcc14c6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a433ec05fe7b612e6f5b885de26b8fff7cb66586dbdb12fa19bc9ebe22cbead1",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Slowed and Reverb Maker | Contact",
+      "description": "Contact the site owner about a mix, request a feature, ask about a charge or request deletion of personal data.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "237bf50b6b456df83d95f8c22bc447a9d6e7d72bf5c8f836bdde180072e92ffe",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:f72f7d668727ec8a11ff69e3f68f0d873ef1c86bc02f645bf047c5a0b2b36764",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Slowed and Reverb Maker | Cookies",
+      "description": "Find cookies for this site in your browser and clear them without deleting your downloaded WAV files.",
+      "index": false,
+      "canonical": "/https://slowed-and-reverb-maker.com/cookies/",
+      "navLabel": "Slowed and Reverb Maker | Cookies",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f091a9e8019ebe07f55f4acdd47075678a3781844dda8294e68998e60aa5ca49",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:9c8f2d0f0a56c1194d4877e91afb1363eda51cc70becbe48f4d346a51765e3f1",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Slowed and Reverb Maker | Refund Policy",
+      "description": "See what happens if a paid feature can’t be delivered, how to request a refund and how cancellation differs from a refund.",
+      "index": false,
+      "canonical": "/https://slowed-and-reverb-maker.com/refund/",
+      "navLabel": "Slowed and Reverb Maker | Refund Policy",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d79c998e2aa2668882c8dfb5edea542213abfe35b1b1d4060c6a9b0bb8d893a5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:af57dcdb42deeee655fe63903520d00b51d77191ef5de51f1cd949692e796b58",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    }
+  ],
   "nav": [
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  },
-  {
-    "label": "Generator",
-    "href": "/slow-and-reverb-generator/"
-  }
-],
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Generator",
+      "href": "/slow-and-reverb-generator/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#a9e0f6",
-  "surface": "#ffffff",
-  "text": "#092b3d",
-  "accent": "#004b70",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "navigationModel": "",
-  "buttonGeometry": "",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "responsive",
-  "motionMotifs": [],
-  "typeScale": 1.28,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 80,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#a9e0f6",
     "surface": "#ffffff",
     "text": "#092b3d",
     "accent": "#004b70",
-    "secondary": "#37647a",
-    "gradient": {
-      "angle": 195,
-      "from": "#95cee6",
-      "to": "#76b3ce"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "navigationModel": "",
+    "buttonGeometry": "",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [],
+    "typeScale": 1.28,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 80,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#a9e0f6",
+      "surface": "#ffffff",
+      "text": "#092b3d",
+      "accent": "#004b70",
+      "secondary": "#37647a",
+      "gradient": {
+        "angle": 195,
+        "from": "#95cee6",
+        "to": "#76b3ce"
+      },
+      "font": "'Public Sans', sans-serif",
+      "headingFont": "'Maven Pro', sans-serif"
     },
-    "font": "'Public Sans', sans-serif",
-    "headingFont": "'Maven Pro', sans-serif"
-  },
-  "variantDefaults": {
-    "primary": "",
-    "secondary": "",
-    "disabled": "",
-    "dropzone": "",
-    "input": "",
-    "select": "",
-    "slider": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1
+    "variantDefaults": {
+      "primary": "",
+      "secondary": "",
+      "disabled": "",
+      "dropzone": "",
+      "input": "",
+      "select": "",
+      "slider": ""
     },
-    "textureOpacity": 0
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1
+      },
+      "textureOpacity": 0
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Hear the last hit",
+      "lede": "Use Slowed and Reverb Maker to slow a track, add a little room sound and download the mix as a WAV."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Hear the last hit",
-    "lede": "Use Slowed and Reverb Maker to slow a track, add a little room sound and download the mix as a WAV."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
   "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
-      },
-      {
-        "type": "hero"
-      },
-      {
-        "type": "tool",
-        "variant": "两击留隙，原位播放到尾音",
-        "capability": "mix"
-      },
-      {
-        "type": "stack",
-        "children": [
-          {
-            "type": "prose",
-            "source": "tool"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "timeline",
-                "source": "example",
-                "span": 6
-              },
-              {
-                "type": "prose",
-                "source": "ending",
-                "span": 6
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "source": "limits"
-          },
-          {
-            "type": "steps",
-            "source": "save"
-          }
-        ]
-      },
-      {
-        "type": "actions",
-        "source": "return"
-      },
-      {
-        "type": "footer"
-      }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "cards",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "source": "comparison"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/make-a-song-slowed-and-reverb/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "steps",
-          "source": "song"
-        },
-        {
-          "type": "timeline",
-          "source": "timing"
-        },
-        {
-          "type": "prose",
-          "source": "problems"
-        },
-        {
-          "type": "actions",
-          "source": "verify"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/make-video-slowed-and-reverb/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "steps",
-          "source": "prepare"
-        },
-        {
-          "type": "media",
-          "source": "sync"
-        },
-        {
-          "type": "prose",
-          "source": "sync"
-        },
-        {
-          "type": "actions",
-          "source": "ending"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/slow-and-reverb-generator/": {
     "root": {
       "type": "shell",
       "children": [
@@ -529,19 +379,40 @@
         },
         {
           "type": "tool",
+          "variant": "两击留隙，原位播放到尾音",
           "capability": "mix"
         },
         {
-          "type": "timeline",
-          "source": "duration"
-        },
-        {
-          "type": "steps",
-          "source": "compare"
-        },
-        {
-          "type": "prose",
-          "source": "choose"
+          "type": "stack",
+          "children": [
+            {
+              "type": "prose",
+              "source": "tool"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "timeline",
+                  "source": "example",
+                  "span": 6
+                },
+                {
+                  "type": "prose",
+                  "source": "ending",
+                  "span": 6
+                }
+              ]
+            },
+            {
+              "type": "prose",
+              "source": "limits"
+            },
+            {
+              "type": "steps",
+              "source": "save"
+            }
+          ]
         },
         {
           "type": "actions",
@@ -553,456 +424,610 @@
       ]
     }
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "actions",
-          "variant": "站内联系表单及状态"
-        },
-        {
-          "type": "prose",
-          "source": "sound"
-        },
-        {
-          "type": "prose",
-          "source": "requests"
-        },
-        {
-          "type": "prose",
-          "source": "licenses"
-        },
-        {
-          "type": "footer"
-        }
-      ]
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/make-a-song-slowed-and-reverb/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps",
+            "source": "song"
+          },
+          {
+            "type": "timeline",
+            "source": "timing"
+          },
+          {
+            "type": "prose",
+            "source": "problems"
+          },
+          {
+            "type": "actions",
+            "source": "verify"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/make-video-slowed-and-reverb/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps",
+            "source": "prepare"
+          },
+          {
+            "type": "media",
+            "source": "sync"
+          },
+          {
+            "type": "prose",
+            "source": "sync"
+          },
+          {
+            "type": "actions",
+            "source": "ending"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/slow-and-reverb-generator/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "capability": "mix"
+          },
+          {
+            "type": "timeline",
+            "source": "duration"
+          },
+          {
+            "type": "steps",
+            "source": "compare"
+          },
+          {
+            "type": "prose",
+            "source": "choose"
+          },
+          {
+            "type": "actions",
+            "source": "return"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "站内联系表单及状态"
+          },
+          {
+            "type": "prose",
+            "source": "sound"
+          },
+          {
+            "type": "prose",
+            "source": "requests"
+          },
+          {
+            "type": "prose",
+            "source": "licenses"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "files"
+          },
+          {
+            "type": "prose",
+            "source": "messages"
+          },
+          {
+            "type": "prose",
+            "source": "requests"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "sharing"
+          },
+          {
+            "type": "prose",
+            "source": "copies"
+          },
+          {
+            "type": "prose",
+            "source": "operator"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "inspect"
+          },
+          {
+            "type": "prose",
+            "source": "clear"
+          },
+          {
+            "type": "prose",
+            "source": "questions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "renewal"
+          },
+          {
+            "type": "prose",
+            "source": "request"
+          },
+          {
+            "type": "prose",
+            "source": "duplicate"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
     }
   },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "files"
-        },
-        {
-          "type": "prose",
-          "source": "messages"
-        },
-        {
-          "type": "prose",
-          "source": "requests"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "sharing"
-        },
-        {
-          "type": "prose",
-          "source": "copies"
-        },
-        {
-          "type": "prose",
-          "source": "operator"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "inspect"
-        },
-        {
-          "type": "prose",
-          "source": "clear"
-        },
-        {
-          "type": "prose",
-          "source": "questions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "renewal"
-        },
-        {
-          "type": "prose",
-          "source": "request"
-        },
-        {
-          "type": "prose",
-          "source": "duplicate"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  }
-},
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "mix",
-    "title": "Make my mix",
-    "jtbd": "Adjust the speed and reverb amount of a local audio file, play the original and the rendered mix through its full reverb tail, and download that mix as a WAV file.",
-    "inputs": [
-      {
-        "id": "audio",
-        "kind": "file",
-        "label": "Choose audio files",
-        "required": true,
-        "typical": {
-          "kind": "song",
-          "profile": "3–5 min MP3, 5–10 MB"
-        }
-      },
-      {
-        "id": "speed",
-        "kind": "number",
-        "label": "Playback speed",
-        "required": true
-      },
-      {
-        "id": "reverb",
-        "kind": "number",
-        "label": "Reverb amount",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "Download WAV",
-      "description": "含完整尾音的试听与下载"
-    },
-    "acceptance": [
-      {
-        "id": "tail",
-        "given": {
-          "speed": "0.85",
-          "reverb": "55"
+    {
+      "id": "mix",
+      "title": "Make my mix",
+      "jtbd": "Adjust the speed and reverb amount of a local audio file, play the original and the rendered mix through its full reverb tail, and download that mix as a WAV file.",
+      "inputs": [
+        {
+          "id": "audio",
+          "kind": "file",
+          "label": "Choose audio files",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "3–5 min MP3, 5–10 MB"
+          }
         },
-        "expect": [],
-        "actions": [
-          {
-            "do": "wait-for",
-            "target": "Download WAV",
-            "timeoutMs": 8000
+        {
+          "id": "speed",
+          "kind": "number",
+          "label": "Playback speed",
+          "required": true
+        },
+        {
+          "id": "reverb",
+          "kind": "number",
+          "label": "Reverb amount",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Download WAV",
+        "description": "含完整尾音的试听与下载"
+      },
+      "acceptance": [
+        {
+          "id": "tail",
+          "given": {
+            "speed": "0.85",
+            "reverb": "55"
           },
-          {
-            "do": "click",
-            "target": "Original"
-          },
-          {
-            "do": "click",
-            "target": "Play"
-          },
-          {
-            "do": "expect-audio"
-          },
-          {
-            "do": "click",
-            "target": "Pause"
-          },
-          {
-            "do": "click",
-            "target": "Mix"
-          },
-          {
-            "do": "click",
-            "target": "Play"
-          },
-          {
-            "do": "expect-audio"
-          },
-          {
-            "do": "download",
-            "target": "Download WAV",
-            "type": "wav",
-            "minSeconds": 4.7
-          }
-        ],
-        "files": {
-          "audio": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          "expect": [],
+          "actions": [
+            {
+              "do": "wait-for",
+              "target": "Download WAV",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "click",
+              "target": "Original"
+            },
+            {
+              "do": "click",
+              "target": "Play"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "click",
+              "target": "Pause"
+            },
+            {
+              "do": "click",
+              "target": "Mix"
+            },
+            {
+              "do": "click",
+              "target": "Play"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "download",
+              "target": "Download WAV",
+              "type": "wav",
+              "minSeconds": 4.7
+            }
+          ],
+          "files": {
+            "audio": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
           }
         }
-      }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "浏览器本地处理，不上传音频。"
+    },
+    {
+      "id": "batch",
+      "title": "Batch export",
+      "jtbd": "Apply the same speed and reverb settings to up to ten selected local audio files and export each rendered mix as a WAV including its full reverb tail.",
+      "inputs": [
+        {
+          "id": "tracks",
+          "kind": "file",
+          "label": "Choose audio files",
+          "required": true,
+          "multiple": true,
+          "typical": {
+            "kind": "song",
+            "profile": "2–10 MP3 tracks, 3 min and 6 MB each"
+          }
+        },
+        {
+          "id": "speed",
+          "kind": "number",
+          "label": "Playback speed",
+          "required": true
+        },
+        {
+          "id": "reverb",
+          "kind": "number",
+          "label": "Reverb amount",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Download WAV",
+        "description": "每首单独保存完整尾音"
+      },
+      "acceptance": [
+        {
+          "id": "pair",
+          "given": {
+            "speed": "0.8",
+            "reverb": "15"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "wait-for",
+              "target": "[data-wav='2']",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-wav]",
+              "min": 2
+            },
+            {
+              "do": "download",
+              "target": "[data-wav='1']",
+              "type": "wav",
+              "minSeconds": 5
+            },
+            {
+              "do": "download",
+              "target": "[data-wav='2']",
+              "type": "wav",
+              "minSeconds": 5
+            }
+          ],
+          "files": {
+            "tracks": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "付费授权后音频仍在浏览器处理。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Adjust the speed and reverb amount of a local audio file, play the original and the rendered mix through its full reverb tail, and download that mix as a WAV file.",
+      "Apply the same speed and reverb settings to up to ten selected local audio files and export each rendered mix as a WAV including its full reverb tail."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "浏览器本地处理，不上传音频。"
+    "requiresAuth": true,
+    "requiresBilling": true
   },
-  {
-    "id": "batch",
-    "title": "Batch export",
-    "jtbd": "Apply the same speed and reverb settings to up to ten selected local audio files and export each rendered mix as a WAV including its full reverb tail.",
-    "inputs": [
-      {
-        "id": "tracks",
-        "kind": "file",
-        "label": "Choose audio files",
-        "required": true,
-        "multiple": true,
-        "typical": {
-          "kind": "song",
-          "profile": "2–10 MP3 tracks, 3 min and 6 MB each"
-        }
-      },
-      {
-        "id": "speed",
-        "kind": "number",
-        "label": "Playback speed",
-        "required": true
-      },
-      {
-        "id": "reverb",
-        "kind": "number",
-        "label": "Reverb amount",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "Download WAV",
-      "description": "每首单独保存完整尾音"
-    },
-    "acceptance": [
-      {
-        "id": "pair",
-        "given": {
-          "speed": "0.8",
-          "reverb": "15"
-        },
-        "expect": [],
-        "actions": [
-          {
-            "do": "wait-for",
-            "target": "[data-wav='2']",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-count",
-            "target": "[data-wav]",
-            "min": 2
-          },
-          {
-            "do": "download",
-            "target": "[data-wav='1']",
-            "type": "wav",
-            "minSeconds": 5
-          },
-          {
-            "do": "download",
-            "target": "[data-wav='2']",
-            "type": "wav",
-            "minSeconds": 5
-          }
-        ],
-        "files": {
-          "tracks": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          }
-        }
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "付费授权后音频仍在浏览器处理。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Adjust the speed and reverb amount of a local audio file, play the original and the rendered mix through its full reverb tail, and download that mix as a WAV file.","Apply the same speed and reverb settings to up to ten selected local audio files and export each rendered mix as a WAV including its full reverb tail."],"requiresAuth":true,"requiresBilling":true},
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "b83faa9aee98eadeee10dffb15a094c46635176e88c96b576d6b5037d73a0456",
   "assetPlan": [
-  {
-    "path": "/images/cut.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "Video timeline on a monitor above a keyboard",
-    "source": "https://images.pexels.com/photos/11025649/pexels-photo-11025649.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/computer-monitor-beside-a-laptop-11025649/",
-    "license": "pexels-license",
-    "attribution": "Amar Preciado via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/make-video-slowed-and-reverb/",
-    "sectionId": "sync",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": ""
-  },
-  {
-    "path": "/images/entities/payments.svg",
-    "subject": "Payments over a full year",
-    "purpose": "",
-    "alt": "Payments over a full year",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "payments",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/total.svg",
-    "subject": "Cost over a full year",
-    "purpose": "",
-    "alt": "Cost over a full year",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "total",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/cut.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "Video timeline on a monitor above a keyboard",
+      "source": "https://images.pexels.com/photos/11025649/pexels-photo-11025649.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/computer-monitor-beside-a-laptop-11025649/",
+      "license": "pexels-license",
+      "attribution": "Amar Preciado via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/make-video-slowed-and-reverb/",
+      "sectionId": "sync",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/entities/payments.svg",
+      "subject": "Payments over a full year",
+      "purpose": "",
+      "alt": "Payments over a full year",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "payments",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/total.svg",
+      "subject": "Cost over a full year",
+      "purpose": "",
+      "alt": "Cost over a full year",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "total",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#a9e0f6;--surface:#ffffff;--surface-alt:#e0f5ff;--accent:#004b70;--text:#092b3d;--on-accent:#ffffff;--line:#37647a;--radius:18px}body{background:var(--background);color:var(--text);font-family:'Public Sans',sans-serif;line-height:1.6}h1,h2,h3{font-family:'Maven Pro',sans-serif;font-weight:700}.ss-tool{background:white;border-radius:var(--radius)}.ss-drop{background:var(--surface-alt);border:2px dashed var(--line)}.ss-primary{background:var(--accent);color:white;border-radius:10px}.ss-secondary,select,input:not([type=range]){background:white;color:var(--text);border:2px solid var(--line);border-radius:10px}input{accent-color:var(--accent)}output{font-variant-numeric:tabular-nums}:is(button,a,summary,input,select):hover{outline:2px solid var(--accent)}:focus-visible{outline:4px double var(--text);outline-offset:3px}button:active{background:#092b3d;color:white}button:disabled,[aria-disabled=true]{background:#bad4df;color:#264354}.ss-drop.drag-over{border-style:solid;background:#a9e0f6}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "mix",
-    "batch"
+    "executableCapabilityIds": [
+      "mix",
+      "batch"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap"],
   "ogImage": "/images/cut.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Mix",
-    "links": [
-      {
-        "label": "Maker",
-        "href": "/"
-      },
-      {
-        "label": "Generator",
-        "href": "/slow-and-reverb-generator/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Guides",
-    "links": [
-      {
-        "label": "Song guide",
-        "href": "/make-a-song-slowed-and-reverb/"
-      },
-      {
-        "label": "Video guide",
-        "href": "/make-video-slowed-and-reverb/"
-      }
-    ]
-  },
-  {
-    "title": "Support",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund policy",
-        "href": "/refund/"
-      }
-    ]
+    {
+      "title": "Mix",
+      "links": [
+        {
+          "label": "Maker",
+          "href": "/"
+        },
+        {
+          "label": "Generator",
+          "href": "/slow-and-reverb-generator/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "Song guide",
+          "href": "/make-a-song-slowed-and-reverb/"
+        },
+        {
+          "label": "Video guide",
+          "href": "/make-video-slowed-and-reverb/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "An independent site run by its owner.",
+  "attribution": false,
+  "analyticsTags": {
+    "ga4": "G-YQY206Q9Q4",
+    "clarity": "zpdqperuqz",
+    "cloudflare": "134fcb9c53c2465cae7803540197c39a",
+    "gtm": "GTM-W3SN9BZ5",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "slowed-and-reverb-maker.com"
+    }
   }
-],
-  "footerNote": "An independent site run by its owner."
 }
