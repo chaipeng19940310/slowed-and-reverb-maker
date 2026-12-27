@@ -408,7 +408,7 @@ img, svg { max-width: 100%; }
   display: grid;
   gap: 14px;
 }
-.step-list:not(.ss-cards), .point-list { max-width: 48ch; }
+.step-list:not(.ss-cards), .point-list { max-width: 64ch; }
 .step-list { counter-reset: step; }
 .step-list li {
   counter-increment: step;
