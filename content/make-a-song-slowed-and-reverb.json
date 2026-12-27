@@ -2,6 +2,7 @@
   "title": "How to Make a Song Slowed and Reverb | Slowed and Reverb Maker",
   "description": "Learn how to make a song slowed and reverb with a dry reference, a vocal clarity test and a timing calculation for your finished WAV.",
   "h1": "How to Make a Song Slowed and Reverb",
+  "updated": "2026-12-26",
   "heroText": "To make a song slowed and reverb, slow the recording first, then add space until you like the pause between lines. Keep the version where you can still hear the first word of the next line.",
   "ctas": [
     {
@@ -46,6 +47,11 @@
           "body": "Play the wetter version first this time. Match the apparent volume of the lead voice using your listening device so a louder take has less of an advantage. Write one short observation for each pass, such as ‘breath disappears’ or ‘backing voice easy to follow.’ Use your own notes rather than a percentage as the tie breaker."
         }
       ]
+    },
+    {
+      "id": "free",
+      "title": "Make Slowed and Reverb for Free",
+      "body": "You can make slowed and reverb versions of a song without paying for an editor. [Slowed and Reverb Maker](/) is a free slowed and reverb generator that runs in your browser: your file is decoded and mixed on your own device, so nothing is uploaded, and no sign-up is needed to export the finished WAV. The same music slowed and reverb maker handles one verse or a long take, so you can try a drier mix seconds after your first render."
     },
     {
       "id": "timing",
@@ -103,6 +109,14 @@
   ],
   "faq": [
     {
+      "question": "Can I make slowed and reverb for free?",
+      "answer": "Yes. [Slowed and Reverb Maker](/) is a free browser generator: the song stays on your device while you set the speed and reverb, and you can export the finished WAV without creating an account. The paid Pro plans only add saved presets and a monthly batch allowance for editors who reuse one mix across many songs."
+    },
+    {
+      "question": "What's the best free slowed and reverb generator?",
+      "answer": "We are partial to ours: [Slowed and Reverb Maker](/) pairs a speed slider with a pitch-follows toggle, sets the reverb amount by ear and keeps the bass boost already in your file, then renders the mix as a WAV in your browser. Run the verse-first workflow above on it and judge the result against the dry original."
+    },
+    {
       "question": "Can I use the same mix on several songs?",
       "answer": "Yes. Select up to ten local audio files for a shared set of settings. Each gets its own WAV. Try the busiest arrangement first, then check the sparsest one for an effect that stands out too much."
     },
@@ -130,6 +144,22 @@
     "mainEntity": {
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I make slowed and reverb for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Slowed and Reverb Maker is a free browser generator: the song stays on your device while you set the speed and reverb, and you can export the finished WAV without creating an account. The paid Pro plans only add saved presets and a monthly batch allowance for editors who reuse one mix across many songs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the best free slowed and reverb generator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We are partial to ours: Slowed and Reverb Maker pairs a speed slider with a pitch-follows toggle, sets the reverb amount by ear and keeps the bass boost already in your file, then renders the mix as a WAV in your browser. Run the verse-first workflow above on it and judge the result against the dry original."
+          }
+        },
         {
           "@type": "Question",
           "name": "Can I use the same mix on several songs?",
