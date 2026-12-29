@@ -1,8 +1,8 @@
 {
-  "/images/cut.png": {
-    "src": "/images/derived/share/cut.fbbc0af5.1200x630.jpg",
+  "/images/check.png": {
+    "src": "/images/derived/share/check.aa73e744.1200x630.jpg",
     "width": 1200,
     "height": 630,
-    "sha": "fbbc0af5d65c86c5f2aafd95ab6851721c9355b7d58e424c8c07f57dd23b8454"
+    "sha": "aa73e744af0a3a2d88ee0189087e57f1458aca254939d0f79ae893712fdb806c"
   }
 }

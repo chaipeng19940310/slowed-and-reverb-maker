@@ -20,7 +20,7 @@ export default function GuidePage({
         Skip to content
       </a>
       <SiteHeader config={config} />
-      <main id="main" className="page-shell">
+      <main id="main" className="page-shell"><article>
         <header className="doc-hero">
           <h1>{content.h1}</h1>
           <Rich text={content.heroText} className="lede" />
@@ -57,7 +57,7 @@ export default function GuidePage({
           label={openMaker?.label ?? "Open the maker"}
           line="Got the steps? Take your song to the maker and hear the reverb tail before you export."
         />
-      </main>
+      </article></main>
       <SiteFooter config={config} />
     </div>
   );

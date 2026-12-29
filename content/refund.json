@@ -1,31 +1,40 @@
 {
-  "title": "Refund Policy | Slowed and Reverb Maker",
-  "description": "Find out how to report a charge or request a refund for an undelivered purchase.",
+  "title": "Refund Policy — Slowed and Reverb Maker",
+  "description": "Refund Policy for Slowed and Reverb Maker: data practices, commitments, and how to reach the operator.",
   "h1": "Refund Policy",
-  "heroText": "Making a single mix with the free tool costs nothing. Check [pricing](/pricing/) if you see a charge you don’t recognize.",
+  "heroText": "This page states the refund policy for Slowed and Reverb Maker. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "delivery",
-      "title": "Undelivered purchases",
-      "body": "If we cannot deliver what you paid for, we will refund the purchase. This policy does not limit your rights under applicable law."
+      "id": "refund",
+      "title": "Refund",
+      "body": "7-day money-back guarantee: if you have not used Pro, request a full refund within 7 days of purchase. Cancel any time via the billing portal; cancellation runs to the end of the current billing period."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     },
     {
       "id": "request",
       "title": "Request a refund",
       "body": "Use the [contact form](/contact/) and include the receipt reference, charge date, amount and what went wrong. Never send a full card number or security code."
+    },
+    {
+      "id": "billing",
+      "title": "Billing and renewal",
+      "body": "A hosted payment provider handles your card details. Checkout shows the price and applicable taxes. You pay in advance for your chosen period. Your subscription renews until you cancel."
+    },
+    {
+      "id": "delivery",
+      "title": "Undelivered purchases",
+      "body": "If we cannot deliver what you paid for, we will refund the purchase. This policy does not limit your rights under applicable law."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Refunds",
-        "item": "https://slowed-and-reverb-maker.com/refund/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-29"
   }
 }

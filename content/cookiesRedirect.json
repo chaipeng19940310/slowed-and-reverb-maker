@@ -1,10 +1,15 @@
 {
-  "title": "Cookie Information | Slowed and Reverb Maker",
-  "description": "Inspect cookies for this site, clear stored data and ask about a browser entry.",
-  "h1": "Cookie Information",
-  "heroText": "Cookies are small entries your browser stores for a website. A WAV saved in your downloads folder is a separate file.",
+  "title": "Cookie Policy — Slowed and Reverb Maker",
+  "description": "Cookie Policy for Slowed and Reverb Maker: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Slowed and Reverb Maker. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "Essential cookies keep you signed in and help verify sign-in requests. Clearing them can sign you out. This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+    },
     {
       "id": "inspect",
       "title": "Inspect site data",
@@ -14,18 +19,17 @@
       "id": "questions",
       "title": "Ask about an entry",
       "body": "Read the [privacy policy](/privacy/) or [contact support](/contact/) with the browser name and cookie name. Leave out the cookie value because it may contain private information."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Cookies",
-        "item": "https://slowed-and-reverb-maker.com/cookies/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-29"
   }
 }

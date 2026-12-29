@@ -16,7 +16,7 @@ export default function TermsPage({
         Skip to content
       </a>
       <SiteHeader config={config} />
-      <main id="main" className="page-shell">
+      <main id="main" className="page-shell"><article>
         <header className="doc-hero">
           <h1>{content.h1}</h1>
           <Rich text={content.heroText} className="lede" />
@@ -28,7 +28,7 @@ export default function TermsPage({
           label="Back to the maker"
           line="Read enough? Put the terms to work on a track."
         />
-      </main>
+      </article></main>
       <SiteFooter config={config} />
     </div>
   );

@@ -1,10 +1,40 @@
 {
-  "title": "Privacy Policy | Slowed and Reverb Maker",
-  "description": "Read the Slowed and Reverb Maker privacy policy for local audio, support messages, account records and deletion requests.",
-  "h1": "Privacy policy",
-  "heroText": "Slowed and Reverb Maker is an independent site run by its owner. The free editor processes your selected audio in your browser.",
+  "title": "Privacy Policy — Slowed and Reverb Maker",
+  "description": "Privacy Policy for Slowed and Reverb Maker: data practices, commitments, and how to reach the operator.",
+  "h1": "Privacy Policy",
+  "heroText": "This page states the privacy policy for Slowed and Reverb Maker. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
+    {
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "Your browser processes the audio and settings you provide to make your mix. Google sign-in provides your account email for account access, receipts and notices. Stripe collects payment details at checkout to process your purchase. We process this information to provide the services you request.\n\nTo learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+    },
+    {
+      "id": "processors",
+      "title": "Processors",
+      "body": "The site stores messages and reply details so the owner can answer support requests. Account and subscription records help identify your plan and resolve billing questions. We record checkout attempts and payment status to track incomplete purchases and confirm access to Pro."
+    },
+    {
+      "id": "retention",
+      "title": "Retention",
+      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it; Account email: while the account is open, then deleted on request; Payment details: held by the payment provider, never by this site. When that period ends, the data is deleted."
+    },
+    {
+      "id": "rights-contact",
+      "title": "Rights/Contact",
+      "body": "[Contact support](/contact/) to ask what information the site holds about you, correct it or request deletion. Identify the relevant account or message without sending passwords or audio files."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    },
     {
       "id": "files",
       "title": "Local files and cookies",
@@ -15,33 +45,12 @@
           "body": "See [cookie information](/cookies/) for details about browser storage."
         }
       ]
-    },
-    {
-      "id": "data",
-      "title": "Information the site keeps",
-      "body": "The site stores messages and reply details so the owner can answer support requests. Account and subscription records help identify your plan and resolve billing questions."
-    },
-    {
-      "id": "requests",
-      "title": "Access or deletion",
-      "body": "[Contact support](/contact/) to ask what information the site holds about you, correct it or request deletion. Identify the relevant account or message without sending passwords or audio files."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Slowed and Reverb Maker",
-        "item": "https://slowed-and-reverb-maker.com/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Privacy"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-29"
   }
 }
