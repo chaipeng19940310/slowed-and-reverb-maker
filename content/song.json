@@ -13,6 +13,7 @@
   "sections": [
     {
       "id": "verse",
+      "headingId": "song",
       "title": "Pick two nearby kicks",
       "body": "Start with a verse where you can hear the low thump of the drum under a voice. A quiet intro can make a roomy mix sound clear even when the drums later run together.",
       "steps": [
@@ -36,6 +37,7 @@
     },
     {
       "id": "pitch",
+      "headingId": "timing",
       "title": "Set the pace first",
       "body": "Try 0.85× with no added reverb. When pitch follows playback speed, slowing the song also lowers the notes, so judge the sound of the voice before adding space.",
       "steps": [
@@ -55,6 +57,7 @@
     },
     {
       "id": "listen",
+      "headingId": "problems",
       "title": "Compare three reverb amounts",
       "body": "Keep the same speed, headphones and listening volume for all three passes. Start a line early each time so the sound leading into the first drum hit has time to build up.",
       "steps": [
@@ -82,6 +85,7 @@
     },
     {
       "id": "check",
+      "headingId": "verify",
       "title": "Check the saved mix",
       "body": "Download the WAV and give it a name that records your chosen speed and reverb amount. Keep the original separate so you can make another version without slowing the same audio twice.",
       "steps": [
@@ -109,5 +113,23 @@
     "@type": "Article",
     "headline": "Song guide: How to make a song slowed and reverb",
     "url": "https://slowed-and-reverb-maker.com/make-a-song-slowed-and-reverb/"
-  }
+  },
+  "faq": [
+    {
+      "question": "Can I use the same mix on several songs?",
+      "answer": "Yes. Select up to ten local audio files for a shared set of settings. Each gets its own WAV. Try the busiest arrangement first, then check the sparsest one for an effect that stands out too much."
+    },
+    {
+      "question": "What if my song has no vocals?",
+      "answer": "Use a short melody with a rest. A plucked string followed by a sustained chord works well because you can hear where the first sound gives way to the second."
+    },
+    {
+      "question": "Why does my phone sound different from my headphones?",
+      "answer": "Small phone speakers can make low notes harder to hear. Check the rhythm against a higher sound like a handclap before deciding that a bass note is missing from the file."
+    },
+    {
+      "question": "Can I post my edit publicly?",
+      "answer": "Check that your permission covers sharing the edited recording on the intended platform. Permission for private practice alone does not grant distribution rights."
+    }
+  ]
 }

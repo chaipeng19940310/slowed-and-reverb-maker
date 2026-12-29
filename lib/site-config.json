@@ -271,7 +271,7 @@
     },
     {
       "path": "/cookies/",
-      "contentKey": "cookiesRedirect",
+      "contentKey": "cookies",
       "title": "Cookie Information | Slowed and Reverb Maker",
       "description": "Inspect cookies for this site, clear stored data and ask about a browser entry.",
       "index": false,
