@@ -1,8 +1,8 @@
 {
-  "title": "Slowed and Reverb Maker Pricing",
-  "description": "Compare Slowed and Reverb Maker pricing for monthly and yearly Pro plans, saved presets and batch exports.",
-  "h1": "Slowed and Reverb Maker Pricing",
-  "heroText": "Compare Slowed and Reverb Maker pricing if you reuse a favorite mix across several songs.",
+  "title": "Slowed and Reverb Maker Pricing | Free and Pro",
+  "description": "Compare Slowed and Reverb Maker pricing for individual songs and batch exports. See monthly and yearly billing, preset storage and refund terms.",
+  "h1": "Slowed and Reverb Maker pricing",
+  "heroText": "Choose Free for an individual edit or Pro for a collection of songs.",
   "ctas": [
     {
       "label": "Make a free WAV",
@@ -14,146 +14,96 @@
     {
       "id": "plans",
       "title": "Monthly or yearly",
-      "body": "Try a mix before you subscribe.",
+      "body": "Try your sound before paying.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. Adjust speed and reverb, compare the original with your mix and download a WAV for each of up to 10 files per export."
+          "body": "$0. Adjust speed and reverb, compare the original with your mix and download a WAV."
         },
         {
           "title": "Pro",
-          "body": "$4.99 a month. Reuse your settings across songs. 10 files per export, 100 batch exports per month, 30 saved presets."
+          "body": "$4.99 a month. Reuse settings across 10 files per export. Includes 30 preset slots, 100 batch exports per month and 1000 batch WAVs per month."
         },
         {
           "title": "Pro (yearly)",
-          "body": "$4.16/month equivalent. Save 17%, billed $49.90 yearly. Reuse your settings across songs. 10 files per export, 100 batch exports per month, 30 saved presets."
+          "body": "$4.16/month equivalent, billed $49.90 yearly. Save 17%. Includes 10 files per export, 30 preset slots, 100 batch exports per month and 1000 batch WAVs per month."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "Compare billing commitments",
-      "body": "Choose how far ahead to pay.",
+      "title": "Compare workflows",
+      "body": "Both Pro billing options include the same tools.",
       "table": {
-        "caption": "Pro payment schedule",
+        "caption": "Editing and export options",
         "columns": [
-          "Commitment",
-          "Monthly",
-          "Yearly"
+          "Limit",
+          "Free",
+          "Pro"
         ],
         "rows": [
           {
             "cells": [
-              "Payments over a full year",
-              "12",
-              "1"
+              "Files per export",
+              "1",
+              "10"
             ],
             "status": "unconfirmed",
-            "recordKey": "payments",
-            "observedAt": "2026-12-26"
+            "recordKey": "files"
           },
           {
             "cells": [
-              "Cost over a full year",
-              "$59.88",
-              "$49.90"
+              "Preset slots",
+              "None",
+              "30"
             ],
             "status": "unconfirmed",
-            "recordKey": "total",
-            "observedAt": "2026-12-26"
+            "recordKey": "slots"
+          },
+          {
+            "cells": [
+              "Batch exports per month",
+              "None",
+              "100"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "batches"
+          },
+          {
+            "cells": [
+              "Batch WAVs per month",
+              "None",
+              "1000"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "wavs"
           }
-        ],
-        "lastCheckedAt": "2026-12-26"
+        ]
       }
     },
     {
       "id": "faq",
-      "title": "Billing and refunds",
-      "body": "Keep your receipt for billing questions."
+      "title": "Billing questions",
+      "body": "See the [terms of service](/terms/) for subscription conditions."
     }
   ],
   "faq": [
     {
-      "question": "Does annual billing pool my batch allowance?",
-      "answer": "No. The batch allowance applies each month, even when you pay up front."
+      "question": "When do I pay?",
+      "answer": "You pay at checkout and again at the selected interval unless you cancel."
     },
     {
       "question": "How do I stop renewal?",
-      "answer": "Cancel your subscription in your account before the next billing date. For help, use the [contact form](/contact/)."
+      "answer": "Cancel in your account before renewal. If you cannot access your subscription, [contact support](/contact/)."
     },
     {
-      "question": "Does cancellation refund a payment?",
-      "answer": "Cancellation stops future charges. For a payment already made, check eligibility and request instructions in the [refund policy](/refund/)."
+      "question": "Can I request a refund?",
+      "answer": "Yes. Check the [refund policy](/refund/) for eligibility and request instructions. Cancelling alone does not request a refund."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Slowed and Reverb Maker",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "4.99",
-            "priceCurrency": "USD",
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "billingDuration": "P1M",
-              "price": "4.99",
-              "priceCurrency": "USD"
-            }
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro (yearly)",
-            "price": "49.90",
-            "priceCurrency": "USD",
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "billingDuration": "P1Y",
-              "price": "49.90",
-              "priceCurrency": "USD"
-            }
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Does annual billing pool my batch allowance?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The batch allowance applies each month, even when you pay up front."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I stop renewal?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Cancel your subscription in your account before the next billing date. For help, use the contact form."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does cancellation refund a payment?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Cancellation stops future charges. For a payment already made, check eligibility and request instructions in the refund policy."
-            }
-          }
-        ]
-      },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -166,8 +116,36 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Pricing",
-            "item": "https://slowed-and-reverb-maker.com/pricing/"
+            "name": "Pricing"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When do I pay?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You pay at checkout and again at the selected interval unless you cancel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I stop renewal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel in your account before renewal. If you cannot access your subscription, contact support."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I request a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Check the refund policy for eligibility and request instructions. Cancelling alone does not request a refund."
+            }
           }
         ]
       }

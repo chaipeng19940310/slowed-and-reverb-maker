@@ -1,0 +1,31 @@
+{
+  "title": "Cookie Information | Slowed and Reverb Maker",
+  "description": "Inspect cookies for this site, clear stored data and ask about a browser entry.",
+  "h1": "Cookie Information",
+  "heroText": "Cookies are small entries your browser stores for a website. A WAV saved in your downloads folder is a separate file.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "inspect",
+      "title": "Inspect site data",
+      "body": "Open your browser’s privacy settings and search site data for slowed-and-reverb-maker.com. Check the listed domain before clearing an entry so you leave other sites alone."
+    },
+    {
+      "id": "questions",
+      "title": "Ask about an entry",
+      "body": "Read the [privacy policy](/privacy/) or [contact support](/contact/) with the browser name and cookie name. Leave out the cookie value because it may contain private information."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Cookies",
+        "item": "https://slowed-and-reverb-maker.com/cookies/"
+      }
+    ]
+  }
+}

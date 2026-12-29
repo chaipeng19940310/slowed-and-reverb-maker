@@ -1,43 +1,42 @@
 {
-  "title": "Slowed and Reverb Maker | Contact",
-  "description": "Contact the site owner about a mix, request a feature, ask about a charge or request deletion of personal data.",
-  "h1": "Contact",
-  "heroText": "Use this form to write to the owner of Slowed and Reverb Maker. Include a reply address. There’s no fixed response time.",
+  "title": "Contact Support | Slowed and Reverb Maker",
+  "description": "Contact Slowed and Reverb Maker about audio problems, feature requests, billing or personal data.",
+  "h1": "Contact support",
+  "heroText": "Use this form to write to the site owner. Include a reply address. There’s no fixed response time.",
   "ctas": [],
   "sections": [
     {
-      "id": "sound",
-      "title": "Report a sound problem",
-      "body": "Give the input format, speed, reverb amount and timestamp. Describe what you expected and what you heard instead, including whether the problem occurs in the dry mix (0% added reverb), the preview or the downloaded WAV."
-    },
-    {
-      "id": "requests",
-      "title": "Other requests",
-      "body": "Choose the subject that fits your message. Leave out passwords and card details.",
+      "id": "audio",
+      "title": "Audio and feature requests",
+      "body": "For a playback or export problem, describe the source format, device, speed, reverb amount, expected sound and actual result. For a feature request, explain the edit you couldn’t complete.",
       "items": [
         {
-          "title": "Feature suggestion",
-          "body": "Describe the edit you couldn’t finish and the result you wanted."
-        },
-        {
-          "title": "Billing",
-          "body": "Include your plan, charge date and receipt reference. For a disputed payment, see [refund requests](/refund/)."
-        },
-        {
-          "title": "Privacy or deletion",
-          "body": "Identify the record, such as a previous message, and say what you want reviewed or deleted."
+          "title": "Music rights",
+          "body": "Support cannot grant permission to remix someone else’s recording."
         }
       ]
     },
     {
-      "id": "licenses",
-      "title": "Music permissions",
-      "body": "The site owner can’t grant rights to someone else’s music. Ask the rights holder about your intended use."
+      "id": "records",
+      "title": "Billing and privacy",
+      "body": "For a charge, include the [plan](/pricing/), date and receipt reference, never card details. For a [privacy request](/privacy/), identify the record you want to access or delete."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact"
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Slowed and Reverb Maker",
+        "item": "https://slowed-and-reverb-maker.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Contact"
+      }
+    ]
   }
 }

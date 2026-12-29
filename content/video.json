@@ -1,0 +1,97 @@
+{
+  "title": "How to Sync Slowed Audio to Video | Slowed and Reverb Maker",
+  "description": "Learn how to sync slowed audio to video using two visible cues, calculate the new timing at 0.85× and leave room for the last note to fade.",
+  "h1": "How to Sync Slowed Audio to Video",
+  "heroText": "Here’s how to sync slowed audio to video: match a sound to the frame that produced it, then check a second moment near the end before you cut the footage.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "prepare",
+      "title": "Prepare a reference track",
+      "body": "Use a video editor for the picture and [Slowed and Reverb Maker](/) for the soundtrack. Start with a copy of your project so you can return to the original timing.",
+      "steps": [
+        {
+          "title": "Choose what should move",
+          "body": "For a filmed performance, keep the hands and the music together by slowing the picture too. For a travel montage, keep people walking at normal speed and move the cuts between shots instead."
+        },
+        {
+          "title": "Save the original sound",
+          "body": "If the sound comes from the camera, save the audio separately in your editor. Include any quiet lead-in before the music starts. Write down where the camera clip begins on the project timeline."
+        },
+        {
+          "title": "Make the replacement",
+          "body": "Use the local audio file to make a slowed mix. For help choosing the amount of space around each note, see [how to make a song slowed and reverb](/make-a-song-slowed-and-reverb/). Note the playback speed and download the WAV."
+        }
+      ]
+    },
+    {
+      "id": "sync",
+      "title": "Calculate the new timing",
+      "body": "Measure from the start of the sound file, not the start of the project. Divide the original elapsed time by the speed multiplier to find where a sound falls in the new recording.",
+      "steps": [
+        {
+          "title": "Mark a clear impact",
+          "body": "Imagine a close shot of a drummer. Step through the original footage until the stick touches the rim. Mark that frame and find the sharp rise in the audio waveform, the drawing of the sound below the clip. The tallest peak may come slightly later than the initial click."
+        },
+        {
+          "title": "Work out the interval",
+          "body": "Suppose the first tap comes at 1.70 seconds and another at 8.50 seconds. At 0.85× they fall at 2.00 and 10.00 seconds. That gives you eight seconds of picture between the taps. If you trimmed the lead-in, the gap still holds even though the individual times change."
+        },
+        {
+          "title": "Place the new track",
+          "body": "For this performance, set the original video to 85% speed. Mute its camera sound and put the replacement underneath at normal speed. Applying the slowdown to the imported mix would stretch it twice. If the first contact now appears at project time 00:05, start the mix at 00:03."
+        },
+        {
+          "title": "Diagnose a mismatch",
+          "body": "Look for the later contact at 00:13. If both taps sound equally late, slide the whole audio clip earlier by that delay. If only the later tap misses, check the video speed and look for missing frames around any edits. A sudden jump after a cut points to a change in clip length there."
+        }
+      ]
+    },
+    {
+      "id": "cuts",
+      "title": "Finish the edit",
+      "body": "For a montage, use the new soundtrack as a ruler. Keep it in place while you adjust the shots above it.",
+      "steps": [
+        {
+          "title": "Pick a landing frame",
+          "body": "Try a skateboard landing on a kick drum. Mark the beat and line up the frame where the wheels meet the ground. Let the jump begin in the previous musical phrase so the viewer can follow the motion."
+        },
+        {
+          "title": "Protect the ending",
+          "body": "The reverb tail can continue after the last visible movement. Hold the final frame or add a closing shot while the sound fades. Set the end of the video export beyond the last sound you want to keep."
+        },
+        {
+          "title": "Review the finished file",
+          "body": "Play the exported video outside the editor. Listen through the transition into the final shot for a click or an abrupt drop to silence. If the ending feels rushed, borrow time from a static opening title rather than squeezing the entire soundtrack into a shorter space."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What if my timeline shows frames instead of decimals?",
+      "answer": "Multiply the fractional part of a second by the project frame rate. At 30 frames per second, 0.4 seconds takes 12 frames."
+    },
+    {
+      "question": "Can I keep a voiceover at its original pitch?",
+      "answer": "Keep the narration on a separate track outside the music mix. Record it against the finished picture so the pauses fit the new scene lengths."
+    },
+    {
+      "question": "Why do I hear a delay only on wireless headphones?",
+      "answer": "Wireless playback can add a delay. Try the device speaker before changing the edit."
+    },
+    {
+      "question": "Where should captions go?",
+      "answer": "Time each caption to the spoken phrase in the final soundtrack. Split a long line at a natural pause so the next thought stays off screen until it begins."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Sync Slowed Audio to Video",
+    "author": {
+      "@type": "Organization",
+      "name": "Slowed and Reverb Maker"
+    }
+  }
+}
