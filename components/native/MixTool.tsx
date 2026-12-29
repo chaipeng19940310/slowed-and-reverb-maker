@@ -64,8 +64,8 @@ function stemOf(name: string): string {
 }
 
 // A clip this short ends before a visitor can reach the pause button, so the
-// original audition repeats until paused. Songs and the mix (with its reverb
-// tail) keep their natural end.
+// source length determines repeat for both auditions. Loop the entire active
+// buffer, including the rendered tail; never repeat samples in the export.
 const SHORT_CLIP_REPEAT_SECONDS = 10;
 
 export function encodeWav(buffer: PCM): Blob {
@@ -293,6 +293,8 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
 
   const busy = phase === "decoding" || phase === "rendering" || phase === "encoding";
 
+  const repeats = !!buffer && buffer.duration > 0 && buffer.duration < SHORT_CLIP_REPEAT_SECONDS;
+
   const stopPlayback = useCallback(() => {
     const old = current.current;
     current.current = null;
@@ -303,6 +305,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
   }, []);
 
   useEffect(() => () => {
+    ++renderAbort.current;
     stopPlayback();
     void ctxRef.current?.close().catch(() => {});
     ctxRef.current = null;
@@ -318,10 +321,8 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
     offsetRef.current = start;
     setPosition(start);
     setSelected(who);
-    const repeats = who === "original" && active.duration > 0 && active.duration < SHORT_CLIP_REPEAT_SECONDS;
     const next: Session = { who, time: () => start, dispose: () => {} };
     current.current = next;
-    setSession(next);
     const ended = () => {
       if (current.current !== next) return;
       stopPlayback();
@@ -335,6 +336,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
     };
     const started = () => {
       if (current.current !== next) return;
+      setSession(next);
       next.timer = window.setInterval(() => {
         if (current.current === next) setPosition(next.time());
       }, 80);
@@ -359,13 +361,20 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
         // may have needed the software decoder, so fall back to a WAV of it.
         const url = URL.createObjectURL(encodeWav(active));
         next.dispose = () => {
-          media.onended = media.onerror = null;
+          media.onpause = media.onended = media.onerror = null;
           media.pause();
           media.removeAttribute("src");
           media.load();
           URL.revokeObjectURL(url);
         };
         media.onended = ended;
+        media.onpause = () => {
+          if (current.current !== next || !media.paused) return;
+          if (media.ended) return ended();
+          offsetRef.current = media.currentTime;
+          setPosition(media.currentTime);
+          stopPlayback();
+        };
         media.onerror = failed;
         if (repeats) media.loop = true;
         media.src = url;
@@ -394,7 +403,7 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
         : () => start + ctx.currentTime - at;
       void ctx.resume().then(started, fallback);
     } catch { fallback(); }
-  }, [buffer, rendered, selected, stopPlayback]);
+  }, [buffer, rendered, repeats, selected, stopPlayback]);
 
   const pause = useCallback(() => {
     const active = current.current;
@@ -525,7 +534,11 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
   // A settings change may replace a playing mix, never an original audition.
   const resumeMix = useRef(false);
   useEffect(() => {
-    if (current.current?.who !== "mix") return;
+    if (current.current?.who !== "mix" && !resumeMix.current) {
+      // Supersede an in-flight render even if playback hasn't started yet.
+      if (phase === "rendering" || phase === "encoding") void runRender();
+      return;
+    }
     pause();
     resumeMix.current = true;
     void runRender();
@@ -626,8 +639,8 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
               <span aria-hidden="true">{session?.who === "original" ? "❚❚" : "▶"}</span>{" "}
               {session?.who === "original" ? "Pause original" : "Play original"}
             </button>)}
-          {buffer && buffer.duration > 0 && buffer.duration < SHORT_CLIP_REPEAT_SECONDS && (
-            <p className="format-hint">Short clip — the original plays on repeat until you pause it.</p>
+          {repeats && (
+            <p className="format-hint">Short clip — both previews repeat until paused. The mix plays its full tail each time. Downloads play once.</p>
           )}
           {playError && (
             <p className="form-error" role="alert" data-shipsite-error>
@@ -808,12 +821,14 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
               type="button"
               className="btn btn-primary play-btn"
               data-shipsite-play="mix"
+              aria-label={session?.who === "mix" ? "Pause" : t.playLabel}
               onClick={() => {
                 if (session?.who === "mix") pause();
                 else play("mix");
               }}
             >
-              {session?.who === "mix" ? `❚❚ ${t.pauseLabel}` : `▶ ${t.playLabel}`}
+              <span aria-hidden="true">{session?.who === "mix" ? "❚❚" : "▶"}</span>{" "}
+              <span>{session?.who === "mix" ? "Pause" : t.playLabel}</span>
             </button>
             <span className="result-time">{formatTime(position)} / {formatTime(total)}</span>
           </div>
