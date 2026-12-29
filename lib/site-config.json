@@ -75,7 +75,7 @@
     {
       "path": "/make-video-slowed-and-reverb/",
       "contentKey": "video",
-      "title": "How to Sync Slowed Audio to Video | Slowed and Reverb Maker",
+      "title": "How to Make Video Slowed and Reverb Edits: Audio Sync Guide",
       "description": "Learn how to sync slowed audio to video using two visible cues, calculate the new timing at 0.85× and leave room for the last note to fade.",
       "index": true,
       "canonical": "/make-video-slowed-and-reverb/",
