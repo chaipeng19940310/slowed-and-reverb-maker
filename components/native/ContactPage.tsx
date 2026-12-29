@@ -30,12 +30,12 @@ export default function ContactPage({
           <aside className="contact-aside">
             {content.sections.map((section) => (
               <section key={section.id} id={section.id}>
-                <h2>{section.title}</h2>
-                {section.body ? <Rich text={section.body} /> : null}
+                <h2 id={section.headingId}>{section.title}</h2>
+                {section.body ? <div id={section.id === "audio" ? "requests" : undefined}><Rich text={section.body} /></div> : null}
                 {section.items?.length ? (
                   <ul className="doc-points">
                     {section.items.map((item) => (
-                      <li key={item.title}>
+                      <li key={item.title} id={item.id}>
                         <h3>{item.title}</h3>
                         <Rich text={item.body} />
                       </li>

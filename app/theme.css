@@ -73,7 +73,7 @@ img, svg { max-width: 100%; }
   max-width: var(--content-width);
   margin: 0 auto;
   padding: 10px 24px;
-  display: flex;
+  display: flex; flex-wrap: wrap;
   align-items: center;
   gap: 20px;
 }
@@ -81,7 +81,7 @@ img, svg { max-width: 100%; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-width: 0;
+  flex-shrink: 0;
   color: var(--ink);
   text-decoration: none;
   font-weight: 700;
@@ -180,8 +180,8 @@ img, svg { max-width: 100%; }
 }
 
 @media (max-width: 700px) {
-  .shell-header-inner { flex-wrap: wrap; padding: 10px 16px; gap: 8px 14px; align-items: center; }
-  .shell-brand { min-width: 0; }
+  .shell-header-inner { padding: 10px 16px; gap: 8px 14px; align-items: center; }
+  .shell-brand { min-width: 0; flex-shrink: 1; }
   .shell-brand b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .shell-header-end { margin-left: auto; min-width: 0; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
   /* the nav drops to its own full-width line and scrolls sideways, never off-screen */

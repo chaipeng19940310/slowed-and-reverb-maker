@@ -1,4 +1,5 @@
 {
+  "updated": "2026-12-29",
   "title": "Slowed and Reverb Maker | Free WAV Download",
   "description": "Use Slowed and Reverb Maker free to slow one track, compare the original with your mix, and download a WAV with the full reverb tail.",
   "h1": "Slowed and Reverb Maker",
@@ -18,6 +19,7 @@
   "sections": [
     {
       "id": "tool",
+      "headingId": "limits",
       "title": "Start with your recording",
       "body": "Choose a file saved on your device. A link to a streaming playlist won’t work here.",
       "items": [
@@ -37,6 +39,7 @@
     },
     {
       "id": "compare",
+      "headingId": "example",
       "title": "Can you hear both kicks?",
       "body": "Play the original and pick two nearby hits of the kick drum, the low thump under the beat. Choose a pair where a bass note holds steady across both hits.",
       "steps": [
@@ -60,6 +63,7 @@
     },
     {
       "id": "tail",
+      "headingId": "ending",
       "title": "Listen past the last note",
       "body": "The reverb tail is the sound that lingers after the music stops. Let the preview play all the way through it before deciding how much space you want around the track.",
       "items": [
@@ -79,6 +83,7 @@
     },
     {
       "id": "reopen",
+      "headingId": "save",
       "title": "Check the saved mix",
       "body": "Open the downloaded file in a separate player at normal speed. Playing it back slowly a second time can make a good export sound wrong.",
       "steps": [
@@ -102,6 +107,7 @@
     },
     {
       "id": "again",
+      "headingId": "return",
       "title": "Try your own track",
       "body": "[Choose an audio file](#tool)"
     }

@@ -7,10 +7,12 @@
   "sections": [
     {
       "id": "audio",
+      "headingId": "sound",
       "title": "Audio and feature requests",
       "body": "For a playback or export problem, describe the source format, device, speed, reverb amount, expected sound and actual result. For a feature request, explain the edit you couldn’t complete.",
       "items": [
         {
+          "id": "licenses",
           "title": "Music rights",
           "body": "Support cannot grant permission to remix someone else’s recording."
         }

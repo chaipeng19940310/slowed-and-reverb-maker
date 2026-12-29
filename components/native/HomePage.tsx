@@ -16,7 +16,7 @@ function Section({ section, credit }: { section: PageContent["sections"][number]
   return (
     <section id={section.id} className="section">
       <div className="section-inner">
-        <h2>{section.title}</h2>
+        <h2 id={section.headingId}>{section.title}</h2>
         {section.body ? <Rich text={section.body} /> : null}
         {section.image ? (
           <figure className="section-figure">
@@ -111,12 +111,10 @@ export default function HomePage({
           intro={<Rich text={content.heroText} className="lede" />}
         >
           <SingleMixTool t={t} onFileLoaded={() => setFileLoaded(true)} />
-          {!content.sections.some(section => section.id === "duration") ? (
-            <div className="batch-wrap" data-batch-section>
-              <h2 className="batch-heading">{t.batchChoose}</h2>
-              <BatchMixTool t={t} />
-            </div>
-          ) : null}
+          <div className="batch-wrap" data-batch-section>
+            <h2 className="batch-heading">{t.batchChoose}</h2>
+            <BatchMixTool t={t} />
+          </div>
         </HeroTool>
         {[...content.sections].flatMap(section => section.id === "return" && !faqSection && faq.length ? [{id:"faq",title:t.questionsTitle,body:""}, section] : [section]).map((section) =>
           section.id === "faq" ? (

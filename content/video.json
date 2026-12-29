@@ -49,6 +49,7 @@
     },
     {
       "id": "cuts",
+      "headingId": "ending",
       "title": "Finish the edit",
       "body": "For a montage, use the new soundtrack as a ruler. Keep it in place while you adjust the shots above it.",
       "steps": [
