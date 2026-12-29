@@ -68,3 +68,6 @@ body p { text-wrap:pretty }
   .tool-card[data-phase=ready] .drop-text {max-width:32ch;overflow-wrap:anywhere}
   .tool-card[data-phase=ready] .setting.presets {flex:1 1 300px}
 }
+
+html body { --text:var(--ink); color:var(--ink); }
+main p a, main li a { text-decoration:underline; }

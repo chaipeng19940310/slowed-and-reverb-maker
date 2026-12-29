@@ -1,130 +1,169 @@
 {
-  "title": "Slowed and Reverb Maker | Free WAV Export",
-  "description": "Use Slowed and Reverb Maker to adjust your audio, hear the full reverb tail, and export a WAV. Single-file edits are free, with no account needed.",
-  "updated": "2026-12-26",
+  "title": "Slowed and Reverb Maker | Free WAV Download",
+  "description": "Use Slowed and Reverb Maker free to slow one track, compare the original with your mix, and download a WAV with the full reverb tail.",
   "h1": "Slowed and Reverb Maker",
-  "heroText": "Use Slowed and Reverb Maker to slow a track, add a little room sound and download the mix as a WAV. Editing one file at a time is free, with no account needed.",
+  "heroText": "Slowed and Reverb Maker lets you slow one track at a time and download the mix as a WAV for free, without signing in. If your recording already has a bass boost, the editor adds no extra bass gain.",
   "ctas": [
     {
-      "label": "Make my mix",
+      "label": "Choose an audio file",
       "href": "/#tool",
       "primary": true
+    },
+    {
+      "label": "Find the beat in your song",
+      "href": "/make-a-song-slowed-and-reverb/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "tool",
-      "title": "Make your mix",
-      "body": "Choose a WAV or MP3 from your device, or try the example first. Slowed and Reverb Maker processes the recording in your browser without uploading it.",
-      "steps": [
-        {
-          "title": "Pick a familiar sound",
-          "body": "Listen to the original audio and pick a moment you can find again by ear, like the first word after a drum fill.\n\nUse that cue rather than the clock when comparing versions."
-        },
-        {
-          "title": "Find the pace",
-          "body": "Start with the reverb amount at zero. Try a slower playback speed and tap along for a whole phrase.\n\nIf you keep getting ahead of the singer, bring the speed closer to 1× before adding any space."
-        },
-        {
-          "title": "Listen for the room",
-          "body": "Raise the reverb and wait for the new mix to finish rendering. Listen for a soft wash of sound behind the voice.\n\nIf a quiet breath now sounds as prominent as the next word, back off a little."
-        }
-      ]
-    },
-    {
-      "id": "example",
-      "title": "From 120 to 102 BPM",
-      "body": "Try the example at 0.85× speed and 55% reverb. For a timing check of your own, imagine a steady drum recording at 120 beats per minute (BPM).",
-      "steps": [
-        {
-          "title": "Count five beats",
-          "body": "Start counting on a strong beat and stop as the fifth beat begins.\n\nThat gives you four gaps, each half a second long, for a total of two seconds in the source."
-        },
-        {
-          "title": "Work out the new spacing",
-          "body": "Multiply the original tempo by 0.85 to get 102 BPM.\n\nDivide the two seconds by the same factor to get about 2.35 seconds between the first and fifth beats in the slower version. Use that gap to [match two beats to video](/make-video-slowed-and-reverb/)."
-        },
-        {
-          "title": "Check the starting points",
-          "body": "Time each beat from the instant the drumstick lands, even if you can still hear the previous hit.\n\nThese figures describe the rhythm in this calculation, not a measurement of the example file. For a deadline or a fixed running time, [estimate your song length](/slow-and-reverb-generator/)."
-        }
-      ]
-    },
-    {
-      "id": "ending",
-      "title": "Hear the last hit",
-      "body": "A hard stop makes it easy to hear the reverb tail, the sound that lingers after the last note. Play the mix all the way through before deciding how much of that fade you want.",
+      "title": "Start with your recording",
+      "body": "Choose a file saved on your device. A link to a streaming playlist won’t work here.",
       "items": [
         {
-          "title": "A sharp ending",
-          "body": "If the song ends on a single clap, listen for the point where the clap gives way to the room. A long ring can soften a stop that was meant to sound abrupt."
+          "title": "Which copy?",
+          "body": "For a track with an existing bass boost, choose the heavier version so you can judge how the effect works with the bass you want to keep."
         },
         {
-          "title": "A slow fade",
-          "body": "If the music already fades gradually, listen for the last instrument you can identify. Try less reverb if the melody disappears while the backing sound is still strong."
+          "title": "Source quality",
+          "body": "Listen for crackles in the loudest passage first. If you hear them in an MP3 but have a clean copy from the recording session, start with that copy instead."
         },
         {
-          "title": "A song with no pauses",
-          "body": "In a dense arrangement, listen where the chorus drops back to a verse. For help judging a voice against the instruments, [follow the song guide](/make-a-song-slowed-and-reverb/)."
+          "title": "How long will it play?",
+          "body": "Divide the original length by the playback speed. For example, 102 seconds at 0.85× becomes 120 seconds before any extra sound at the end."
         }
       ]
     },
     {
-      "id": "limits",
-      "title": "What changes together",
-      "body": "The settings apply to the whole recording. You can’t stretch a verse while keeping the chorus at its old pace, or add space to a guitar without affecting the drums behind it.",
-      "items": [
-        {
-          "title": "Low notes",
-          "body": "On a bass-boosted track, the extra bass is already in the file. If you want a lighter starting point, choose an earlier version of the recording before the bass was raised."
-        },
-        {
-          "title": "Pitch and speed",
-          "body": "When pitch follows speed, slowing the track lowers the notes too. If you plan to sing along, check the lowest line in the verse against your comfortable range."
-        },
-        {
-          "title": "Several files",
-          "body": "For a set of recordings that need identical settings, [compare batch export plans](/pricing/). Pro handles up to ten files per export and gives you a separate mix for each one."
-        }
-      ]
-    },
-    {
-      "id": "save",
-      "title": "Check the saved file",
-      "body": "The download includes the full fade, so leave room for it when placing the mix next to another sound. Keep the source recording separate in case you want a different take later.",
+      "id": "compare",
+      "title": "Can you hear both kicks?",
+      "body": "Play the original and pick two nearby hits of the kick drum, the low thump under the beat. Choose a pair where a bass note holds steady across both hits.",
       "steps": [
         {
-          "title": "Name the take",
-          "body": "Add the speed and reverb percentage to the filename before you make another version. If you change how pitch behaves between takes, include that detail too so you can tell the files apart tomorrow."
+          "title": "Find the second hit",
+          "body": "Tap along once, then listen without tapping. Can you hear a short knock at the start of the second hit? If you’re guessing where it falls, try the [song guide](/make-a-song-slowed-and-reverb/)."
         },
         {
-          "title": "Open it outside the browser",
-          "body": "Use a music player at normal speed with repeat off. If the saved take seems slower than the preview, check whether the player has kept a reduced listening speed from an earlier session."
+          "title": "0% reverb: speed alone",
+          "body": "Keep all three mixes at 0.85× with pitch following speed, so the notes sound lower. Start listening at the same cue each time, like the word before the first hit. Note whether the beats already blend together without reverb."
         },
         {
-          "title": "Check the handoff",
-          "body": "For a video, play across the cut into the next scene. If the music spills over a line of dialogue, [check the timing against your clip](/make-video-slowed-and-reverb/) before trimming the ending."
+          "title": "15% reverb: the gap",
+          "body": "Listen for the first thump to soften enough that you can tell exactly when the next one starts. Keep the listening volume steady."
+        },
+        {
+          "title": "55% reverb: the contrast",
+          "body": "Do you hear one long rumble instead of two knocks? If you lose the second knock here but like the fuller sound, try a setting between the last two amounts after the comparison."
         }
       ]
     },
     {
-      "id": "return",
-      "title": "Ready for your track?",
-      "body": "[Make my mix](#tool)"
+      "id": "tail",
+      "title": "Listen past the last note",
+      "body": "The reverb tail is the sound that lingers after the music stops. Let the preview play all the way through it before deciding how much space you want around the track.",
+      "items": [
+        {
+          "title": "A quiet ending",
+          "body": "Listen to the last syllable fade. If you can still hear the room after the voice disappears, decide whether that sound suits the pause you want before the next song."
+        },
+        {
+          "title": "A sharp stop",
+          "body": "For a sudden ending on a drum hit, try less reverb if the final beat seems to trail off instead of landing firmly."
+        },
+        {
+          "title": "A cut to picture",
+          "body": "If the scene ends on that beat, leave room for the fade under the next shot. Use the [video sync guide](/make-video-slowed-and-reverb/) to check the timing against your edit."
+        }
+      ]
+    },
+    {
+      "id": "reopen",
+      "title": "Check the saved mix",
+      "body": "Open the downloaded file in a separate player at normal speed. Playing it back slowly a second time can make a good export sound wrong.",
+      "steps": [
+        {
+          "title": "Identify your take",
+          "body": "Give each version a name that includes the song, speed and reverb amount, such as NightWalk-085-15.wav. If two downloads have similar names, check the save time before you listen."
+        },
+        {
+          "title": "Match the listening conditions",
+          "body": "Use the same headphones for both plays. Turn off any extra sound effects in the player, then compare the saved track with the preview at a similar loudness."
+        },
+        {
+          "title": "Check three points",
+          "body": "Listen for the first word, the gap between your chosen drum hits and the point where the ending falls silent. If only the ending sounds short, check whether your player blends the end of one song into the next."
+        },
+        {
+          "title": "Report a difference",
+          "body": "If the difference persists, use the [contact form](/contact/). Include your device, browser, source file type, settings and the time where the saved sound differs from what you expected."
+        }
+      ]
+    },
+    {
+      "id": "again",
+      "title": "Try your own track",
+      "body": "[Choose an audio file](#tool)"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does my recording leave my device?",
+      "answer": "No. Your browser processes the audio on your device. The [privacy policy](/privacy/) explains how the site handles information you send separately, such as a support message."
+    },
+    {
+      "question": "Can I release my edit commercially?",
+      "answer": "Only if you have the necessary rights to the music and recording. Check that any permission covers adaptations and commercial distribution in the places you plan to publish. See the [terms of service](/terms/) for your responsibilities."
+    },
+    {
+      "question": "How can I try the same sound on another track?",
+      "answer": "Write down both settings and use them as a starting point on the next recording. For a way to keep settings for later, compare the [Pro options](/pricing/) and read the [refund policy](/refund/) before buying."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Slowed and Reverb Maker",
-    "url": "https://slowed-and-reverb-maker.com/",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Web browser",
-    "offers": {
-      "@type": "Offer",
-      "name": "Single-file edit",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Slowed and Reverb Maker",
+        "url": "https://slowed-and-reverb-maker.com/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does my recording leave my device?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your browser processes the audio on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I release my edit commercially?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only if you have the necessary rights to the music and recording."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I try the same sound on another track?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write down both settings and use them as a starting point on the next recording."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

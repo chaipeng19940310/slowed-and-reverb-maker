@@ -1,0 +1,39 @@
+{
+  "title": "Slow and Reverb Generator | Slowed and Reverb Maker",
+  "description": "Compare reverb amounts on an already bass-heavy recording and listen for the next kick before saving your mix.",
+  "h1": "Slow and Reverb Generator",
+  "heroText": "Start with a file that already has a bass boost. Listen for the next kick drum without adding any more bass gain.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "listen",
+      "title": "Compare three reverb amounts",
+      "body": "Try a passage with two close kicks at 0.85× speed. Keep the listening volume steady throughout.",
+      "steps": [
+        {
+          "title": "No reverb",
+          "body": "Find the brief dip between hits. If you can’t hear it, compare the original to see whether the notes already overlap."
+        },
+        {
+          "title": "Light reverb",
+          "body": "Listen for a little room sound after the first hit. Tap along with the second one without looking at the playback time."
+        },
+        {
+          "title": "Stronger reverb",
+          "body": "If the two hits blend into one low rumble, go back to the lighter mix. For a vocal passage, follow the [song guide](/make-a-song-slowed-and-reverb/)."
+        }
+      ]
+    },
+    {
+      "id": "again",
+      "title": "Make your mix",
+      "body": "Choose the version you want to keep."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Slowed and Reverb Maker",
+    "applicationCategory": "MultimediaApplication"
+  }
+}

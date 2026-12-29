@@ -1,0 +1,113 @@
+{
+  "title": "How to Make a Song Slowed and Reverb | Slowed and Reverb Maker",
+  "description": "Learn how to make a song slowed and reverb with a two-kick listening test. Compare three mixes and check your saved WAV.",
+  "h1": "Song guide: How to make a song slowed and reverb",
+  "heroText": "Here’s how to make a song slowed and reverb without adding bass gain: slow it down first, then add only as much space as the next kick drum allows.",
+  "ctas": [
+    {
+      "label": "Make a free WAV",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "verse",
+      "title": "Pick two nearby kicks",
+      "body": "Start with a verse where you can hear the low thump of the drum under a voice. A quiet intro can make a roomy mix sound clear even when the drums later run together.",
+      "steps": [
+        {
+          "title": "Choose your recording",
+          "body": "Use a local file you have permission to edit. If you already have a version with bass boost, use that exact copy throughout. Write down its filename so you won’t accidentally compare it with an earlier mix."
+        },
+        {
+          "title": "Find the first hit",
+          "body": "Play the original. Tap along until you can tell the short knock of the kick from the longer bass note under it. Try a spot where the bass holds one note across both drum hits."
+        },
+        {
+          "title": "Mark the pair",
+          "body": "Note the time each knock starts in your player. Write a cue beside the first time, such as the word the singer sings just before it. That cue will still work when the clock changes."
+        },
+        {
+          "title": "Check the gap",
+          "body": "Listen once without tapping. Can you hear a dip between the two hits? If the second hit is already hard to place, choose a clearer pair for practice. Keep the tricky spot for your final check."
+        }
+      ]
+    },
+    {
+      "id": "pitch",
+      "title": "Set the pace first",
+      "body": "Try 0.85× with no added reverb. When pitch follows playback speed, slowing the song also lowers the notes, so judge the sound of the voice before adding space.",
+      "steps": [
+        {
+          "title": "Work out the new timing",
+          "body": "Divide each original time in seconds by the speed. For example, imagine kicks at 17.00 and 17.51 seconds. At this pace, listen around 20.00 and 20.60 seconds from the same starting point."
+        },
+        {
+          "title": "Follow one vowel",
+          "body": "Pick a word with a long vowel. Listen for the change in tone as the singer holds it. If the lower sound makes the words hard to follow, try a speed closer to normal."
+        },
+        {
+          "title": "Count the pickup",
+          "body": "Tap the beats leading into the chorus. If you keep getting ahead of the drums, let the song play for another phrase before deciding whether the pace feels too slow."
+        }
+      ]
+    },
+    {
+      "id": "listen",
+      "title": "Compare three reverb amounts",
+      "body": "Keep the same speed, headphones and listening volume for all three passes. Start a line early each time so the sound leading into the first drum hit has time to build up.",
+      "steps": [
+        {
+          "title": "Start dry",
+          "body": "With no extra reflections, listen for the instant the second kick begins. Say “now” as you hear it. If the hit seems late, check whether you’re following the swell of the bass instead of the knock."
+        },
+        {
+          "title": "Add a little room",
+          "body": "Use a small amount of reverb and play the same line. Follow the last consonant before the drums. Notice how far its sound carries into the gap and whether you can still hear the next word start."
+        },
+        {
+          "title": "Try a stronger effect",
+          "body": "Raise the amount enough to hear an obvious echoing wash behind the singer. Turn your attention back to the drums. Write down whether you hear two separate starts or one long rumble with a bump in the middle."
+        },
+        {
+          "title": "Choose by ear",
+          "body": "Compare your notes. If the light mix gives the voice some distance and the strong mix hides the second kick, keep the light one. If both sound muddy, move back toward the dry version."
+        },
+        {
+          "title": "Test a busier passage",
+          "body": "Listen for a quick drum fill where the verse becomes the chorus. A setting that works on a steady beat may bury the last quick hit before the band comes back in."
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Check the saved mix",
+      "body": "Download the WAV and give it a name that records your chosen speed and reverb amount. Keep the original separate so you can make another version without slowing the same audio twice.",
+      "steps": [
+        {
+          "title": "Match the playback conditions",
+          "body": "Open the saved copy in a separate player at normal speed. Turn off any sound effects in that player. Compare the cue word and the following drum hits with the preview on the same device."
+        },
+        {
+          "title": "Listen past the ending",
+          "body": "Let the final note fade into silence. The reverb tail is the sound left after the playing stops. An abrupt edge there is easier to spot in a quiet room than on a noisy commute."
+        },
+        {
+          "title": "Try the destination",
+          "body": "Play the busiest line through the speakers your listeners will use. If the low notes disappear on a phone, check whether the short knock still carries the rhythm before changing the mix."
+        },
+        {
+          "title": "Use the final timing",
+          "body": "For a picture edit, follow the [video sync guide](/make-video-slowed-and-reverb/) with the finished file. If the saved audio differs from playback in the tool, [contact support](/contact/) with the first time you hear the difference."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Song guide: How to make a song slowed and reverb",
+    "url": "https://slowed-and-reverb-maker.com/make-a-song-slowed-and-reverb/"
+  }
+}

@@ -1,11 +1,11 @@
 {
   "name": "Slowed and Reverb Maker",
   "short_name": "Slowed and Reverb Maker",
-  "description": "Use Slowed and Reverb Maker to adjust your audio, hear the full reverb tail, and export a WAV. Single-file edits are free, with no account needed.",
+  "description": "Slow a local track, compare reverb settings on the same beat and save the mix as a WAV with its full tail.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#a9e0f6",
-  "theme_color": "#a9e0f6",
+  "background_color": "#073936",
+  "theme_color": "#073936",
   "icons": [
     {
       "src": "/favicon.svg",

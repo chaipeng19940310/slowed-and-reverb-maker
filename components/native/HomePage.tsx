@@ -102,7 +102,7 @@ export default function HomePage({
         {t.skipToContent}
       </a>
       <SiteHeader config={config} />
-      <main id="main">
+      <main id="main"><article>
         <AuthReturnHandler />
         <CheckoutRecovery />
         <HeroTool
@@ -160,7 +160,7 @@ export default function HomePage({
           </div>
         ) : null}
         {!content.sections.some(section => section.id === "return") && <p className="return-to-mix"><a href="#tool">{t.chooseFile}</a></p>}
-      </main>
+      </article></main>
       <SiteFooter config={config} />
     </div>
   );
