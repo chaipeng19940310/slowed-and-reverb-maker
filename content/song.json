@@ -2,6 +2,7 @@
   "title": "How to Make a Song Slowed and Reverb | Slowed and Reverb Maker",
   "description": "Learn how to make a song slowed and reverb with a two-kick listening test. Compare three mixes and check your saved WAV.",
   "h1": "Song guide: How to make a song slowed and reverb",
+  "updated": "2026-12-30",
   "heroText": "Here’s how to make a song slowed and reverb without adding bass gain: slow it down first, then add only as much space as the next kick drum allows.",
   "ctas": [
     {
@@ -84,6 +85,46 @@
       ]
     },
     {
+      "id": "slowed-and-reverb",
+      "headingId": "slowed-and-reverb-heading",
+      "title": "Slowed and reverb or reverb alone: a four-way test",
+      "body": "Slowed and reverb means two separate changes happen together: the song plays more slowly, and room reflections are added behind it. Reverb by itself changes only the space around the sound. To hear which change is doing what, play the same verse passage four times on the same headphones and listening volume: original speed with no reverb, original speed with reverb, slowed only, and slowed plus reverb.\n\nIn the maker you can dial each pass directly with the Speed and Reverb sliders: use 100% for original speed, 85% for slowed playback, 0% reverb for dry passes, and one chosen reverb amount (for example 55%) for both wet passes. Play from a line or bar before your marked kicks each time so you compare the same musical entrance, and use the dry baseline and the original-speed wet pass as controls rather than skipping straight to the full effect.\n\nTo tell tempo and pitch change apart from room decay, judge onsets first and tails second. Between two kicks, tempo is the spacing between their starts and pitch is the note you hear; reverb decay is what keeps sounding after a sound stops. Compare passes 1 and 3 (both at 0% reverb) to isolate slower spacing and lower pitch, then compare passes 1 and 2 (both at 100% speed) to hear the tail without any tempo change. The arithmetic is simple: divide original seconds by the speed factor. Two hits at 10.00s and 10.50s played at 0.85× land about 10.00 / 0.85 ≈ 11.76s and 10.50 / 0.85 ≈ 12.35s from the same start, stretching their gap from 0.50s to about 0.59s. Adding reverb does not move those two onset times — it adds a tail after each hit that fills part of that wider gap.",
+      "items": [
+        {
+          "title": "1. Original speed + no reverb (baseline)",
+          "body": "Set Speed to 100% and Reverb to 0%. Note the exact moment of each kick and the pitch of a held vocal note. This pass gives you the reference tempo, reference pitch and unclouded gap length for all three other passes.",
+          "points": [
+            "What changes: nothing — this is your untouched timing and pitch reference.",
+            "What to listen for: how clean and short the silence between the two kicks sounds."
+          ]
+        },
+        {
+          "title": "2. Original speed + reverb (space control)",
+          "body": "Keep Speed at 100% and raise Reverb to the amount you plan to use. This is the missing control for judging reverb alone: the kicks still arrive at their original spacing, while each hit and word leaves a decaying tail behind it.",
+          "points": [
+            "What changes: room decay and overlap only; tempo and pitch stay at the baseline.",
+            "What to listen for: the tail reaching into the gap or overlapping the start of the second kick without the beat itself slowing down."
+          ]
+        },
+        {
+          "title": "3. Slowed only (tempo and pitch control)",
+          "body": "Set Speed to 85% (0.85×) and return Reverb to 0%. Every event takes longer to arrive, and on this tool the pitch drops with the slower playback speed, just as you heard when you set the pace first.",
+          "points": [
+            "What changes: tempo stretches and pitch lowers; no room tail is added.",
+            "What to listen for: whether the pause between kicks feels longer even in dry sound with a clean edge after each hit."
+          ]
+        },
+        {
+          "title": "4. Slowed + reverb (the combined effect)",
+          "body": "Keep Speed at 85% and return Reverb to the same amount as pass 2. Now the wider gaps of slow playback give the tail more room, so you hear both the stretched beat and the longer, overlapping decay that defines a slowed and reverb mix.",
+          "points": [
+            "What changes: slower tempo and lower pitch plus room decay on top.",
+            "What to listen for: whether the second kick still cuts through the tail left by the first, and how far the sound carries after the phrase ends."
+          ]
+        }
+      ]
+    },
+    {
       "id": "check",
       "headingId": "verify",
       "title": "Check the saved mix",
@@ -115,6 +156,10 @@
     "url": "https://slowed-and-reverb-maker.com/make-a-song-slowed-and-reverb/"
   },
   "faq": [
+    {
+      "question": "Does reverb alone count as slowed and reverb?",
+      "answer": "No. Reverb adds room reflections and a decaying tail after each sound, but at 100% speed it does not change tempo or pitch. Compare pass 1 and pass 2 above: the kicks stay at the same times while the tail fills the space between them. Slowed and reverb needs the slower playback too (for example 85% speed with reverb), which stretches the spacing of the hits and lowers pitch along with speed. Reverb-only can still sound spacious and be the right choice for a mix, but by itself it is not slowed and reverb."
+    },
     {
       "question": "Can I use the same mix on several songs?",
       "answer": "Yes. Select up to ten local audio files for a shared set of settings. Each gets its own WAV. Try the busiest arrangement first, then check the sparsest one for an effect that stands out too much."
