@@ -44,15 +44,26 @@
       "steps": [
         {
           "title": "Work out the new timing",
-          "body": "Divide each original time in seconds by the speed. For example, imagine kicks at 17.00 and 17.51 seconds. At this pace, listen around 20.00 and 20.60 seconds from the same starting point."
+          "body": "Divide each original time in seconds by the speed.",
+          "points": [
+            "For example, imagine kicks at 17.00 and 17.51 seconds.",
+            "At this pace, listen around 20.00 and 20.60 seconds from the same starting point."
+          ]
         },
         {
           "title": "Follow one vowel",
-          "body": "Pick a word with a long vowel. Listen for the change in tone as the singer holds it. If the lower sound makes the words hard to follow, try a speed closer to normal."
+          "body": "Pick a word with a long vowel.",
+          "points": [
+            "Listen for the change in tone as the singer holds it.",
+            "If the lower sound makes the words hard to follow, try a speed closer to normal."
+          ]
         },
         {
           "title": "Count the pickup",
-          "body": "Tap the beats leading into the chorus. If you keep getting ahead of the drums, let the song play for another phrase before deciding whether the pace feels too slow."
+          "body": "Tap the beats leading into the chorus.",
+          "points": [
+            "If you keep getting ahead of the drums, let the song play for another phrase before deciding whether the pace feels too slow."
+          ]
         }
       ]
     },
@@ -88,7 +99,7 @@
       "id": "slowed-and-reverb",
       "headingId": "slowed-and-reverb-heading",
       "title": "Slowed and reverb or reverb alone: a four-way test",
-      "body": "Slowed and reverb means two separate changes happen together: the song plays more slowly, and room reflections are added behind it. Reverb by itself changes only the space around the sound. To hear which change is doing what, play the same verse passage four times on the same headphones and listening volume: original speed with no reverb, original speed with reverb, slowed only, and slowed plus reverb.\n\nIn the maker you can dial each pass directly with the Speed and Reverb sliders: use 100% for original speed, 85% for slowed playback, 0% reverb for dry passes, and one chosen reverb amount (for example 55%) for both wet passes. Play from a line or bar before your marked kicks each time so you compare the same musical entrance, and use the dry baseline and the original-speed wet pass as controls rather than skipping straight to the full effect.\n\nTo tell tempo and pitch change apart from room decay, judge onsets first and tails second. Between two kicks, tempo is the spacing between their starts and pitch is the note you hear; reverb decay is what keeps sounding after a sound stops. Compare passes 1 and 3 (both at 0% reverb) to isolate slower spacing and lower pitch, then compare passes 1 and 2 (both at 100% speed) to hear the tail without any tempo change. The arithmetic is simple: divide original seconds by the speed factor. Two hits at 10.00s and 10.50s played at 0.85× land about 10.00 / 0.85 ≈ 11.76s and 10.50 / 0.85 ≈ 12.35s from the same start, stretching their gap from 0.50s to about 0.59s. Adding reverb does not move those two onset times — it adds a tail after each hit that fills part of that wider gap.",
+      "body": "Slowed and reverb means two separate changes happen together: the song plays more slowly, and room reflections are added behind it. Reverb by itself changes only the space around the sound. To hear which change is doing what, play the same verse passage four times on the same headphones and listening volume: original speed with no reverb, original speed with reverb, slowed only, and slowed plus reverb.\n\nIn the maker you can dial each pass directly with the Speed and Reverb sliders: use 100% for original speed, 85% for slowed playback, 0% reverb for dry passes, and one chosen reverb amount (for example 55%) for both wet passes. Play from a line or bar before your marked kicks each time so you compare the same musical entrance, and use the dry baseline and the original-speed wet pass as controls rather than skipping straight to the full effect.\n\n### Onsets versus tails\n\nTo tell tempo and pitch change apart from room decay, judge onsets first and tails second. Between two kicks, tempo is the spacing between their starts and pitch is the note you hear; reverb decay is what keeps sounding after a sound stops.\n\n### Which passes to compare\n\nCompare passes 1 and 3 (both at 0% reverb) to isolate slower spacing and lower pitch, then compare passes 1 and 2 (both at 100% speed) to hear the tail without any tempo change.\n\n### The timing arithmetic\n\nThe arithmetic is simple: divide original seconds by the speed factor. Two hits at 10.00s and 10.50s played at 0.85× land about 10.00 / 0.85 ≈ 11.76s and 10.50 / 0.85 ≈ 12.35s from the same start, stretching their gap from 0.50s to about 0.59s. Adding reverb does not move those two onset times — it adds a tail after each hit that fills part of that wider gap.",
       "items": [
         {
           "title": "1. Original speed + no reverb (baseline)",

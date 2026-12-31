@@ -15,6 +15,13 @@ export function Rich({ text, className }: { text: string; className?: string }) 
   return (
     <>
       {text.split(/\n{2,}/).map((paragraph, p) => {
+        if (paragraph.startsWith("### ")) {
+          return (
+            <h3 key={p} className="section-subhead">
+              {paragraph.slice(4)}
+            </h3>
+          );
+        }
         const parts = paragraph.split(/(\[[^\]]+\]\([^)]+\))/g);
         return (
           <p key={p} className={cls}>
@@ -93,6 +100,15 @@ export function ProseSections({ sections }: { sections: readonly CopySection[] }
                 <li key={step.title}>
                   <h3>{step.title}</h3>
                   <Rich text={step.body} />
+                  {step.points?.length ? (
+                    <ul className="point-details">
+                      {step.points.map((point) => (
+                        <li key={point}>
+                          <Rich text={point} className="point-detail" />
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </li>
               ))}
             </ol>
