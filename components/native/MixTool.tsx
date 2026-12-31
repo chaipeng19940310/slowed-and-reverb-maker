@@ -284,6 +284,12 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
   const ctxRef = useRef<AudioContext | null>(null);
   const offsetRef = useRef(0);
   const renderAbort = useRef(0);
+  const renderInFlight = useRef(false);
+  const pendingRerender = useRef(false);
+  const renderDebounce = useRef<number | null>(null);
+  const settingsRef = useRef({ speed: 0, wet: 0, pitchFollows: true });
+  settingsRef.current = { speed, wet, pitchFollows };
+  const runRenderRef = useRef<() => Promise<void>>(async () => {});
   // One measurement flag per moment (owner-accounts.md "Events"): the task's
   // first adjusted audition, whether this edit was actually auditioned before
   // the export, and whether that export already counted as previewed_export.
@@ -306,6 +312,12 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
 
   useEffect(() => () => {
     ++renderAbort.current;
+    if (renderDebounce.current !== null) {
+      window.clearTimeout(renderDebounce.current);
+      renderDebounce.current = null;
+    }
+    pendingRerender.current = false;
+    renderInFlight.current = false;
     stopPlayback();
     void ctxRef.current?.close().catch(() => {});
     ctxRef.current = null;
@@ -426,6 +438,11 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
     async (chosen: File, via: "pick" | "drop" | "example" = "pick") => {
       setError("");
       const generation = ++renderAbort.current;
+      if (renderDebounce.current !== null) {
+        window.clearTimeout(renderDebounce.current);
+        renderDebounce.current = null;
+      }
+      pendingRerender.current = false;
       stopPlayback();
       resumeMix.current = false;
       setPending({ chosen, via });
@@ -460,56 +477,119 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
     [stopPlayback, t.errorUnreadable],
   );
 
+  const clearRenderDebounce = useCallback(() => {
+    if (renderDebounce.current !== null) {
+      window.clearTimeout(renderDebounce.current);
+      renderDebounce.current = null;
+    }
+  }, []);
+
+  const queueSettingsRender = useCallback(() => {
+    pendingRerender.current = true;
+    if (renderDebounce.current !== null) window.clearTimeout(renderDebounce.current);
+    renderDebounce.current = window.setTimeout(() => {
+      renderDebounce.current = null;
+      if (!pendingRerender.current || renderInFlight.current) return;
+      pendingRerender.current = false;
+      void runRenderRef.current();
+    }, 250);
+  }, []);
+
   const runRender = useCallback(async () => {
     if (!buffer || !file) return;
+    if (renderInFlight.current) {
+      // Serialize jobs: never run two renderMix passes at once.
+      pendingRerender.current = true;
+      return;
+    }
+    clearRenderDebounce();
     if (current.current?.who === "mix") stopPlayback();
     if (selected === "mix" && !resumeMix.current) {
       offsetRef.current = 0;
       setPosition(0);
     }
     const token = ++renderAbort.current;
+    const latest = settingsRef.current;
+    const stageBox = { encoding: false };
+    let completed = false;
+    let timedOut = false;
+    let timeoutId: number | undefined;
+    let out: PCM | null = null;
+    renderInFlight.current = true;
+    pendingRerender.current = false;
     setPhase("rendering");
     setError("");
-    let out: PCM;
     try {
-      out = await renderMix(buffer, speed, wet, pitchFollows);
-    } catch {
+      const job = (async () => {
+        const mixed = await renderMix(buffer, latest.speed, latest.wet, latest.pitchFollows);
+        if (token !== renderAbort.current) return null;
+        out = mixed;
+        stageBox.encoding = true;
+        setPhase("encoding");
+        await new Promise((resolve) => window.setTimeout(resolve, 60));
+        if (token !== renderAbort.current) return null;
+        const wav = await encodeWav(mixed);
+        return { mixed, blob: wav };
+      })();
+      const timeoutPromise = new Promise<never>((_, reject) => {
+        timeoutId = window.setTimeout(() => reject(new Error("RENDER_TIMEOUT")), 75000);
+      });
+      const result = await Promise.race([job, timeoutPromise]);
+      if (token !== renderAbort.current || timedOut || !result) return;
+      const url = URL.createObjectURL(result.blob);
+      setPhase("ready");
+      setRendered({
+        buffer: result.mixed,
+        dryEnd: buffer.duration / latest.speed,
+        tailEnd: result.mixed.duration,
+        speed: latest.speed,
+        wet: latest.wet,
+        name: `${stemOf(file.name)}-slowed-reverb.wav`,
+        url,
+        bytes: result.blob.size,
+      });
+      auditionFlag.current = false;
+      previewExportFlag.current = false;
+      completed = true;
+    } catch (err) {
+      const isTimeout = err instanceof Error && err.message === "RENDER_TIMEOUT";
       if (token !== renderAbort.current) return;
+      if (isTimeout) {
+        timedOut = true;
+        ++renderAbort.current;
+      }
+      out = null;
       setPhase("error");
-      setError("Rendering failed on this device. Your file and settings are kept — try the mix again.");
-      return;
+      if (isTimeout) {
+        setError("Rendering took too long on this device and was stopped. Your audio file and settings are kept — tap Retry render, or close other apps and try again.");
+      } else if (stageBox.encoding) {
+        setError("Could not prepare the WAV. Your file and settings are kept — try again.");
+      } else {
+        setError("Rendering failed on this device. Your file and settings are kept — try the mix again.");
+      }
+    } finally {
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+      out = null;
+      renderInFlight.current = false;
+      // Only auto-run a queued follow-up after a successful render; after an error
+      // wait for an explicit retry or another settings change.
+      if (completed && !timedOut && token === renderAbort.current && pendingRerender.current) {
+        pendingRerender.current = false;
+        renderDebounce.current = window.setTimeout(() => {
+          renderDebounce.current = null;
+          if (renderInFlight.current) return;
+          void runRenderRef.current();
+        }, 0);
+      } else if (!completed) {
+        pendingRerender.current = false;
+        clearRenderDebounce();
+      }
     }
-    if (token !== renderAbort.current) return;
-    setPhase("encoding");
-    await new Promise((resolve) => window.setTimeout(resolve, 60));
-    if (token !== renderAbort.current) return;
-    let blob: Blob;
-    let url: string;
-    try {
-      blob = await encodeWav(out);
-      if (token !== renderAbort.current) return;
-      url = URL.createObjectURL(blob);
-    } catch {
-      if (token !== renderAbort.current) return;
-      setPhase("error");
-      setError("Could not prepare the WAV. Your file and settings are kept — try again.");
-      return;
-    }
-    setPhase("ready");
-    setRendered({
-      buffer: out,
-      dryEnd: buffer.duration / speed,
-      tailEnd: out.duration,
-      speed,
-      wet,
-      name: `${stemOf(file.name)}-slowed-reverb.wav`,
-      url,
-      bytes: blob.size,
-    });
-    auditionFlag.current = false;
-    previewExportFlag.current = false;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [buffer, file, pitchFollows, selected, speed, stopPlayback, wet]);
+  }, [buffer, clearRenderDebounce, file, selected, stopPlayback]);
+
+  useEffect(() => {
+    runRenderRef.current = runRender;
+  }, [runRender]);
 
   // Finder 5: a loaded file gets the default Slowed + Reverb mix immediately, so
   // the visitor hears a slowed version without pressing anything (competitors'
@@ -535,13 +615,14 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
   const resumeMix = useRef(false);
   useEffect(() => {
     if (current.current?.who !== "mix" && !resumeMix.current) {
-      // Supersede an in-flight render even if playback hasn't started yet.
-      if (phase === "rendering" || phase === "encoding") void runRender();
+      // Never start a parallel render: while a render/decode is busy, debounce
+      // and queue one follow-up for the active pass to finish first.
+      if (busy || renderInFlight.current) queueSettingsRender();
       return;
     }
     pause();
     resumeMix.current = true;
-    void runRender();
+    queueSettingsRender();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pitchFollows, speed, wet]);
 
@@ -594,8 +675,8 @@ export function SingleMixTool({ t, onFileLoaded }: { t: MixStrings; onFileLoaded
           }}
         >
           <span className="drop-title" aria-hidden="true">＋</span>
-          <span className="drop-text">{file ? file.name : "Click to choose or drop an audio file here"}</span>
-          <span className="drop-meta">{file ? `${formatTime(file.seconds)} · ${(file.size / 1048576).toFixed(1)} MB` : t.formatHint}</span>
+          <span className="drop-text">{pending ? pending.chosen.name : file ? file.name : "Click to choose or drop an audio file here"}</span>
+          <span className="drop-meta">{pending ? `${(pending.chosen.size / 1048576).toFixed(1)} MB` : file ? `${formatTime(file.seconds)} · ${(file.size / 1048576).toFixed(1)} MB` : t.formatHint}</span>
           <input
             ref={inputRef}
             type="file"
